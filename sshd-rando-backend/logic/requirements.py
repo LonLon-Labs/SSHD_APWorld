@@ -310,6 +310,8 @@ def parse_requirement_string(
     # All requirement types with 1 part
     if len(split_req_str) == 1:
         arg = split_req_str[0]
+        if arg == "logic_long_ranged_skyward_strikes":
+            print(f"DEBUG settings_id={id(settings)} count={len(settings)} has_key={'logic_long_ranged_skyward_strikes' in settings} sample={list(settings)[:5]}")
 
         # First check for no requirements
 

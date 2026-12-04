@@ -50,6 +50,7 @@ use archipelago_rs::{Client, ReceivedItem};
 use process_memory::{MemError, ProcessMemory};
 
 use crate::items;
+use crate::ipc_requests;
 use crate::locations::SlotData;
 
 /// Max items sitting in the game's buffer, unconsumed, at any moment.
@@ -106,6 +107,61 @@ impl Tick {
     }
 }
 
+/// Game flags that mark a start-inventory item as owned, for items the ROM
+/// does not set up by itself (flags from sshd-rando's ITEM_ITEMFLAGS /
+/// ITEM_STORYFLAGS). Keyed by AP item code.
+const START_ITEM_FLAGS: &[(i64, &[(u8, u16)])] = &[
+    // Sailcloth: item flag 15, story flag 32
+    (
+        items::AP_CODE_BASE + 15,
+        &[(ap_ipc::FLAG_TYPE_ITEMFLAG, 15), (ap_ipc::FLAG_TYPE_STORYFLAG, 32)],
+    ),
+];
+
+/// For every start-inventory item the server sent, sets its game flags if
+/// they are unset. Those items are never delivered through the item buffer,
+/// so this is the only thing that gives them to the save.
+fn ensure_start_item_flags(
+    mem: &mut impl ProcessMemory,
+    root_addr: usize,
+    received: &[ReceivedItem],
+    out: &mut Tick,
+) -> Result<(), MemError> {
+    for item in received.iter().filter(|r| r.location().id() == -2) {
+        let ap_code = item.item().id();
+        let Some((_, flags)) = START_ITEM_FLAGS.iter().find(|(code, _)| *code == ap_code) else {
+            continue;
+        };
+        for &(flag_type, flag_id) in flags.iter() {
+            let current = ipc_requests::flag_request(
+                mem,
+                root_addr,
+                flag_type,
+                ap_ipc::FLAG_OP_GET,
+                flag_id,
+                0,
+                ap_ipc::SCENE_INDEX_CURRENT,
+            )?;
+            if current == 0 {
+                ipc_requests::flag_request(
+                    mem,
+                    root_addr,
+                    flag_type,
+                    ap_ipc::FLAG_OP_SET,
+                    flag_id,
+                    1,
+                    ap_ipc::SCENE_INDEX_CURRENT,
+                )?;
+                out.gui(format!(
+                    "[Delivery] {} is in your start inventory but its game flag was not set; set it now.",
+                    item.item()
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
 pub struct DeliveryTracker {
     key:  Option<String>,
     load: Load,
@@ -154,6 +210,8 @@ pub struct DeliveryTracker {
     external: VecDeque<i64>,
     /// Buffer slots holding an `external` item that the game hasn't taken yet.
     ext_in_flight: HashSet<usize>,
+    /// Start-inventory flags still need checking for this save session.
+    start_flags_pending: bool,
 }
 
 impl DeliveryTracker {
@@ -181,6 +239,7 @@ impl DeliveryTracker {
             cheat_arm_at: None,
             external: VecDeque::new(),
             ext_in_flight: HashSet::new(),
+            start_flags_pending: true,
         }
     }
 
@@ -331,6 +390,7 @@ impl DeliveryTracker {
         self.needs_buffer_clear = true;
         self.last_progress = Instant::now();
         self.stall_logged = false;
+        self.start_flags_pending = true;
     }
 
     /// A stage load whose autosave is now trusted (Link has been back in the
@@ -580,6 +640,13 @@ impl DeliveryTracker {
         // Nothing is delivered while no save is loaded (it would be lost).
         if !save_loaded {
             return Ok(());
+        }
+
+        // Start-inventory items the save is missing (e.g. Sailcloth): set their flags.
+        // Retried on the next tick if a flag request fails.
+        if self.start_flags_pending {
+            ensure_start_item_flags(mem, root_addr, received, out)?;
+            self.start_flags_pending = false;
         }
 
         // Externally-checked own-world items (/send_location etc.): they have

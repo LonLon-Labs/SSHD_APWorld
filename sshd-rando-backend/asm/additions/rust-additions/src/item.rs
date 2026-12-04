@@ -119,6 +119,7 @@ extern "C" {
     static mut STATIC_TBOXFLAGS: [u8; 4];
     static mut CURRENT_STAGE_NAME: [u8; 8];
     static mut CURRENT_LAYER: u8;
+    static mut CURRENT_ROOM: u8;
 
     static EQUIPPED_SWORD: u8;
     static mut ITEM_GET_BOTTLE_POUCH_SLOT: u32;
@@ -154,6 +155,11 @@ extern "C" {
     static BIG_POT_TABLE_MAGIC: u32;
     static BIG_POT_TABLE_COUNT: u32;
     static BIG_POT_TABLE_ENTRIES: [PumpkinEntry; BIG_POT_TABLE_MAX];
+    static POT_TABLE_MAGIC: u32;
+    static POT_TABLE_COUNT: u32;
+    static POT_TABLE_ENTRIES: [PotEntry; POT_TABLE_MAX];
+    static BLADE_IMPORTANT_MAGIC: u32;
+    static BLADE_IMPORTANT_BITS: [u8; 2048];
 
     // Barrel Shuffle (filled in by the patcher via init_global_variables)
     static BARREL_TABLE_MAGIC: u32;
@@ -170,6 +176,9 @@ extern "C" {
     static SIGN_TABLE_MAGIC: u32;
     static SIGN_TABLE_COUNT: u32;
     static SIGN_TABLE_ENTRIES: [PumpkinEntry; SIGN_TABLE_MAX];
+    static FREESTANDING_TABLE_MAGIC: u32;
+    static FREESTANDING_TABLE_COUNT: u32;
+    static FREESTANDING_TABLE_ENTRIES: [FreestandingEntry; FREESTANDING_TABLE_MAX];
 
     static mut SQUIRRELS_CAUGHT_THIS_PLAY_SESSION: bool;
     static TADTONE_SCENEFLAGS: [u8; 17];
@@ -1235,6 +1244,471 @@ pub extern "C" fn unpack_custom_item_params(item_actor: *mut dAcItem) -> Unpacke
     }
 }
 
+// Textbox setting (RandomizerSettings.item_textbox_mode, see settings.rs).
+// The classes mirror ITEM_TABLE in SSHD_APWorld/Items.py (IC.filler /
+// IC.useful / IC.progression). Any item id not listed here counts as
+// progression, so it keeps its textbox unless the mode is All.
+const TEXTBOX_CLASS_FILLER: u8 = 0;
+const TEXTBOX_CLASS_USEFUL: u8 = 1;
+const TEXTBOX_CLASS_PROGRESSION: u8 = 2;
+
+fn textbox_item_class(itemid: u16) -> u8 {
+    match itemid {
+        // Filler: rupees, hearts, arrows, bombs, deku seeds, stamina fruit, bugs,
+        // medals, common and rare treasures, shields, and the misc filler items.
+        // 216 (Archipelago Item, the placeholder for remote items) is deliberately
+        // NOT here: its real classification is not known on the game side.
+        2
+        | 3
+        | 4
+        | 6
+        | 8
+        | 32..=34
+        | 40..=42
+        | 57
+        | 60
+        | 63
+        | 64
+        | 70
+        | 72
+        | 100..=104
+        | 114
+        | 116
+        | 125
+        | 128
+        | 131
+        | 134
+        | 141..=152
+        | 161..=176 => TEXTBOX_CLASS_FILLER,
+        // Useful: small key, maps, heart container, heart piece.
+        1 | 50 | 93 | 94 | 207..=213 => TEXTBOX_CLASS_USEFUL,
+        _ => TEXTBOX_CLASS_PROGRESSION,
+    }
+}
+
+// Whether this item's textbox is removed for the given item_textbox_mode:
+// 0 = Off (everything has a textbox), 1 = Rupees, 2 = All Filler Items,
+// 3 = All Non-Important (only progression keeps its textbox), 4 = All.
+fn textbox_removed_for_mode(itemid: u16, mode: u8) -> bool {
+    // Archipelago items never keep their textbox: keeping it makes the get wait
+    // forever during a sword swing, roll, or spin attack (softlock). This
+    // matches All mode, which doesn't softlock.
+    if itemid == 216 {
+        return true;
+    }
+    textbox_removed_for_class(itemid, textbox_item_class(itemid), mode)
+}
+
+/// Whether the current Item Textbox Mode removes this item's textbox. The
+/// silent path only runs when it does, so items whose textbox the mode keeps
+/// still show their message.
+pub unsafe fn silent_textbox_removed(itemid: u16) -> bool {
+    // Placeholders (216) use the textbox decision of the actor being picked up,
+    // recorded by note_ap_pickup_textbox from setup_traps. The mode-based answer
+    // is always true for 216, which skipped every AP textbox in every mode.
+    if itemid == 216 {
+        return AP_PICKUP_TEXTBOX_REMOVED;
+    }
+    textbox_removed_for_mode(itemid, RANDOMIZER_SETTINGS.item_textbox_mode)
+}
+
+/// Textbox decision (true = no textbox) of the AP placeholder being picked up.
+/// Defaults to true, the old behavior, until setup_traps records one.
+pub static mut AP_PICKUP_TEXTBOX_REMOVED: bool = true;
+
+/// Records the textbox decision of an AP placeholder pickup. The decision is
+/// the bit 9 that spawn_item_on_destroy_marked and check_and_modify_item_actor
+/// set on the actor from the Item Textbox Mode and the item's class.
+pub unsafe fn note_ap_pickup_textbox(item_actor: *mut dAcItem) {
+    AP_PICKUP_TEXTBOX_REMOVED = ((*item_actor).base.basebase.members.param1 & 0x200) != 0;
+}
+
+/// Holds placed Archipelago items (id 216) on the ground while Link is rolling
+/// or spin attacking, and releases them when the move ends. no_longer_waiting
+/// = 0 is what the get-start check treats as "still waiting", so an item can't
+/// be collected mid-roll or mid-spin, where the item-get wait never finishes.
+/// Runs every frame from apply_pending_ap_string_args (event.rs).
+pub fn hold_ap_items_for_roll_and_spin() {
+    unsafe {
+        if PLAYER_PTR.is_null() {
+            return;
+        }
+        let action = core::ptr::read_unaligned(
+            core::ptr::addr_of!((*PLAYER_PTR).current_action) as *const u32
+        );
+        let busy = if action == crate::player::PLAYER_ACTIONS::ROLL as u32 {
+            ap_placeholder_near_player(ROLL_HOLD_RADIUS_SQ)
+        } else if action == crate::player::PLAYER_ACTIONS::SPIN_ATTACK as u32 {
+            ap_placeholder_near_player(SPIN_HOLD_RADIUS_SQ)
+        } else {
+            false
+        };
+        let flags = (PLAYER_PTR as *mut u8).add(0x460) as *mut u32;
+        let current = core::ptr::read_unaligned(flags);
+        if busy {
+            if current & ROLL_SPIN_PICKUP_BIT == 0 {
+                core::ptr::write_unaligned(flags, current | ROLL_SPIN_PICKUP_BIT);
+                ROLL_SPIN_BIT_SET_BY_US = true;
+            }
+        } else if ROLL_SPIN_BIT_SET_BY_US {
+            let now = core::ptr::read_unaligned(flags);
+            core::ptr::write_unaligned(flags, now & !ROLL_SPIN_PICKUP_BIT);
+            ROLL_SPIN_BIT_SET_BY_US = false;
+        }
+    }
+}
+
+/// Keeps placed Archipelago drops (grass, pots, signs, pumpkins:
+/// prevent_timed_despawn set) from timing out. The timed-despawn countdown is
+/// the u16 at actor+0x1266. The game (FUN_71004d94cc) decrements it every
+/// frame, and when it reaches 0 the actor is signalled for removal, about 10 s
+/// after spawning. Reset it each frame so it never reaches 0 while the drop is
+/// placed.
+pub fn keep_placed_drops_alive() {
+    unsafe {
+        actor::for_each_actor_by_type(actor::ACTORID::ITEM, |a| {
+            let it = a as *mut dAcItem;
+            if (*it).prevent_timed_despawn == 0 {
+                return;
+            }
+            core::ptr::write_unaligned((it as *mut u8).add(0x1266) as *mut u16, 0xFFFF);
+        });
+    }
+}
+
+/// Test bit for the roll/spin pickup hold (player action_flags, +0x460; the
+/// get-start check FUN_71004dae8c masks this word with 0x1070040). Bit meaning
+/// is unverified.
+const ROLL_SPIN_PICKUP_BIT: u32 = 0x40;
+/// Pickup-hold radii (world units, squared below). Rolls and spin attacks use
+/// separate radii. Tunable; estimates, not measured.
+const ROLL_HOLD_RADIUS_SQ: f32 = 150.0 * 150.0;
+const SPIN_HOLD_RADIUS_SQ: f32 = 350.0 * 350.0;
+
+/// True if any live AP placeholder (itemid 216) is within radius_sq of the
+/// player.
+unsafe fn ap_placeholder_near_player(radius_sq: f32) -> bool {
+    let p = (*PLAYER_PTR).obj_base_members.base.pos;
+    let mut near = false;
+    actor::for_each_actor_by_type(actor::ACTORID::ITEM, |a| {
+        if near {
+            return;
+        }
+        let it = a as *mut dAcItem;
+        if (*it).itemid != 216 {
+            return;
+        }
+        let ip = (*it).base.members.base.pos;
+        let dx = ip.x - p.x;
+        let dy = ip.y - p.y;
+        let dz = ip.z - p.z;
+        if dx * dx + dy * dy + dz * dz <= radius_sq {
+            near = true;
+        }
+    });
+    near
+}
+static mut ROLL_SPIN_BIT_SET_BY_US: bool = false;
+
+// Same as textbox_removed_for_mode, but with the item's class given by the
+// caller. Used for outgoing placeholders (item 216), whose class comes from
+// the drop table, not the id.
+fn textbox_removed_for_class(itemid: u16, class: u8, mode: u8) -> bool {
+    // Tears always take the no-textbox path (see check_and_modify_item_actor).
+    if (43..=46).contains(&itemid) {
+        return true;
+    }
+    match mode {
+        1 => matches!(itemid, 2..=4 | 32..=34),
+        2 => class == TEXTBOX_CLASS_FILLER,
+        3 => class != TEXTBOX_CLASS_PROGRESSION,
+        4 => true,
+        _ => false,
+    }
+}
+
+/// Read-only logger (landingpad #133, fix-start-log.asm) at the entry of the
+/// get-start check FUN_71004dae8c. x0 = the item actor, x1 = the player object
+/// (DAT_7102bf9940), x2 = DAT_710182ded8, x3 = DAT_710166cc10, x4 =
+/// DAT_710192fb58. Changes nothing. Up to 300 lines per stage.
+#[no_mangle]
+pub extern "C" fn get_start_log(item: usize, player: usize, ded8: usize, m5: usize, fb58: usize) {
+    // Crash bisect: no-op. The hook is in place but does nothing.
+    let _ = (item, player, ded8, m5, fb58);
+    return;
+    unsafe {
+        static mut GS_LOGS: u32 = 0;
+        static mut GS_STAGE: [u8; 8] = [0; 8];
+        if GS_STAGE != CURRENT_STAGE_NAME {
+            GS_STAGE = CURRENT_STAGE_NAME;
+            GS_LOGS = 0;
+        }
+        if GS_LOGS >= 300 {
+            return;
+        }
+        GS_LOGS += 1;
+
+        let it = item as *const u8;
+        let act = core::ptr::read_unaligned(it.add(0x82) as *const u16);
+        let cnt = core::ptr::read_unaligned(it.add(0x124C) as *const u32);
+        let itemid = core::ptr::read_unaligned(it.add(0x410) as *const u16);
+
+        let pp = core::ptr::read_volatile(core::ptr::addr_of!(PLAYER_PTR));
+        let (pact, pflags, pcont) = if pp.is_null() {
+            (0xFFFF_FFFFu32, 0u32, 0u32)
+        } else {
+            (
+                core::ptr::read_unaligned(core::ptr::addr_of!((*pp).current_action) as *const u32),
+                core::ptr::read_unaligned(core::ptr::addr_of!((*pp).action_flags) as *const u32),
+                core::ptr::read_unaligned(
+                    core::ptr::addr_of!((*pp).action_flags_cont) as *const u32
+                ),
+            )
+        };
+
+        debug::debug_print_nums(
+            b"[GS] it=%x act=%x cnt=%d id=%d\0".as_ptr() as *const c_char,
+            (item as usize) & 0xFFFF_FFFF,
+            act as usize,
+            cnt as usize,
+            itemid as usize,
+            0,
+            0,
+        );
+        debug::debug_print_nums(
+            b"[GS] pact=%x pflags=%x pcont=%x\0".as_ptr() as *const c_char,
+            pact as usize,
+            pflags as usize,
+            pcont as usize,
+            0,
+            0,
+            0,
+        );
+    }
+}
+
+/// Watch for the most recently spawned Archipelago item (id 216). The main
+/// loop logs its plain fields (no pointers followed) for a short time, to see
+/// what the item is waiting on during a softlock.
+pub static mut WATCH_ITEM: *mut dAcItem = core::ptr::null_mut();
+pub static mut WATCH_LEFT: u32 = 0;
+
+pub fn watch_item_tick() {
+    unsafe {
+        if WATCH_LEFT == 0 {
+            return;
+        }
+        WATCH_LEFT -= 1;
+        if WATCH_LEFT == 899 {
+            debug::debug_print_nums(
+                b"[WI] tick started\0".as_ptr() as *const c_char,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+            );
+        }
+        if WATCH_LEFT % 30 != 0 || WATCH_ITEM.is_null() {
+            return;
+        }
+        let it = WATCH_ITEM;
+        let nlw = (*it).no_longer_waiting;
+        let pd = (*it).prevent_drop;
+        let pt = (*it).prevent_timed_despawn;
+        let id = (*it).itemid;
+        let pact: u32 = 0xFFFF_FFFF;
+        debug::debug_print_nums(
+            b"[WI] left=%d id=%d nlw=%d pd=%d\0".as_ptr() as *const c_char,
+            WATCH_LEFT as usize,
+            id as usize,
+            nlw as usize,
+            pd as usize,
+            0,
+            0,
+        );
+        debug::debug_print_nums(
+            b"[WI] pt=%d pact=%x\0".as_ptr() as *const c_char,
+            pt as usize,
+            pact as usize,
+            0,
+            0,
+            0,
+            0,
+        );
+    }
+}
+
+/// Scans every live Archipelago item actor (id 216) and logs its plain fields.
+/// Runs every 60 calls. Doesn't depend on a spawn event, so it sees items that
+/// were spawned before the watcher armed.
+/// Set to false to turn the item scan off (it reads item objects every
+/// second).
+pub const SCAN_ENABLED: bool = true;
+pub static mut SCAN_TICKS: u32 = 0;
+// Softlock fallback: the item currently seen reaching GetDemo, and how many
+// one-second scans in a row.
+pub static mut STUCK_PTR: usize = 0;
+pub static mut STUCK_COUNT: u32 = 0;
+/// Scan reads of debug-only data. Off by default: these reads faulted on the
+/// red rupee / stamina fruit pickup. Set to true only to re-enable the logs.
+const SCAN_READ_CONTROLLER: bool = false;
+const SCAN_READ_NAMES: bool = false;
+/// Print the per-item [SC216] lines from the scan. Off: the scan still runs,
+/// but its loop is skipped, so nothing is read or printed.
+const SC216_LOG: bool = false;
+
+pub fn scan_216_items_tick() {
+    unsafe {
+        SCAN_TICKS = SCAN_TICKS.wrapping_add(1);
+        // Release any live placed Archipelago item that is still waiting
+        // (no_longer_waiting == 0). This runs every frame, so it covers items
+        // from every spawn path (stage-placed, grass, pots, ...), not only the
+        // ones whose spawn code sets the release.
+        if !SCAN_ENABLED || SCAN_TICKS % 60 != 0 || CURRENT_STAGE_NAME[0] == 0 {
+            return;
+        }
+        let pact: u32 = 0xFFFF_FFFF;
+        let mut n: u32 = 0;
+        if SC216_LOG {
+            actor::for_each_actor_by_type(actor::ACTORID::ITEM, |a| {
+                let it = a as *mut dAcItem;
+                if (*it).itemid != 216 {
+                    return;
+                }
+                n += 1;
+                // State number: state_mgr (+0xB50) -> current_state (+0x28) -> ActorState
+                // number (+0x10). Read-only, null-checked.
+                let cs = core::ptr::read_unaligned(
+                    (it as *const u8).add(0xB50 + 0x28) as *const *const u8
+                );
+                let st: u32 = if cs.is_null() {
+                    0xFFFF_FFFF
+                } else {
+                    core::ptr::read_unaligned(cs.add(0x10) as *const u32)
+                };
+                let nm_ptr: *const u8 = if cs.is_null() {
+                    core::ptr::null()
+                } else {
+                    core::ptr::read_unaligned(cs.add(0x8) as *const *const u8)
+                };
+                let (w0, w1, w2, w3): (u32, u32, u32, u32) = if !SCAN_READ_NAMES || nm_ptr.is_null()
+                {
+                    (0, 0, 0, 0)
+                } else {
+                    (
+                        core::ptr::read_unaligned(nm_ptr as *const u32),
+                        core::ptr::read_unaligned(nm_ptr.add(4) as *const u32),
+                        core::ptr::read_unaligned(nm_ptr.add(8) as *const u32),
+                        core::ptr::read_unaligned(nm_ptr.add(12) as *const u32),
+                    )
+                };
+                debug::debug_print_nums(
+                    b"[SC216] nm n=%d %x %x\0".as_ptr() as *const c_char,
+                    n as usize,
+                    w0 as usize,
+                    w1 as usize,
+                    0,
+                    0,
+                    0,
+                );
+                debug::debug_print_nums(
+                    b"[SC216] nm2 n=%d %x %x\0".as_ptr() as *const c_char,
+                    n as usize,
+                    w2 as usize,
+                    w3 as usize,
+                    0,
+                    0,
+                    0,
+                );
+                let (w4, w5, w6, w7): (u32, u32, u32, u32) = if !SCAN_READ_NAMES || nm_ptr.is_null()
+                {
+                    (0, 0, 0, 0)
+                } else {
+                    (
+                        core::ptr::read_unaligned(nm_ptr.add(16) as *const u32),
+                        core::ptr::read_unaligned(nm_ptr.add(20) as *const u32),
+                        core::ptr::read_unaligned(nm_ptr.add(24) as *const u32),
+                        core::ptr::read_unaligned(nm_ptr.add(28) as *const u32),
+                    )
+                };
+                debug::debug_print_nums(
+                    b"[SC216] nm3 n=%d %x %x\0".as_ptr() as *const c_char,
+                    n as usize,
+                    w4 as usize,
+                    w5 as usize,
+                    0,
+                    0,
+                    0,
+                );
+                debug::debug_print_nums(
+                    b"[SC216] nm4 n=%d %x %x\0".as_ptr() as *const c_char,
+                    n as usize,
+                    w6 as usize,
+                    w7 as usize,
+                    0,
+                    0,
+                    0,
+                );
+                debug::debug_print_nums(
+                    b"[SC216] st n=%d state=%d\0".as_ptr() as *const c_char,
+                    n as usize,
+                    st as usize,
+                    0,
+                    0,
+                    0,
+                    0,
+                );
+                let nlw = (*it).no_longer_waiting;
+                let pd = (*it).prevent_drop;
+                let pt = (*it).prevent_timed_despawn;
+                // Controller slot names (read-only): the controller's event slots are 0xF8
+                // apart from controller+0x288; slots 0, 3 and 4 are read as two
+                // words each (8 bytes).
+                let ctrl_n = core::ptr::read_unaligned(
+                    (it as *const u8).add(0xF18 + 0x10) as *const *const u8
+                );
+                if SCAN_READ_CONTROLLER && !ctrl_n.is_null() {
+                    for &(slot, off) in
+                        &[(0u32, 0x288usize), (3u32, 0x570usize), (4u32, 0x668usize)]
+                    {
+                        let w0 = core::ptr::read_unaligned(ctrl_n.add(off) as *const u32);
+                        let w1 = core::ptr::read_unaligned(ctrl_n.add(off + 4) as *const u32);
+                        debug::debug_print_nums(
+                            b"[NM] n=%d slot=%d %x %x\0".as_ptr() as *const c_char,
+                            n as usize,
+                            slot as usize,
+                            w0 as usize,
+                            w1 as usize,
+                            0,
+                            0,
+                        );
+                    }
+                }
+                debug::debug_print_nums(
+                    b"[SC216] n=%d nlw=%d pd=%d pt=%d\0".as_ptr() as *const c_char,
+                    n as usize,
+                    nlw as usize,
+                    pd as usize,
+                    pt as usize,
+                    0,
+                    0,
+                );
+            });
+            debug::debug_print_nums(
+                b"[SC216] live=%d pact=%x\0".as_ptr() as *const c_char,
+                n as usize,
+                pact as usize,
+                0,
+                0,
+                0,
+                0,
+            );
+        }
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn check_and_modify_item_actor(item_actor: *mut dAcItem) {
     unsafe {
@@ -1264,18 +1738,49 @@ pub extern "C" fn check_and_modify_item_actor(item_actor: *mut dAcItem) {
             return;
         }
 
-        // Don't give a textbox for the specified items, otherwise, force a textbox
-        // NOTE: tears (43..=46) must be in the no-textbox (bit 9 SET) path so the
-        // game uses the vanilla vessel-fill path instead of the AP-patched-item path.
-        match current_item {
-            // Green | Blue | Red Rupee | Heart, Arrows | Bombs, Stamina, Tears, Light Fruit | Seeds
-            // | Uncommon | Rare Treasure | Bugs | Treasures
-            2 | 3 | 4 | 6..=8 | 40..=47 | 57 | 60 | 63 | 64 | 141..=152 | 161..=176 => {
-                (*item_actor).base.basebase.members.param1 |= 0x200;
-            },
-            _ => {
-                (*item_actor).base.basebase.members.param1 &= !0x200u32;
-            },
+        // Every item actor keeps its textbox here. Chests, closets and NPC gives all
+        // come through this hook, so they must not lose it. The Item Textbox Mode is
+        // applied after the spawn by spawn_item_on_destroy_marked (drops). Tears
+        // always take the no-textbox path (vessel fill), so they are the only
+        // exception.
+        let pending_remove = if PENDING_TEXTBOX_ACTOR == item_actor {
+            PENDING_TEXTBOX_ACTOR = core::ptr::null_mut();
+            PENDING_TEXTBOX_REMOVE
+        } else {
+            false
+        };
+        if (43..=46).contains(&(current_item as u16)) || pending_remove {
+            (*item_actor).base.basebase.members.param1 |= 0x200;
+        } else {
+            (*item_actor).base.basebase.members.param1 &= !0x200u32;
+        }
+
+        // Freestanding Item shuffle: the stage patcher recorded each patched
+        // freestanding item by stage and position. These follow the textbox
+        // mode like drops do. Trap items (trap nibble != 0xF) keep the forced
+        // textbox.
+        let item_pos = (*item_actor).base.members.base.pos;
+        if let Some(entry) = find_freestanding_entry(item_pos.x, item_pos.z) {
+            let fs_itemid = (entry.item_word & 0x1FF) as u16;
+            let fs_trap = (entry.item_word >> 9) & 0xF;
+            if fs_trap == 0xF {
+                let fs_class = if fs_itemid == 216 {
+                    if (entry.item_word >> 13) & 1 == 0 {
+                        TEXTBOX_CLASS_FILLER
+                    } else {
+                        TEXTBOX_CLASS_PROGRESSION
+                    }
+                } else {
+                    textbox_item_class(fs_itemid)
+                };
+                if textbox_removed_for_class(
+                    fs_itemid,
+                    fs_class,
+                    RANDOMIZER_SETTINGS.item_textbox_mode,
+                ) {
+                    (*item_actor).base.basebase.members.param1 |= 0x200;
+                }
+            }
         }
 
         // Despawn the item if it's one of the stamina fruit on LMF that
@@ -1415,6 +1920,36 @@ pub extern "C" fn give_squirrel_item(musasabi_tag: *mut actor::dTgMusasabi) {
 ///   bits 24-31 : vanilla drop id (only used to give seeds a bit more push)
 /// `itemid` must already be resolved with `dAcItem__determineFinalItemid`.
 /// Returns null if the item actor could not be spawned.
+/// Set by a table drop (pumpkin, big pot, barrel, tree, sign) right before it
+/// spawns, from item_word bit 13 of its entry: true = the outgoing placeholder
+/// (item 216) is filler class, so the textbox mode may remove its textbox.
+/// spawn_item_on_destroy_marked reads and clears it. Pots and freestanding
+/// items never set it, so their placeholders keep the textbox.
+/// Pending textbox decision for the next item spawn (0 = none, 1 = no
+/// textbox). Set just before spawn_actor by the drop and incoming-item paths
+/// and read by check_and_modify during init. Writing bit 9 after the spawn is
+/// too late: the textbox is fixed at init.
+static mut SPAWN_TEXTBOX_OVERRIDE: u8 = 0;
+
+/// The spawned item actor whose textbox decision is still pending, and that
+/// decision (true = no textbox). dAcItem::init runs
+/// check_and_modify_item_actor after spawn_actor has returned
+/// (freestanding-items.asm hooks it into init), so the decision has to be kept
+/// until then.
+static mut PENDING_TEXTBOX_ACTOR: *mut dAcItem = core::ptr::null_mut();
+static mut PENDING_TEXTBOX_REMOVE: bool = false;
+
+/// Moves SPAWN_TEXTBOX_OVERRIDE onto the actor that was just spawned.
+unsafe fn arm_pending_textbox(item_actor: *mut dAcItem) {
+    if !item_actor.is_null() {
+        PENDING_TEXTBOX_ACTOR = item_actor;
+        PENDING_TEXTBOX_REMOVE = SPAWN_TEXTBOX_OVERRIDE == 1;
+    }
+    SPAWN_TEXTBOX_OVERRIDE = 0;
+}
+static mut DROP_PLACEHOLDER_FILLER: bool = false;
+
+/// Returns null if the item actor could not be spawned.
 unsafe fn spawn_item_on_destroy(
     roomid: u32,
     pos: math::Vec3f,
@@ -1467,6 +2002,24 @@ unsafe fn spawn_item_on_destroy_marked(
 
     let trapid = (param2 >> 19) & 0xF;
 
+    // Decide the textbox before the actor is initialised
+    // (check_and_modify_item_actor reads SPAWN_TEXTBOX_OVERRIDE). Trap drops
+    // always keep their textbox.
+    let placeholder_filler = DROP_PLACEHOLDER_FILLER;
+    DROP_PLACEHOLDER_FILLER = false;
+    let drop_class = if itemid == 216 && placeholder_filler {
+        TEXTBOX_CLASS_FILLER
+    } else {
+        textbox_item_class(itemid)
+    };
+    SPAWN_TEXTBOX_OVERRIDE = if trapid == 0xF
+        && !matches!(itemid, 32 | 33 | 216)
+        && textbox_removed_for_class(itemid, drop_class, RANDOMIZER_SETTINGS.item_textbox_mode)
+    {
+        1
+    } else {
+        0
+    };
     let item_actor: *mut dAcItem = actor::spawn_actor(
         actor::ACTORID::ITEM,
         roomid,
@@ -1476,10 +2029,39 @@ unsafe fn spawn_item_on_destroy_marked(
         core::ptr::null_mut(),
         0xFF00000F | (param2 & 0x3FF00) | (trapid << 4) | mark,
     ) as *mut dAcItem;
+    arm_pending_textbox(item_actor);
 
     if item_actor.is_null() {
         return item_actor;
     }
+    // Release the wait for placed Archipelago drops (grass, pots, pumpkins,
+    // barrels, ...), the same way the buffer delivery path does. Without it
+    // the get-start check holds the item during a sword swing, spin attack, or
+    // fall, and it never resumes.
+
+    // Item Textbox Mode for drops (pots, pumpkins, barrels, small trees, signs,
+    // grass blades). check_and_modify_item_actor forces a textbox on every
+    // item actor, so the mode is applied here, after the actor is initialised.
+    // Trap drops (a trap nibble other than 0xF) always keep their textbox,
+    // because the trap fires from that path.
+    let class = if itemid == 216 && placeholder_filler {
+        TEXTBOX_CLASS_FILLER
+    } else {
+        textbox_item_class(itemid)
+    };
+    if trapid == 0xF
+        && textbox_removed_for_class(itemid, class, RANDOMIZER_SETTINGS.item_textbox_mode)
+    {
+        (*item_actor).base.basebase.members.param1 |= 0x200;
+    } else {
+        (*item_actor).base.basebase.members.param1 &= !0x200u32;
+    }
+
+    // Release the get-start wait for this placed drop (see the comment above).
+    // Without this, no_longer_waiting stays 0 and the item is held during a sword
+    // swing, spin attack, or roll, which froze Link when an AP grass item was spin
+    // attacked.
+    (*item_actor).no_longer_waiting = 1;
 
     let mut forward_speed = 0.0;
     let mut velocity_y = 0.0;
@@ -1721,6 +2303,7 @@ fn pumpkin_drop_custom_item(
             *pos
         };
 
+        DROP_PLACEHOLDER_FILLER = (entry.item_word >> 13) & 1 == 0;
         let item_actor = spawn_item_on_destroy(
             roomid,
             drop_pos,
@@ -1754,6 +2337,88 @@ const BIG_POT_TABLE_MAGIC_VALUE: u32 = 0x5450_4742;
 /// pot drops again until its check is actually collected.
 const BIG_POT_DROPPED_MARK: u32 = 0xB16B;
 
+/// One pot shuffle entry (24 bytes, written by stagepatchhandler.py as struct
+/// "<8sBBHIIHH"): the stage name, room and layer (two pots can share a
+/// position in one stage on different layers), padding, the X/Z position as
+/// raw f32 bits, the item word, and the custom flag.
+#[repr(C, packed(1))]
+#[derive(Clone, Copy)]
+struct PotEntry {
+    stage:     [u8; 8],
+    room:      u8,
+    layer:     u8,
+    _pad:      u16,
+    px_bits:   u32,
+    pz_bits:   u32,
+    item_word: u16,
+    flag:      u16,
+}
+assert_eq_size!(PotEntry, [u8; 24]);
+
+/// Capacity of the pot table (POT_TABLE_* in symbols.yaml).
+const POT_TABLE_MAX: usize = 512;
+
+/// "POTS" little endian. Written by init_global_variables when any pot has an
+/// AP check.
+const POT_TABLE_MAGIC_VALUE: u32 = 0x5354_4F50;
+
+/// Set in a pot's params2 low 16 bits once its table item has dropped, so a
+/// repeated per-frame call doesn't drop it again.
+const POT_DROPPED_MARK: u32 = 0xB07E;
+
+/// "BLDI" little endian. Written by init_global_variables when any blade
+/// placeholder is important. Without it every blade keeps its textbox except
+/// in All mode.
+const BLADE_IMPORTANT_MAGIC_VALUE: u32 = 0x4944_4C42;
+
+/// True if the blade with this global number has an important outgoing
+/// placeholder (bit set in the BLADE_IMPORTANT_BITS bitmap by the patcher).
+unsafe fn blade_is_important(n: u32) -> bool {
+    if core::ptr::read_volatile(core::ptr::addr_of!(BLADE_IMPORTANT_MAGIC))
+        != BLADE_IMPORTANT_MAGIC_VALUE
+    {
+        return false;
+    }
+    let n = n as usize;
+    // The bitmap is 2048 bytes (16384 blade numbers). Past that, not important.
+    if n / 8 >= 2048 {
+        return false;
+    }
+    let byte = core::ptr::read_volatile(core::ptr::addr_of!(BLADE_IMPORTANT_BITS[n / 8]));
+    (byte >> (n % 8)) & 1 != 0
+}
+
+/// Finds a pot's table index from its X/Z position bits. Entries use the same
+/// layout as PumpkinEntry.
+fn find_pot_entry(room: u8, px_bits: u32, pz_bits: u32) -> Option<usize> {
+    unsafe {
+        if core::ptr::read_volatile(core::ptr::addr_of!(POT_TABLE_MAGIC)) != POT_TABLE_MAGIC_VALUE {
+            return None;
+        }
+        let count = (core::ptr::read_volatile(core::ptr::addr_of!(POT_TABLE_COUNT)) as usize)
+            .min(POT_TABLE_MAX);
+        let stage = core::ptr::read_unaligned(core::ptr::addr_of!(CURRENT_STAGE_NAME));
+        let layer = core::ptr::read_volatile(core::ptr::addr_of!(CURRENT_LAYER));
+        let mut loose: Option<usize> = None;
+        for index in 0..count {
+            let entry = core::ptr::read_unaligned(core::ptr::addr_of!(POT_TABLE_ENTRIES[index]));
+            if entry.stage == stage
+                && entry.room == room
+                && entry.px_bits == px_bits
+                && entry.pz_bits == pz_bits
+            {
+                if entry.layer == layer {
+                    return Some(index);
+                }
+                // Same pot position on another layer. Kept as a fallback in case the current
+                // layer doesn't match what the patcher recorded.
+                loose.get_or_insert(index);
+            }
+        }
+        loose
+    }
+}
+
 /// Finds a big pot's table index from its X/Z position bits. Entries use the
 /// same layout as PumpkinEntry.
 fn find_big_pot_entry(px_bits: u32, pz_bits: u32) -> Option<usize> {
@@ -1779,6 +2444,90 @@ fn find_big_pot_entry(px_bits: u32, pz_bits: u32) -> Option<usize> {
             }
         }
         None
+    }
+}
+
+/// Pot shuffle: drops the randomized item for a breaking regular pot (Tubo,
+/// dAcOTubo_c).
+///
+/// Pots no longer store their check in params2 (every bit there is needed by
+/// the vanilla drop logic), so the item is looked up by position in the
+/// patcher-written POT table, the same way big pots are. The current position
+/// is tried first, then the starting position in case the pot was moved before
+/// it broke.
+///
+/// Returns true if an item was dropped (or already dropped for this break),
+/// false if the pot should keep its vanilla drop.
+fn pot_drop_custom_item(pot: *mut actor::dAcOBase, roomid: u32, pos: *mut math::Vec3f) -> bool {
+    unsafe {
+        let px_bits = (*pot).members.base.pos.x.to_bits();
+        let pz_bits = (*pot).members.base.pos.z.to_bits();
+        let start_px_bits = (*pot).members.starting_pos.x.to_bits();
+        let start_pz_bits = (*pot).members.starting_pos.z.to_bits();
+
+        let index = match find_pot_entry(roomid as u8, px_bits, pz_bits)
+            .or_else(|| find_pot_entry(roomid as u8, start_px_bits, start_pz_bits))
+        {
+            Some(index) => index,
+            None => return false,
+        };
+
+        let entry = core::ptr::read_unaligned(core::ptr::addr_of!(POT_TABLE_ENTRIES[index]));
+        let local_flag = entry.flag & 0x3FF;
+        if local_flag == CUSTOM_FLAG_NONE {
+            return false;
+        }
+
+        // Pots use custom flag group 1 (extended pages).
+        if check_ap_custom_flag(local_flag | CUSTOM_FLAG_GROUP1) {
+            return false;
+        }
+
+        // Already dropped for this very break (repeated per-frame call)
+        if (*pot).members.base.param2 & 0xFFFF == POT_DROPPED_MARK {
+            return true;
+        }
+
+        let item_id = entry.item_word & 0x1FF;
+        let trap_nibble = ((entry.item_word >> 9) & 0xF) as u32;
+
+        // Loftwing and the Bird Statue unlock items keep their own item id (same rule
+        // as the other shuffled drops).
+        let new_itemid = if item_id == 219 || bird_statue_unlock_flag_index(item_id).is_some() {
+            item_id
+        } else {
+            dAcItem__determineFinalItemid(item_id as u64) as u16
+        };
+
+        // Same param2 layout spawn_item_on_destroy expects: bits 8-17 flag, bit 18
+        // velocity (item pops out), bits 19-22 trap id, bits 24-31 vanilla
+        // drop id (0xFF = none).
+        let synthetic_param2: u32 =
+            (0xFF << 24) | (1 << 18) | (trap_nibble << 19) | ((local_flag as u32) << 8);
+
+        let drop_pos = if pos.is_null() {
+            (*pot).members.base.pos
+        } else {
+            *pos
+        };
+
+        // Outgoing placeholders: importance from the table entry (see big pots).
+        DROP_PLACEHOLDER_FILLER = (entry.item_word >> 13) & 1 == 0;
+        let item_actor = spawn_item_on_destroy(
+            roomid,
+            drop_pos,
+            (*pot).members.base.rot.y,
+            new_itemid,
+            synthetic_param2,
+            true,
+        );
+
+        if item_actor.is_null() {
+            return false;
+        }
+
+        (*pot).members.base.param2 = ((*pot).members.base.param2 & 0xFFFF0000) | POT_DROPPED_MARK;
+        true
     }
 }
 
@@ -1847,6 +2596,7 @@ fn big_pot_drop_custom_item(pot: *mut actor::dAcOBase, roomid: u32, pos: *mut ma
             *pos
         };
 
+        DROP_PLACEHOLDER_FILLER = (entry.item_word >> 13) & 1 == 0;
         let item_actor = spawn_item_on_destroy(
             roomid,
             drop_pos,
@@ -1981,6 +2731,7 @@ fn barrel_drop_custom_item(
             *pos
         };
 
+        DROP_PLACEHOLDER_FILLER = (entry.item_word >> 13) & 1 == 0;
         let item_actor = spawn_item_on_destroy(
             roomid,
             drop_pos,
@@ -2240,6 +2991,7 @@ pub extern "C" fn bamboo_cut_drop_hook(tree: *mut u8) {
             core::ptr::write_volatile(tree.add(BAMBOO_DROP_PTR_OFFSET) as *mut usize, 0);
             return;
         }
+        DROP_PLACEHOLDER_FILLER = (entry.item_word >> 13) & 1 == 0;
 
         let item_id = entry.item_word & 0x1FF;
         let trap_nibble = ((entry.item_word >> 9) & 0xF) as u32;
@@ -2290,6 +3042,67 @@ pub extern "C" fn bamboo_cut_drop_hook(tree: *mut u8) {
 /// (written by asmpatchhandler). Signs have no vanilla drop, so a shuffled
 /// sign only spawns its randomized item; once that item is collected, the sign
 /// spawns nothing.
+
+/// One freestanding Item shuffle entry (24 bytes, written by
+/// stagepatchhandler.py as struct "<8sBBHIIHH": stage, room, layer, pad,
+/// the item's X/Z position as raw f32 bits, the item word (bits 0-8 item id,
+/// bits 9-12 trap nibble, bit 13 = important outgoing placeholder), and the
+/// custom flag.
+#[repr(C, packed(1))]
+#[derive(Clone, Copy)]
+struct FreestandingEntry {
+    stage:     [u8; 8],
+    room:      u8,
+    layer:     u8,
+    _pad:      u16,
+    px_bits:   u32,
+    pz_bits:   u32,
+    item_word: u16,
+    flag:      u16,
+}
+assert_eq_size!(FreestandingEntry, [u8; 24]);
+
+/// Capacity of the freestanding table (FREESTANDING_TABLE_* in symbols.yaml).
+const FREESTANDING_TABLE_MAX: usize = 512;
+
+/// "FSTD" little endian. Written by init_global_variables when any
+/// freestanding item has an AP check. Without it the table is ignored.
+const FREESTANDING_TABLE_MAGIC_VALUE: u32 = 0x4454_5346;
+
+/// Finds the freestanding table entry for the item actor at this stage and
+/// position. The stage must match exactly. The position must be within 0.5
+/// units, because the actor's position can be nudged after init, and the
+/// nearest entry wins.
+unsafe fn find_freestanding_entry(px: f32, pz: f32) -> Option<FreestandingEntry> {
+    if core::ptr::read_volatile(core::ptr::addr_of!(FREESTANDING_TABLE_MAGIC))
+        != FREESTANDING_TABLE_MAGIC_VALUE
+    {
+        return None;
+    }
+    let count = (core::ptr::read_volatile(core::ptr::addr_of!(FREESTANDING_TABLE_COUNT)) as usize)
+        .min(FREESTANDING_TABLE_MAX);
+    let stage = core::ptr::read_unaligned(core::ptr::addr_of!(CURRENT_STAGE_NAME));
+    let room = core::ptr::read_volatile(core::ptr::addr_of!(CURRENT_ROOM));
+    let layer = core::ptr::read_volatile(core::ptr::addr_of!(CURRENT_LAYER));
+
+    let mut best: Option<FreestandingEntry> = None;
+    let mut best_d2 = 0.25f32;
+    for index in 0..count {
+        let entry =
+            core::ptr::read_unaligned(core::ptr::addr_of!(FREESTANDING_TABLE_ENTRIES[index]));
+        if entry.stage != stage || entry.room != room || entry.layer != layer {
+            continue;
+        }
+        let dx = f32::from_bits(entry.px_bits) - px;
+        let dz = f32::from_bits(entry.pz_bits) - pz;
+        let d2 = dx * dx + dz * dz;
+        if d2 < best_d2 {
+            best_d2 = d2;
+            best = Some(entry);
+        }
+    }
+    best
+}
 
 /// Capacity of the sign table (SIGN_TABLE_* in symbols.yaml).
 const SIGN_TABLE_MAX: usize = 96;
@@ -2347,6 +3160,7 @@ pub extern "C" fn sign_cut_hook(sign: *mut u8) {
         if check_ap_custom_flag(local_flag | CUSTOM_FLAG_GROUP1) {
             return;
         }
+        DROP_PLACEHOLDER_FILLER = (entry.item_word >> 13) & 1 == 0;
 
         let item_id = entry.item_word & 0x1FF;
         let trap_nibble = ((entry.item_word >> 9) & 0xF) as u32;
@@ -2568,6 +3382,17 @@ pub unsafe fn blade_first_textbox_key(actor: *mut c_void) -> Option<u16> {
 /// its flag.
 unsafe fn grass_blade_cut(blade: *mut u8, roomid: u32, pos: *mut math::Vec3f, packed: u32) -> u32 {
     let flag = (packed & 0xFFFF) as u16;
+    // [GB] debug log: the flag a cut blade will set, and the blade's object
+    // address.
+    crate::debug::debug_print_nums(
+        c"[GB] cut f=%x blade=%x".as_ptr(),
+        flag as usize,
+        blade as usize,
+        0,
+        0,
+        0,
+        0,
+    );
     if pos.is_null() {
         return 0;
     }
@@ -2599,6 +3424,10 @@ unsafe fn grass_blade_cut(blade: *mut u8, roomid: u32, pos: *mut math::Vec3f, pa
         dAcItem__determineFinalItemid(own_id as u64) as u16
     };
     let blade_param2 = (BLADE_SYNTHETIC_PARAM2 & !(0xF << 19)) | (trap_id << 19);
+    // Outgoing placeholders: importance from bit 25 of the blade value (see the
+    // spawn-skip hook, which reads BLADE_IMPORTANT_BITS). Only placeholders
+    // (216) use it.
+    DROP_PLACEHOLDER_FILLER = (packed >> 25) & 1 == 0;
     let item_actor =
         spawn_item_on_destroy_marked(roomid, *pos, 0, spawn_id, blade_param2, BLADE_PARAM2_MARK);
     if item_actor.is_null() {
@@ -2796,7 +3625,11 @@ pub extern "C" fn grass_patch_begin_hook(patch: *mut c_void) {
         } else if grass_is_group2_flag(flag) {
             let item = (params2 >> 12) & 0x1FF;
             let trap = (params2 >> 21) & 0xF;
-            GRASS_CURRENT_BLADE_VALUE = (flag as u32) | (item << 12) | (trap << 21);
+            // Bit 25: the outgoing placeholder is important (progression/useful), so it
+            // keeps its textbox in every mode except All. Clear = filler.
+            let important = (params2 >> 25) & 1;
+            GRASS_CURRENT_BLADE_VALUE =
+                (flag as u32) | (item << 12) | (trap << 21) | (important << 25);
             GRASS_PATCH_SKIP = check_ap_custom_flag(flag) as u32;
             // Recreating the patch means any item from an earlier cut is gone.
             let (idx, bit) = grass_pending_bit(flag);
@@ -2878,7 +3711,8 @@ pub extern "C" fn grass_spawn_skip_hook(_shared: *mut c_void) -> u32 {
                 GRASS_CURRENT_BLADE_VALUE = 0;
                 return 2;
             }
-            GRASS_CURRENT_BLADE_VALUE = GRASS_BLADE_MODE_BIT | (flag as u32);
+            GRASS_CURRENT_BLADE_VALUE =
+                GRASS_BLADE_MODE_BIT | (flag as u32) | ((blade_is_important(n) as u32) << 25);
             return 0;
         }
         GRASS_PATCH_SKIP
@@ -2928,6 +3762,9 @@ pub extern "C" fn grass_cut_drop_hook(
         let synthetic_param2: u32 =
             (0xFF << 24) | (1 << 18) | (trap_nibble << 19) | (local_flag << 8);
 
+        // Outgoing placeholders: importance from params2 bit 25 (see
+        // grass_patch_begin_hook).
+        DROP_PLACEHOLDER_FILLER = (packed >> 25) & 1 == 0;
         let item_actor = spawn_item_on_destroy_marked(
             roomid,
             *pos,
@@ -3020,6 +3857,17 @@ pub extern "C" fn pot_spawn_custom_item(
             // position-keyed table.
             if (*pot).basebase.members.actorid == actor::ACTORID::OBJ_TUBO_BIG as u16 {
                 if big_pot_drop_custom_item(pot, roomid, pos) {
+                    // Bit 0 set = "an item was dropped", same as vanilla
+                    return 1;
+                }
+                return checkParam2OnDestroy(param2_s0x18, roomid, pos, param_4, param_5);
+            }
+
+            // Pots: the item comes from the position-keyed pot table (see
+            // patch_pot_entry). A pot with no table entry keeps its vanilla
+            // drop.
+            if (*pot).basebase.members.actorid == actor::ACTORID::OBJ_TUBO as u16 {
+                if pot_drop_custom_item(pot, roomid, pos) {
                     // Bit 0 set = "an item was dropped", same as vanilla
                     return 1;
                 }
@@ -4925,15 +5773,33 @@ pub extern "C" fn archipelago_check_item_buffer() {
 
             let player_pos_ptr = core::ptr::addr_of_mut!((*PLAYER_PTR).obj_base_members.base.pos);
 
+            // Incoming items follow the mode. The decision is made before the spawn so
+            // that check_and_modify_item_actor sees it during init (see
+            // SPAWN_TEXTBOX_OVERRIDE).
+            let incoming_id = (param1 & 0x1FF) as u16;
+            let incoming_trap = ((param2 >> 4) & 0xF) != 0xF;
+            let incoming_keep = matches!(incoming_id, 19 | 42..=47 | 90 | 91) || incoming_trap;
+            let incoming_removed = !incoming_keep
+                && textbox_removed_for_mode(incoming_id, RANDOMIZER_SETTINGS.item_textbox_mode);
+            // Subtype lives in param1 bits 20-22. 5 = forced get demo (the textbox), 4 =
+            // straight to the Get state with no demo (see create() and
+            // spawnItem4 in the decomp).
+            let spawn_param1 = if incoming_removed {
+                (param1 & !(0x7 << 20)) | (4 << 20)
+            } else {
+                param1
+            };
+            SPAWN_TEXTBOX_OVERRIDE = if incoming_removed { 1 } else { 0 };
             let item_actor: *mut dAcItem = actor::spawn_actor(
                 actor::ACTORID::ITEM,
                 (*ROOM_MGR).roomid.into(),
-                param1,
+                spawn_param1,
                 player_pos_ptr,
                 core::ptr::null_mut(),
                 core::ptr::null_mut(),
                 param2,
             ) as *mut dAcItem;
+            arm_pending_textbox(item_actor);
 
             AP_FORCE_FALLBACK_MODEL = false;
 
@@ -4941,8 +5807,21 @@ pub extern "C" fn archipelago_check_item_buffer() {
             NUMBER_OF_ITEMS = 0;
 
             if !item_actor.is_null() {
-                // Clear bit 9 to allow textbox display for AP items.
-                (*item_actor).base.basebase.members.param1 &= !0x200u32;
+                // Incoming items from other players follow the Item Textbox Mode. Progressive
+                // bow tiers (19, 90, 91) and stamina/tear items (42-47) keep
+                // the forced textbox, since their event paths depend on it.
+                // Trap items are handled by force_traps_to_have_textboxes.
+                let incoming_id = ((*item_actor).base.basebase.members.param1 & 0x1FF) as u16;
+                let incoming_is_trap = ((*item_actor).base.members.base.param2 >> 4) & 0xF != 0xF;
+                let keep_textbox =
+                    matches!(incoming_id, 19 | 42..=47 | 90 | 91) || incoming_is_trap;
+                if !keep_textbox
+                    && textbox_removed_for_mode(incoming_id, RANDOMIZER_SETTINGS.item_textbox_mode)
+                {
+                    (*item_actor).base.basebase.members.param1 |= 0x200;
+                } else {
+                    (*item_actor).base.basebase.members.param1 &= !0x200u32;
+                }
                 (*item_actor).prevent_timed_despawn = 1;
                 (*item_actor).no_longer_waiting = 1;
 

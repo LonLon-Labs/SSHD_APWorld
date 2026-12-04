@@ -284,7 +284,16 @@ struct SyncState {
     stone_wait: Option<StoneWait>,
     // Bumped on every stone pick so consecutive picks get different seeds.
     hint_counter: u64,
+    // Last location / position pushed to DataStorage by the tracker sync.
+    // `None` forces a push (set on connect).
+    tracker_location_last: Option<(String, i64, i64, i64)>,
+    tracker_position_last: Option<[f32; 3]>,
+    // When the position key was last written, for the 100 ms write interval.
+    tracker_position_at: Option<Instant>,
 }
+
+/// Minimum gap between tracker position writes to DataStorage.
+const TRACKER_POSITION_INTERVAL: Duration = Duration::from_millis(100);
 
 /// Most locations a single poll may newly report before it is held back as
 /// suspicious. Real play finds a handful at once at most.
@@ -332,6 +341,9 @@ impl SyncState {
             hinted_locations: HashSet::new(),
             stone_wait: None,
             hint_counter: 0,
+            tracker_location_last: None,
+            tracker_position_last: None,
+            tracker_position_at: None,
         }
     }
 }
@@ -582,6 +594,10 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
                         send(&output, WorkerEvent::Status("Connected".to_string()));
                         log!(&output, "[AP] Connected.");
                         ap_connected = true;
+                        // Force a fresh tracker location/position push for this slot.
+                        sync.tracker_location_last = None;
+                        sync.tracker_position_last = None;
+                        sync.tracker_position_at = None;
                         send(&output, WorkerEvent::Connected);
                         // Tags the slot options ask for (DeathLink / BreathLink).
                         let mut want_tags: Vec<&'static str> = Vec::new();
@@ -1246,6 +1262,76 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
                             };
                             log!(&output, "[AP] Location {loc} was checked outside the game; delivering its item (code {code}).");
                             sync.delivery.queue_external(code);
+                        }
+                    }
+                }
+
+                // Tracker sync (DataStorage): mirror Link's live stage, layer,
+                // room and entrance, and his X/Y/Z position, for this slot. The
+                // location key is written only when one of those four values
+                // changes; the position key only when X/Y/Z change. Both are
+                // checked every tick (~60 Hz), so changes are pushed right away.
+                if seed_ok {
+                    let stage_info: Option<ap_ipc::ApStageInfo> = match mem.read_bytes(
+                        root_addr + offsets::STAGE_INFO,
+                        std::mem::size_of::<ap_ipc::ApStageInfo>(),
+                    ) {
+                        Ok(raw) => Some(ap_ipc::bytes::read(&raw)),
+                        Err(_) => None,
+                    };
+                    let player_info: Option<ap_ipc::ApPlayerInfo> = match mem.read_bytes(
+                        root_addr + offsets::PLAYER_INFO,
+                        std::mem::size_of::<ap_ipc::ApPlayerInfo>(),
+                    ) {
+                        Ok(raw) => Some(ap_ipc::bytes::read(&raw)),
+                        Err(_) => None,
+                    };
+                    if let (Some(stage), Some(player)) = (stage_info, player_info) {
+                        let layer = stage.layer as i64;
+                        let room = stage.room as i64;
+                        let entrance = stage.entrance as i64;
+                        let stage_code = sync.link_monitor.stage_code.clone();
+                        let location = (stage_code.clone(), layer, room, entrance);
+                        let location_changed = sync.tracker_location_last.as_ref() != Some(&location);
+
+                        let player_valid = player.valid != 0;
+                        let (px, py, pz) = (player.pos_x, player.pos_y, player.pos_z);
+                        let position_changed = player_valid
+                            && sync.tracker_position_last != Some([px, py, pz])
+                            && sync.tracker_position_at.map_or(true, |t| t.elapsed() >= TRACKER_POSITION_INTERVAL);
+
+                        if location_changed || position_changed {
+                            if let Some(client) = conn.client_mut() {
+                                let seed = client.seed_name().to_string();
+                                let slot = client.this_player().name().to_string();
+                                if location_changed {
+                                    let value = serde_json::json!({
+                                        "stage": stage_code,
+                                        "stage_name": links::stage_display_name(&stage_code),
+                                        "layer": layer,
+                                        "room": room,
+                                        "entrance": entrance,
+                                    });
+                                    let key = format!("sshd_rs_{seed}_{slot}_tracker_location");
+                                    match client.set(key, value, false) {
+                                        Ok(()) => {
+                                            sync.tracker_location_last = Some(location);
+                                        },
+                                        Err(e) => vlog!("[Tracker] location push failed: {e}"),
+                                    }
+                                }
+                                if position_changed {
+                                    let value = serde_json::json!({ "x": px, "y": py, "z": pz });
+                                    let key = format!("sshd_rs_{seed}_{slot}_tracker_position");
+                                    match client.set(key, value, false) {
+                                        Ok(()) => {
+                                            sync.tracker_position_last = Some([px, py, pz]);
+                                            sync.tracker_position_at = Some(Instant::now());
+                                        },
+                                        Err(e) => vlog!("[Tracker] position push failed: {e}"),
+                                    }
+                                }
+                            }
                         }
                     }
                 }

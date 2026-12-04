@@ -42,8 +42,13 @@ pub struct RandomizerSettings {
                                         * Was padding; the struct size is unchanged. */
     pub ap_seed:                   [u8; 8], // u64 LE, 0 = unknown
     pub ap_slot_name:              [u16; 17], // UTF-16, null terminated
+    pub item_textbox_mode:         u8,      /* Which items skip their textbox (item.rs,
+                                             * textbox_removed_for_mode). 0 = Off (every item
+                                             * has a textbox), 1 = Rupees, 2 = All Filler Items,
+                                             * 3 = All Non-Important, 4 = All. Written by
+                                             * init_global_variables at byte 50. */
 }
-assert_eq_size!([u8; 50], RandomizerSettings);
+assert_eq_size!([u8; 51], RandomizerSettings);
 
 // IMPORTANT: when using vanilla code, the start point must be declared in
 // symbols.yaml and then added to this extern block.

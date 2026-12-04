@@ -8,9 +8,9 @@ This APWorld allows you to play Skyward Sword HD in a multiworld randomizer with
 
 ## Features
 
-- **1400+ Locations**: All chests, closets, NPCs, pots, barrels, goddess cubes/chests, bird statues, and more
+- **15000+ Locations**: All chests, closets, NPCs, pots, barrels, goddess cubes/chests, bird statues, and more
 - **250+ Items**: Progression items, equipment, tablets, keys, consumables
-- **Full Logic Support**: Ensures you always have items needed to progress
+- **Full Logic Support**: Ensures you always have items needed to progress (except for grass, that's only partial because I'm lazy)
 - **40+ Options**: Customize starting items, logic difficulty, item placement
 - **Custom Logos**: Replace title screen with Archipelago branding
 - **Custom Item Models**: Replace Archipelago Item with Archipelago/Unofficial Archipelago logo

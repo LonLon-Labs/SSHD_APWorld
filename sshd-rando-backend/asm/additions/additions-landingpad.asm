@@ -424,6 +424,9 @@ b.eq sign_cut_hook
 cmp w8, #124
 b.eq sign_wait_hook
 
+cmp w8, #125
+b.eq type1_dispatch_hook
+
 ret ; this should never be reached
 
 ; Wrapper for custom_event_commands.
@@ -458,5 +461,28 @@ eor w16, w16, w16, lsr #15
 eor w16, w16, w16, lsl #7
 mov w8, w16
 ret
+
+; Flow type-1 dispatch hook (fix-collecting-items.asm, Ghidra 0xdb34a4). Replaces the handler
+; load in the executor: x23 = flow manager, x26 = current element. Returns x8 = the handler to
+; call. While the silent item-get window is open, type1_should_skip advances the flow past a
+; message element, and x8 becomes a no-op that returns "continue".
+.global type1_dispatch_hook
+type1_dispatch_hook:
+    stp x30, xzr, [sp, #-16]!
+    mov x0, x23
+    mov x1, x26
+    bl type1_should_skip
+    cbnz w0, 1f
+    ldr x8, [x23]
+    ldr x8, [x8, #0x40]
+    ldp x30, xzr, [sp], #16
+    ret
+1:
+    adr x8, type1_skip_noop
+    ldp x30, xzr, [sp], #16
+    ret
+type1_skip_noop:
+    mov w0, #1
+    ret
 
 ; ends at 0x712e0a7000

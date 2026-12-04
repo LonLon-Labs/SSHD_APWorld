@@ -483,6 +483,20 @@ def determine_check_patches(
                 grass_blade["count"],
             )
 
+        # Blade mode: every blade location records whether its placeholder is important, by
+        # global blade number (location.grass_blade["index"], the same numbering the game's
+        # blade base uses).
+        if (
+            grass_blade is not None
+            and world.setting("grass_shuffle") == "blades"
+            and item is not None
+        ):
+            stage_patch_handler.set_blade_importance(
+                grass_blade["index"],
+                item.id == AP_PLACEHOLDER_ITEMID
+                and bool(getattr(location, "ap_big_chest", False)),
+            )
+
         for path in location.patch_paths:
             if stage_patch_match := STAGE_PATCH_PATH_REGEX.match(path):
                 stage = stage_patch_match.group("stage")
@@ -564,6 +578,10 @@ def determine_check_patches(
                     custom_flag,
                     original_itemid,
                     tbox_subtype,
+                    ap_important=(
+                        item.id == AP_PLACEHOLDER_ITEMID
+                        and bool(getattr(location, "ap_big_chest", False))
+                    ),
                 )
 
             if event_patch_match := EVENT_PATCH_PATH_REGEX.match(path):

@@ -1191,6 +1191,22 @@
     - "off": "Small cutscenes will play as normal."
     - "on": "Certain small cutscenes will be skipped. This currently includes the Sandship switch and generator cutscenes."
 
+- name: item_textbox_mode
+  default_option: all_filler
+  pretty_name: Item Textbox Mode
+  pretty_options:
+    - "Off"
+    - Rupees
+    - All Filler Items
+    - All Non-Important
+    - All
+  options:
+    - "off": "Every item shows its textbox."
+    - rupees: "Only Rupees skip their textbox and pop up above Link's head. Every other item shows its textbox."
+    - all_filler: "Filler items, including Rupees, skip their textbox and pop up above Link's head. Every other item shows its textbox."
+    - all_non_important: "Only progression, key and progressive items show a textbox. Filler and useful items (such as maps and heart pieces) pop up above Link's head."
+    - all: "No items show a textbox. This may cause issues."
+
 ######################
 ## Cosmetic Options ##
 ######################

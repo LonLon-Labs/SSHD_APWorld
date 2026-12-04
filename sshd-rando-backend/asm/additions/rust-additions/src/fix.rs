@@ -55,27 +55,187 @@ extern "C" {
     ) -> u64;
 }
 
+/// Frames left in the silent item-get window. fix_item_get refreshes it while
+/// a silver rupee or Archipelago item's get demo runs; main_loop_inject counts
+/// it down each frame.
+pub static mut SILENT_GET_FRAMES: u32 = 0;
+
+/// Start node of the silent TBox get flow (003_204) in 003-ItemGet.msbf.
+pub const TBOX_SILENT_NODE: u32 = 776;
+
+/// Skips taken in the current silent window (reset when the window opens).
+pub static mut SILENT_SKIPS: u32 = 0;
+
+/// Terminal silent skip (next == 0xFFFF): ends the flow the way the Wii
+/// dFlow_c::clear() does (done byte at mgr+0x16 = 1, index at mgr+0x10 = -1).
+/// Set to false to fall back to letting the vanilla message run.
+const TERMINAL_SILENT_END: bool = true;
+
+/// Bisect switch: clear w25 (the get-demo wait flag) for silent gets. Needed
+/// for the sword-swing / falling softlock; turned off to isolate a crash.
+const SILENT_CLEAR_W25: bool = false;
+
+/// Bisect switch: treat every big-animation (index 1) get as silent, not just
+/// the listed IDs.
+const SILENT_BIG_GETS: bool = true;
+
+/// Called from the executor's type-1 dispatch hook (additions-landingpad.asm,
+/// index 125). If the silent window is open and the element is a message
+/// (command 43), advances the flow index to the element's next, so the message
+/// never starts. Returns 1 when it skipped.
+#[no_mangle]
+pub extern "C" fn type1_should_skip(mgr: *mut u8, elem: *const u8) -> u32 {
+    unsafe {
+        if SILENT_GET_FRAMES == 0 {
+            return 0;
+        }
+        let command = core::ptr::read_unaligned(elem.add(10) as *const u16);
+        let next = core::ptr::read_unaligned(elem.add(8) as *const u16);
+        if command != 43 && command != 3 {
+            return 0;
+        }
+        if SILENT_SKIPS >= 8 {
+            return 0;
+        }
+        if next == 0xFFFF {
+            if !TERMINAL_SILENT_END {
+                return 0;
+            }
+            SILENT_SKIPS += 1;
+            core::ptr::write_volatile(mgr.add(0x16), 1u8);
+            core::ptr::write_unaligned(mgr.add(0x10) as *mut u32, 0xFFFF_FFFF);
+            return 1;
+        }
+        SILENT_SKIPS += 1;
+        core::ptr::write_unaligned(mgr.add(0x10) as *mut u32, next as u32);
+        1
+    }
+}
+
 // IMPORTANT: when adding functions here that need to get called from the game,
 // add `#[no_mangle]` and add a .global *symbolname* to
 // additions/rust-additions.asm
 #[no_mangle]
-pub extern "C" fn fix_item_get() {
+pub extern "C" fn fix_item_get(item_id: u64) {
+    // Read the animation index from w9 before any compiled code can touch it.
+    let anim_index: u32;
     unsafe {
-        let mut item_animation_index: u8;
+        asm!("mov {0:w}, w9", out(reg) anim_index);
+    }
+    // Crash bisect: one print per trap pickup, before the body runs.
+    // NOTE (known issue): trap pickups from pots can crash in Ryujinx if this
+    // trace is removed. Keep it in until the root cause is fixed. The crash was
+    // not reproduced with the trace in. The trap-enter print and the FIG_TAG /
+    // FIG_ID writes in fix_item_get_body are part of this trace. Root cause not
+    // yet found: traps take the normal get demo and the AP textbox path
+    // (command 81), while AP items take the silent path.
+    if item_id == 34 {
+        unsafe {
+            debug::debug_print_nums(
+                b"[FIG] trap enter anim=%d\0".as_ptr() as *const c_char,
+                anim_index as usize,
+                0,
+                0,
+                0,
+                0,
+                0,
+            );
+        }
+    }
+    let ret = unsafe { fix_item_get_body(item_id, anim_index) };
+    // The hook reads its result from w8. Write it last so no compiler temporary
+    // can overwrite it.
+    unsafe {
+        asm!("mov w8, {0:w}", in(reg) ret, options(nostack));
+    }
+}
 
-        asm!(
-            "mov w8, w9", // put animation index back into w8
-            "mov w25, #0x4", // default to not allowing immediate item gets
-            "mov {0:w}, w9",
-            out(reg) item_animation_index,
-        );
+// Crash bisect: last checkpoint reached by fix_item_get_body. Plain static
+// writes, no logging, so the pickup timing is left alone. Read and printed by
+// main_loop_inject.
+pub static mut FIG_TAG: u8 = 0;
+pub static mut FIG_ID: u64 = 0;
 
+unsafe fn fix_item_get_body(item_id: u64, anim_index: u32) -> u32 {
+    // The vanilla result is the animation index. Changes below set `ret` instead
+    // of writing w8 with asm, which the compiler could overwrite.
+    let mut ret: u32 = anim_index;
+    unsafe {
+        FIG_TAG = 0;
+        FIG_ID = item_id;
+        let item_animation_index: u8 = anim_index as u8;
+
+        // Silent window for silver rupees, gold rupees, and Archipelago items: keep it
+        // open while their get demo waits (this runs every frame of the demo), and use
+        // the small get animation (index 0) so the big gorgeous pose and overlay don't
+        // play. The argument is the item ID (x0 from getItemId at the hook
+        // site), not an actor.
+        let silent_id = (item_id & 0xFFFF) as u16;
+        // Big (gorgeous) gets are included, since the bow and bird statue unlocks use
+        // that animation and their textbox is skipped the same way. Stamina fruit is
+        // not listed: a replaced fruit is given as its replacement item, whose own ID
+        // and the textbox mode decide the textbox.
+        crate::item::scan_216_items_tick();
+        FIG_TAG = 1;
+        // The get demo waits on w25 for every get, not only silent ones. Clear it here
+        // so a sword swing or fall doesn't leave a non-silent (textbox) get
+        // waiting forever.
+        if SILENT_CLEAR_W25 {
+            asm!("mov w25, #0");
+        }
+        if (matches!(
+            silent_id,
+            2 | 3
+                | 4
+                | 6
+                | 8
+                | 28
+                | 32
+                | 33
+                | 40
+                | 41
+                | 57
+                | 60
+                | 63
+                | 64
+                | 70
+                | 100
+                | 101
+                | 102
+                | 103
+                | 104
+                | 114
+                | 116
+                | 125
+                | 128
+                | 131
+                | 134
+                | 216
+        ) || (SILENT_BIG_GETS && item_animation_index == 1))
+            && crate::item::silent_textbox_removed(silent_id)
+        {
+            if SILENT_GET_FRAMES == 0 {
+                SILENT_SKIPS = 0;
+            }
+            SILENT_GET_FRAMES = 120;
+            // The get demo waits for w25 = 0 before it finishes. Vanilla only clears it in
+            // water or while sliding, so a sword swing or a fall left the demo waiting
+            // forever. Clear it here for every silent get.
+            if SILENT_CLEAR_W25 {
+                asm!("mov w25, #0");
+            }
+            if item_animation_index <= 1 {
+                ret = 0;
+            }
+        }
+
+        FIG_TAG = 2;
         // Handle bounds check that was replaced
         if item_animation_index > 3 {
             // Don't null the event name (x20). Instead clamp to small animation
             // to avoid strlen(NULL) crashes with Goddess Chests.
-            asm!("mov w8, #0"); // clamp to small animation
-            return;
+            ret = 0; // clamp to small animation
+            return ret;
         }
 
         // Safety: PLAYER_PTR can go null mid-animation if the player object
@@ -85,14 +245,14 @@ pub extern "C" fn fix_item_get() {
         // null-pointer data abort.
         if PLAYER_PTR.is_null() {
             unsafe {
-                asm!("mov w8, #0"); // clamp to small animation, same as the
-                                    // bounds-check bail-out above
+                ret = 0; // clamp to small animation, same as the
+                         // bounds-check bail-out above
             }
-            return;
+            return ret;
         }
 
+        FIG_TAG = 3;
         let current_action = (*PLAYER_PTR).current_action;
-
         // If in water or sliding, allow immediate item gets
         if ((*PLAYER_PTR).action_flags >> 18) & 0x1 == 1
             || current_action == player::PLAYER_ACTIONS::SLIDING
@@ -103,10 +263,21 @@ pub extern "C" fn fix_item_get() {
             // If should be a big item get animation, make it a small one
             // Big item gets don't work properly under water :(
             if item_animation_index == 1 && current_action != player::PLAYER_ACTIONS::SLIDING {
-                asm!("mov w8, #0");
+                ret = 0;
             }
         }
+
+        FIG_TAG = 4;
+        // Spin attack: the get demo waits on w25 (default 4 = no immediate gets). The
+        // water/sliding branch above is the only place that clears it, so a pickup
+        // during a spin attack waited forever. Clear it here for spin attacks only;
+        // rolls are left alone (see the roll crash investigation).
+        if current_action == player::PLAYER_ACTIONS::SPIN_ATTACK {
+            asm!("mov w25, #0");
+        }
     }
+    FIG_TAG = 5;
+    ret
 }
 
 #[no_mangle]

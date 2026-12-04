@@ -850,6 +850,71 @@ F000: # Skyloft
       posy: 114
 
 F001r:
+  # Pots 1-5: move to layer 0. Pots 6-7 are duplicates of pots 4-5 (same spots) and are removed.
+  - name: Move Knight Academy pot 1 from layer 1 to layer 0
+    type: objmove
+    id: 0xFC75
+    hardcoded_id: 0xFC75
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 2 from layer 1 to layer 0
+    type: objmove
+    id: 0xFC76
+    hardcoded_id: 0xFC76
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 3 from layer 1 to layer 0
+    type: objmove
+    id: 0xFC77
+    hardcoded_id: 0xFC77
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 4 spot (FC78) from layer 1 to layer 0
+    type: objmove
+    id: 0xFC78
+    hardcoded_id: 0xFC78
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 4 second spot (FC78) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC78
+    hardcoded_id: 0xFFA2
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 5 (FC79) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC79
+    hardcoded_id: 0xFC79
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Remove Knight Academy pots 6-7 duplicates on layer 3
+    type: objdelete
+    ids:
+      - 0xFC81
+      - 0xFC82
+    layer: 3
+    room: 0
+    objtype: OBJ
+  - name: Remove Knight Academy pot 4/5 duplicates on layer 4
+    type: objdelete
+    ids:
+      - 0xFC78
+      - 0xFC79
+    layer: 4
+    room: 0
+    objtype: OBJ
   - name: Remove nighttime NPCs
     type: objdelete
     ids:
@@ -4122,6 +4187,127 @@ F302: # Lanayru Gorge
       name: ECactus
 
 F303: # Lanayru Caves
+  # Pots and barrels: move to layer 0 (keep IDs unless they clash; FFA0/FFA1 are new IDs)
+  - name: Move Lanayru Caves pot spot A1 (FC59) from layer 1 to layer 0
+    type: objmove
+    id: 0xFC59
+    hardcoded_id: 0xFC59
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot A2 (FC5A) from layer 1 to layer 0
+    type: objmove
+    id: 0xFC5A
+    hardcoded_id: 0xFC5A
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot A3 (FC5B) from layer 1 to layer 0
+    type: objmove
+    id: 0xFC5B
+    hardcoded_id: 0xFC5B
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B1 (FC5B) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5B
+    hardcoded_id: 0xFFA0
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B2 (FC5C) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5C
+    hardcoded_id: 0xFC5C
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B3 (FC5D) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5D
+    hardcoded_id: 0xFC5D
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B4 (FC5E) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5E
+    hardcoded_id: 0xFC5E
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B5 (FC5F) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5F
+    hardcoded_id: 0xFC5F
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B6 (FC60) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC60
+    hardcoded_id: 0xFC60
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves barrel 5 (FC59) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC59
+    hardcoded_id: 0xFFA1
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves barrel 6 (FC61) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC61
+    hardcoded_id: 0xFC61
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves barrel 7 (FC62) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC62
+    hardcoded_id: 0xFC62
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Remove Lanayru Caves duplicate pots/barrels on layer 3
+    type: objdelete
+    ids:
+      - 0xFC59
+      - 0xFC5A
+      - 0xFC5B
+    layer: 3
+    room: 0
+    objtype: OBJ
+  - name: Remove Lanayru Caves duplicate pots/barrels on layer 4
+    type: objdelete
+    ids:
+      - 0xFC5A
+      - 0xFC5B
+      - 0xFC5C
+      - 0xFC5D
+      - 0xFC5E
+      - 0xFC5F
+      - 0xFC59
+      - 0xFC60
+      - 0xFC61
+    layer: 4
+    room: 0
+    objtype: OBJ
   # Removed all flags and default to layer 0
   - name: Layer override
     type: layeroverride
@@ -6013,6 +6199,15 @@ B300: # Moldarach Boss Room
         layer: 1
 
 D301: # Sandship A (main)
+  # Captain's Cabin pots 3-4 are duplicates of pots 1-2 (same spots) on layer 3
+  - name: Remove Captain's Cabin duplicate pots on layer 11
+    type: objdelete
+    ids:
+      - 0xFC1C
+      - 0xFC1D
+    layer: 11
+    room: 14
+    objtype: OBJ
   - name: Yeet Sandship Intro Cutscene 1
     type: objpatch
     index: 0

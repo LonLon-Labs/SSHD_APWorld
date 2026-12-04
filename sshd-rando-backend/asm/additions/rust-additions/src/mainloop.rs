@@ -137,6 +137,20 @@ fn handle_goddess_chest_unlock_flag() {
 
 #[no_mangle]
 pub extern "C" fn main_loop_inject() -> *mut c_void {
+    unsafe {
+        if crate::fix::SILENT_GET_FRAMES > 0 {
+            crate::fix::SILENT_GET_FRAMES -= 1;
+        }
+    }
+
+    crate::item::scan_216_items_tick();
+    // Hold AP placeholders on the ground while Link rolls or spin attacks, so the
+    // get-start check cancels the pickup instead of starting a demo mid-move.
+    crate::item::hold_ap_items_for_roll_and_spin();
+    // Stop the timed despawn of placed Archipelago drops (grass, pots, signs,
+    // pumpkins).
+    crate::item::keep_placed_drops_alive();
+
     // Soft-reset button combo
     if (input::check_button_held_down(input::BUTTON_INPUTS::LEFT_STICK_BUTTON)
         && input::check_button_held_down(input::BUTTON_INPUTS::A_BUTTON)

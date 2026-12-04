@@ -1065,10 +1065,10 @@ class AllowFlyingAtNight(Toggle):
 
 class RandomizeLoftwing(Choice):
     """
-    Controls whether storyflag 27 (Loftwing unlocked) is set at game start.
-    Off: Do not start with Loftwing unlocked.
-    On: Start with Loftwing unlocked.
-    Default: Randomly choose Off or On during seed generation.
+    Controls whether Loftwing is unlocked at game start (storyflag 27).
+    Off: Start with Loftwing unlocked.
+    On: Loftwing is not unlocked at start and is randomized into the item pool.
+    Random: Randomly choose Off or On during seed generation.
     """
     display_name = "Start with Loftwing"
     option_off = 0
@@ -1709,6 +1709,24 @@ class ArchipelagoItemModel(Choice):
     default = 1
 
 
+class ItemTextboxMode(Choice):
+    """
+    Which items skip their textbox (and pop up above Link's head instead).
+    Off: Every item shows its textbox.
+    Rupees: Only Rupees skip their textbox.
+    All Filler Items: Filler items, including Rupees, skip their textbox.
+    All Non-Important: Only progression, key and progressive items show a textbox.
+    All: No items show a textbox. This may cause issues.
+    """
+    display_name = "Item Textbox Mode"
+    option_off = 0
+    option_rupees = 1
+    option_all_filler = 2
+    option_all_non_important = 3
+    option_all = 4
+    default = 2
+
+
 class SpawnHearts(Toggle):
     """
     If enabled, hearts can spawn from defeated enemies, broken pots/barrels,
@@ -2341,6 +2359,7 @@ class SSHDOptions(PerGameCommonOptions):
     use_alternative_logo: UseAlternativeLogo
     archipelago_item_model: ArchipelagoItemModel
     spawn_hearts: SpawnHearts
+    item_textbox_mode: ItemTextboxMode
     language: Language
     daytime_sky_color: DaytimeSkyColor
     nighttime_sky_color: NighttimeSkyColor
@@ -2632,6 +2651,7 @@ sshd_option_groups = [
     ]),
     OptionGroup("Gameplay Settings", [
         SpawnHearts,
+        ItemTextboxMode,
     ]),
     OptionGroup("Cheats", [
         CheatInfiniteHealth,

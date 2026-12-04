@@ -886,6 +886,8 @@ pub(crate) fn check_counts(
     own_slot: i64,
 ) -> Option<CheckCounts> {
     let mut all_codes: HashSet<i64> = slot_data.custom_flag_to_location.values().copied().collect();
+    // Grass blade locations (blade mode) live in their own flag map.
+    all_codes.extend(slot_data.blade_flag_to_location.values().copied());
     if all_codes.is_empty() {
         return None;
     }
@@ -957,6 +959,17 @@ mod check_count_tests {
         let c = check_counts(&sd, &checked, 1).unwrap();
         assert_eq!(c.ap_total, 1);
         assert_eq!(c.ap_checked, 1);
+        assert_eq!(c.normal_checked, 1);
+    }
+
+    #[test]
+    fn blade_locations_count_toward_totals() {
+        let mut sd = slot_data();
+        let base = check_counts(&sd, &HashSet::new(), 1).unwrap().normal_total;
+        sd.blade_flag_to_location.insert(7, 400);
+        sd.blade_flag_to_location.insert(8, 401);
+        let c = check_counts(&sd, &HashSet::from([400]), 1).unwrap();
+        assert_eq!(c.normal_total, base + 2);
         assert_eq!(c.normal_checked, 1);
     }
 }

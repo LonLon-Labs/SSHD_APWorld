@@ -255,8 +255,31 @@ main:
     ## Size: 4
     SKY_CLOUD_COLORS: 0x712e54b6bc
 
-    ## Size: 50 (who knows how many settings we'll get in the future)
+    ## Size: 51 (byte 50 = item_textbox_mode, see item.rs textbox_removed_for_mode)
     RANDOMIZER_SETTINGS: 0x712e54b6c0
+
+    ## Freestanding Item Shuffle: stage + room + layer + position keyed table (see
+    ## find_freestanding_entry in item.rs). 512 entries of 24 bytes (FREESTANDING_TABLE_MAX in
+    ## item.rs and stagepatchhandler.py), starts after the sign table (0x712e54f228). Ends
+    ## 0x712e552248; the pot table and blade bitmap were moved up to make room.
+    FREESTANDING_TABLE_MAGIC: 0x712e54f240
+    FREESTANDING_TABLE_COUNT: 0x712e54f244
+    FREESTANDING_TABLE_ENTRIES: 0x712e54f248
+
+    ## Pot (Tubo) Shuffle: stage + room + layer + position keyed table (see find_pot_entry in
+    ## item.rs). 512 entries of 24 bytes. Room and layer are needed because two pots can share a
+    ## position in one stage when they're on different layers. Ends 0x712e556008.
+    POT_TABLE_MAGIC: 0x712e553000
+    POT_TABLE_COUNT: 0x712e553004
+    POT_TABLE_ENTRIES: 0x712e553008
+
+    ## Blade importance bitmap (grass blade mode): one bit per global blade number,
+    ## set when that blade's outgoing placeholder is progression/useful. 2048 bytes
+    ## (16384 bits, covers every blade number the 14-bit params2 base can hold). Moved past
+    ## the pot table (which now ends 0x712e556008) to 0x712e557000. UNVERIFIED: that
+    ## 0x712e557004..0x712e557804 is mapped and unused by anything else.
+    BLADE_IMPORTANT_MAGIC: 0x712e557000
+    BLADE_IMPORTANT_BITS: 0x712e557004
 
     ## Decoupled Goddess Cubes. Lives in the same patcher-written config area as
     ## RANDOMIZER_SETTINGS (free space up to RANDOM_MUSIC_DATA); the game only reads it.

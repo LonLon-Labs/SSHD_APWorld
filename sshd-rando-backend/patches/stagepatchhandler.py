@@ -262,6 +262,22 @@ def patch_tbox(
     return -1
 
 
+def _freestanding_table_entry(
+    obj: dict, itemid: int, trapid: int, custom_flag: int, important: bool
+) -> tuple[int, int, int, int] | None:
+    """Table entry (px_bits, pz_bits, item_word, flag) for a patched freestanding item,
+    or None when it has no AP check. Used by Item objects and dusk relics."""
+    if custom_flag == -1 or (custom_flag & 0x3FF) == 0x3FF:
+        return None
+    trap_nibble = (254 - trapid) if trapid else 0xF
+    if not (0 <= trap_nibble <= 0xF):
+        raise Exception(f"Freestanding item has invalid trap id {trapid}.")
+    if not (0 <= itemid <= 0x1FF):
+        raise Exception(f"Freestanding item has item id {itemid} that doesn't fit in 9 bits.")
+    item_word = (itemid & 0x1FF) | (trap_nibble << 9) | (0x2000 if important else 0)
+    return (_f32_bits(obj["posx"]), _f32_bits(obj["posz"]), item_word, custom_flag & 0xFFFF)
+
+
 def patch_freestanding_item(
     bzs: dict,
     itemid: int,
@@ -269,7 +285,8 @@ def patch_freestanding_item(
     trapid: int,
     custom_flag: int,
     original_itemid: int,
-):
+    important: bool = False,
+) -> tuple[int, int, int, int] | None:
     id = int(object_id_str, 0)
     freestanding_item: dict | None = next(
         filter(
@@ -314,6 +331,24 @@ def patch_freestanding_item(
             freestanding_item["params2"], 0x3F, 18, original_itemid
         )
 
+    # Freestanding Item shuffle: return a table entry (position, item word, flag). The
+    # stage name is added by the caller. Only AP checks (custom flag set) get an entry;
+    # vanilla freestanding items keep the forced textbox.
+    if custom_flag == -1 or (custom_flag & 0x3FF) == 0x3FF:
+        return None
+    trap_nibble = (254 - trapid) if trapid else 0xF
+    if not (0 <= trap_nibble <= 0xF):
+        raise Exception(f"Freestanding item '{hex(id)}' has invalid trap id {trapid}.")
+    if not (0 <= itemid <= 0x1FF):
+        raise Exception(f"Freestanding item '{hex(id)}' has item id {itemid} that doesn't fit in 9 bits.")
+    item_word = (itemid & 0x1FF) | (trap_nibble << 9) | (0x2000 if important else 0)
+    return (
+        _f32_bits(freestanding_item["posx"]),
+        _f32_bits(freestanding_item["posz"]),
+        item_word,
+        custom_flag & 0xFFFF,
+    )
+
 
 def patch_dusk_relic(
     bzs: dict,
@@ -322,13 +357,14 @@ def patch_dusk_relic(
     trapid: int,
     custom_flag: int = 0x3FF,
     original_itemid: int = 0,
-) -> None:
+    important: bool = False,
+) -> tuple[int, int, int, int] | None:
 
     # Vanilla dusk relics with no AP custom flag are left alone. A dusk relic that
     # has an AP custom flag must still be patched, otherwise its check is never
     # detected and the item never sends.
     if itemid == 168 and (custom_flag == -1 or (custom_flag & 0x3FF) == 0x3FF):
-        return
+        return None
 
     object_id_str, sceneflag_str = object_id_and_scene_flag_str.split("-")
     id = int(object_id_str, 0)
@@ -379,6 +415,11 @@ def patch_dusk_relic(
         freestanding_item["params2"] = mask_shift_set(
             freestanding_item["params2"], 0x3F, 18, original_itemid
         )
+
+    # Dusk relics become Item objects, so they get a freestanding table entry too
+    return _freestanding_table_entry(
+        freestanding_item, itemid, trapid, custom_flag, important
+    )
 
 
 def patch_bucha(
@@ -857,8 +898,52 @@ def patch_pot(
     pot["params2"] = mask_shift_set(pot["params2"], 0x3FF, 8, custom_flag)
 
 
+def patch_pot_entry(
+    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int,
+    important: bool = False,
+) -> tuple[int, int, int, int] | None:
+    """Pot shuffle (Tubo, dAcOTubo_c), table version.
+
+    Replaces patch_pot for pots. The vanilla drop logic needs every bit of a pot's
+    params2, so the check is stored in the position-keyed POT table instead and the
+    BZS object is left alone. Returns (px_bits, pz_bits, item_word, flag), or None to
+    keep the vanilla drop. item_word: bits 0-8 item id, bits 9-12 trap nibble (0xF = not
+    a trap), bit 13 = important outgoing placeholder.
+    """
+    id = int(object_id_str, 16)
+
+    pot: dict | None = next(
+        filter(lambda x: x["name"] == "Tubo" and x["id"] == id, bzs["OBJ "]), None
+    )
+
+    if pot is None:
+        raise Exception(f"No pot (Tubo) with id '{hex(id)}' found to patch.")
+
+    # Without a custom flag the check can't be tracked, so keep the vanilla drop
+    if custom_flag == -1 or (custom_flag & 0x3FF) == 0x3FF:
+        return None
+
+    # Pots use group 1 (extended) flags, like the other shuffled drops
+    if not (custom_flag & 0x400):
+        raise Exception(
+            f"Pot '{hex(id)}' was given group 0 custom flag {custom_flag:#x}; "
+            "pots must use group 1 flags (bit 10 set)."
+        )
+    custom_flag &= 0x3FF
+
+    trap_nibble = (254 - trapid) if trapid else 0xF
+    if not (0 <= trap_nibble <= 0xF):
+        raise Exception(f"Pot '{hex(id)}' has invalid trap id {trapid}.")
+    if not (0 <= itemid <= 0x1FF):
+        raise Exception(f"Pot '{hex(id)}' has item id {itemid} that doesn't fit in 9 bits.")
+
+    item_word = (itemid & 0x1FF) | (trap_nibble << 9) | (0x2000 if important else 0)
+    return (_f32_bits(pot["posx"]), _f32_bits(pot["posz"]), item_word, custom_flag)
+
+
 def patch_grass(
-    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int
+    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int,
+    important: bool = False,
 ) -> None:
     """Grass shuffle (MassTag, dTgMassObj_c; one grass patch = one location).
 
@@ -905,6 +990,8 @@ def patch_grass(
         (custom_flag & 0xFFF)
         | ((itemid & 0x1FF) << 12)
         | (trap_nibble << 21)
+        # Bit 25: outgoing placeholder is important (progression/useful). Clear = filler.
+        | (0x0200_0000 if important else 0)
     )
 
 
@@ -914,7 +1001,7 @@ def patch_grass_blade_base(room_layers: dict, objectid: str, base: int, count: i
     params2 becomes 0x80000000 | (count << 14) | base:
       bit 31       blade-mode mark
       bits 14-21   number of blades in this patch (1..255)
-      bits 0-13    global index of the patch's first blade (0..12301)
+      bits 0-13    global index of the patch's first blade (0..16383)
     Patch mode never sets bit 31 (patch_grass clears bits 25-31), and vanilla grass
     has its low 24 bits all set (0xFFFFFF in phaseA-F300.log), so the cases are:
       low 24 bits == 0xFFFFFF -> vanilla, not shuffled
@@ -946,7 +1033,8 @@ def _f32_bits(value: float) -> int:
 
 
 def patch_pumpkin(
-    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int
+    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int,
+    important: bool = False,
 ) -> tuple[int, int, int, int] | None:
     """Pumpkin shuffle (Pumpkin, dAcPumpkin_c).
 
@@ -992,12 +1080,13 @@ def patch_pumpkin(
     if not (0 <= itemid <= 0x1FF):
         raise Exception(f"Pumpkin '{hex(id)}' has item id {itemid} that doesn't fit in 9 bits.")
 
-    item_word = (itemid & 0x1FF) | (trap_nibble << 9)
+    item_word = (itemid & 0x1FF) | (trap_nibble << 9) | (0x2000 if important else 0)
     return (_f32_bits(pumpkin["posx"]), _f32_bits(pumpkin["posz"]), item_word, custom_flag)
 
 
 def patch_big_pot(
-    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int
+    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int,
+    important: bool = False,
 ) -> tuple[int, int, int, int] | None:
     """Big pot shuffle (BigTubo, dAcOTuboBig_c; actor profile TuboBig).
 
@@ -1040,12 +1129,13 @@ def patch_big_pot(
     if not (0 <= itemid <= 0x1FF):
         raise Exception(f"Big pot '{hex(id)}' has item id {itemid} that doesn't fit in 9 bits.")
 
-    item_word = (itemid & 0x1FF) | (trap_nibble << 9)
+    item_word = (itemid & 0x1FF) | (trap_nibble << 9) | (0x2000 if important else 0)
     return (_f32_bits(big_pot["posx"]), _f32_bits(big_pot["posz"]), item_word, custom_flag)
 
 
 def patch_barrel(
-    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int
+    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int,
+    important: bool = False,
 ) -> tuple[int, int, int, int] | None:
     """Barrel shuffle (Barrel, dAcOBarrel_c; actor profile OBJ_BARREL, 0x209).
 
@@ -1092,12 +1182,13 @@ def patch_barrel(
     if not (0 <= itemid <= 0x1FF):
         raise Exception(f"Barrel '{hex(id)}' has item id {itemid} that doesn't fit in 9 bits.")
 
-    item_word = (itemid & 0x1FF) | (trap_nibble << 9)
+    item_word = (itemid & 0x1FF) | (trap_nibble << 9) | (0x2000 if important else 0)
     return (_f32_bits(barrel["posx"]), _f32_bits(barrel["posz"]), item_word, custom_flag)
 
 
 def patch_bamboo(
-    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int
+    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int,
+    important: bool = False,
 ) -> tuple[int, int, int, int] | None:
     """Small tree shuffle (Bamboo, dAcObamboo_c; actor profile OBJ_BAMBOO, 0x1AF).
 
@@ -1140,12 +1231,13 @@ def patch_bamboo(
     if not (0 <= itemid <= 0x1FF):
         raise Exception(f"Tree (Bamboo) '{hex(id)}' has item id {itemid} that doesn't fit in 9 bits.")
 
-    item_word = (itemid & 0x1FF) | (trap_nibble << 9)
+    item_word = (itemid & 0x1FF) | (trap_nibble << 9) | (0x2000 if important else 0)
     return (_f32_bits(bamboo["posx"]), _f32_bits(bamboo["posz"]), item_word, custom_flag)
 
 
 def patch_sign(
-    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int
+    bzs: dict, itemid: int, object_id_str: str, trapid: int, custom_flag: int,
+    important: bool = False,
 ) -> tuple[int, int, int, int] | None:
     """Sign shuffle (KanbanS, dAcKanban_c).
 
@@ -1184,7 +1276,7 @@ def patch_sign(
     if not (0 <= itemid <= 0x1FF):
         raise Exception(f"Sign (KanbanS) '{hex(id)}' has item id {itemid} that doesn't fit in 9 bits.")
 
-    item_word = (itemid & 0x1FF) | (trap_nibble << 9)
+    item_word = (itemid & 0x1FF) | (trap_nibble << 9) | (0x2000 if important else 0)
     return (_f32_bits(sign["posx"]), _f32_bits(sign["posz"]), item_word, custom_flag)
 
 
@@ -1549,6 +1641,12 @@ def arcn_add(bzs: dict, patch: dict):
     # print(patch["layer"], patch["room"], bzs["ARCN"])
 
 
+# Capacity of the freestanding table (FREESTANDING_TABLE_* in symbols.yaml). 512 entries of
+# 24 bytes end at 0x712e552248; the pot table and blade bitmap were moved up to make room. The
+# game reads the same cap in item.rs.
+FREESTANDING_TABLE_MAX = 512
+
+
 class StagePatchHandler:
     # Stage names where goddess chests reside → scene index in the 26-scene array.
     # Goddess chests only exist in Skyloft (F000/F004r → scene 0)
@@ -1606,6 +1704,17 @@ class StagePatchHandler:
         # by position. Written to the SIGN_TABLE_* config block by asmpatchhandler (see
         # patch_sign). Max 96 entries.
         self.sign_entries: list[tuple[int, int, int, int]] = []
+        # Freestanding Item shuffle: (stage name bytes, px_bits, pz_bits, item_word, flag)
+        # per patched freestanding item, keyed in the game by stage name + position.
+        # Written to the FREESTANDING_TABLE_* config block by asmpatchhandler.
+        self.freestanding_entries: list[tuple[bytes, int, int, int, int]] = []
+        # Pot shuffle: (px_bits, pz_bits, item_word, flag) per patched pot, keyed by position.
+        # Written to the POT_TABLE_* config block by asmpatchhandler (see patch_pot_entry).
+        self.pot_entries: list[tuple[int, int, int, int]] = []
+        # Grass blade mode: one bit per global blade number, set when that blade's outgoing
+        # placeholder is progression/useful. Written to BLADE_IMPORTANT_* by asmpatchhandler.
+        # 2048 bytes = 16384 bits, one per blade number the 14-bit params2 base can hold.
+        self.blade_important_bits = bytearray(2048)
         # Global symbol initializers consumed by ASM global init.
         # Format: {"type": "symbol", "symbol": <name>, "value": <int>}.
         self.global_patches: list[dict] = []
@@ -1613,6 +1722,59 @@ class StagePatchHandler:
         # leave the vanilla per-chest gate (the chest's Goddess Cube) untouched.
         # Set by determine_check_patches based on the Goddess Chest Unlock setting.
         self.goddess_chest_spawn_storyflag: int | None = None
+
+    def _add_freestanding_entry(
+        self, stage_name: str, room: int, layer: int,
+        entry: tuple[int, int, int, int], strict: bool,
+    ) -> bool:
+        """Record a freestanding table entry keyed by stage name, room, layer and position.
+
+        strict=True (AP checks): a duplicate key or a full table raises, since the check
+        would otherwise be silently wrong. strict=False (vanilla items): skip it and keep
+        the forced textbox instead.
+        """
+        stage_bytes = stage_name.encode("ascii").ljust(8, b"\0")[:8]
+        px_bits, pz_bits, item_word, flag = entry
+        new_entry = (stage_bytes, room, layer, px_bits, pz_bits, item_word, flag)
+        for index, existing in enumerate(self.freestanding_entries):
+            if existing[:3] == (stage_bytes, room, layer) and existing[3] == px_bits and existing[4] == pz_bits:
+                if existing[6] == 0x3FF and strict:
+                    # A vanilla entry (no custom flag) recorded earlier yields to the AP check.
+                    self.freestanding_entries[index] = new_entry
+                    return True
+                if strict:
+                    raise Exception(
+                        f"Two freestanding items in {stage_name} room {room} layer {layer} share the position "
+                        f"{px_bits:#010x}/{pz_bits:#010x}; the freestanding table needs unique positions."
+                    )
+                return False
+        if len(self.freestanding_entries) >= FREESTANDING_TABLE_MAX:
+            if strict:
+                vanilla_index = next(
+                    (i for i, e in enumerate(self.freestanding_entries) if e[6] == 0x3FF), None
+                )
+                if vanilla_index is None:
+                    raise Exception(
+                        f"More than {FREESTANDING_TABLE_MAX} freestanding items have checks; FREESTANDING_TABLE_ENTRIES only holds {FREESTANDING_TABLE_MAX}."
+                    )
+                self.freestanding_entries[vanilla_index] = new_entry
+                return True
+            return False
+        self.freestanding_entries.append(new_entry)
+        return True
+
+    def set_blade_importance(self, blade_number: int, important: bool) -> None:
+        """Mark a grass blade (global blade number) as having an important placeholder.
+
+        The importance table covers blades 0..16383. A blade past that keeps the
+        default (not important) instead of failing the whole generation.
+        """
+        if not important:
+            return
+        if not (0 <= blade_number < 16384):
+            print(f"[BLADE] blade {blade_number} is past the importance table (0..16383); using default importance")
+            return
+        self.blade_important_bits[blade_number // 8] |= 1 << (blade_number % 8)
 
     def add_goddess_cube_item(self, storyflag: int, itemid: int, custom_flag: int):
         self.goddess_cube_items[storyflag] = (itemid, custom_flag)
@@ -1803,6 +1965,7 @@ class StagePatchHandler:
                     custom_flag,
                     original_itemid,
                     tbox_subtype,
+                    ap_important,
                 ) in check_patches_for_current_room:
                     if object_name == "TBox":
                         goddess_chestflag = patch_tbox(
@@ -1822,23 +1985,29 @@ class StagePatchHandler:
                                     scene_index, goddess_chestflag
                                 ]
                     elif object_name == "Item":
-                        patch_freestanding_item(
+                        freestanding_entry = patch_freestanding_item(
                             room_bzs["LAY "][f"l{layer}"],
                             itemid,
                             objectid,
                             trapid,
                             custom_flag,
                             original_itemid,
+                            important=ap_important,
                         )
+                        if freestanding_entry is not None:
+                            self._add_freestanding_entry(stage_name, roomid, layer, freestanding_entry, strict=True)
                     elif object_name == "AncJwls":
-                        patch_dusk_relic(
+                        dusk_entry = patch_dusk_relic(
                             room_bzs["LAY "][f"l{layer}"],
                             itemid,
                             objectid,
                             trapid,
                             custom_flag,
                             original_itemid,
+                            important=ap_important,
                         )
+                        if dusk_entry is not None:
+                            self._add_freestanding_entry(stage_name, roomid, layer, dusk_entry, strict=True)
                     elif object_name == "NpcKyuE":
                         patch_bucha(
                             room_bzs["LAY "][f"l{layer}"],
@@ -1931,13 +2100,34 @@ class StagePatchHandler:
                             custom_flag,
                         )
                     elif object_name == "Tubo":
-                        patch_pot(
+                        pot_entry = patch_pot_entry(
                             room_bzs["LAY "][f"l{layer}"],
                             itemid,
                             objectid,
                             trapid,
                             custom_flag,
+                            important=ap_important,
                         )
+                        if pot_entry is not None:
+                            pot_stage_bytes = stage_name.encode("ascii").ljust(8, b"\0")[:8]
+                            pot_key = (pot_stage_bytes, roomid, layer, pot_entry[0], pot_entry[1])
+                            pot_seen: dict = self.__dict__.setdefault("_pot_seen", {})
+                            if pot_key in pot_seen:
+                                # The same pot object copied into another layer of this room. Only one
+                                # layer loads at a time, so one table entry covers all of them.
+                                if pot_seen[pot_key] != objectid:
+                                    raise Exception(
+                                        f"Two different pots in {stage_name} share the position "
+                                        f"{pot_entry[0]:#010x}/{pot_entry[1]:#010x} (objects {pot_seen[pot_key]} and "
+                                        f"{objectid}); the pot table needs unique positions within a stage."
+                                    )
+                            else:
+                                if len(self.pot_entries) >= 512:
+                                    raise Exception(
+                                        "More than 512 pots have items; POT_TABLE_ENTRIES only holds 512."
+                                    )
+                                self.pot_entries.append((pot_stage_bytes, roomid, layer, *pot_entry))
+                                pot_seen[pot_key] = objectid
                     elif object_name == "Pumpkin":
                         pumpkin_entry = patch_pumpkin(
                             room_bzs["LAY "][f"l{layer}"],
@@ -1945,6 +2135,7 @@ class StagePatchHandler:
                             objectid,
                             trapid,
                             custom_flag,
+                            important=ap_important,
                         )
                         if pumpkin_entry is not None:
                             for existing in self.pumpkin_entries:
@@ -1961,6 +2152,7 @@ class StagePatchHandler:
                             objectid,
                             trapid,
                             custom_flag,
+                            important=ap_important,
                         )
                         if big_pot_entry is not None:
                             for existing in self.big_pot_entries:
@@ -1981,6 +2173,7 @@ class StagePatchHandler:
                             objectid,
                             trapid,
                             custom_flag,
+                            important=ap_important,
                         )
                         if barrel_entry is not None:
                             for existing in self.barrel_entries:
@@ -2002,6 +2195,7 @@ class StagePatchHandler:
                             objectid,
                             trapid,
                             custom_flag,
+                            important=ap_important,
                         )
                         if bamboo_entry is not None:
                             for existing in self.bamboo_entries:
@@ -2023,6 +2217,7 @@ class StagePatchHandler:
                             objectid,
                             trapid,
                             custom_flag,
+                            important=ap_important,
                         )
                         if sign_entry is not None:
                             for existing in self.sign_entries:
@@ -2044,6 +2239,7 @@ class StagePatchHandler:
                             objectid,
                             trapid,
                             custom_flag,
+                            important=ap_important,
                         )
                     elif object_name == "MassTagBlade":
                         # Blade mode: itemid carries the blade base and trapid the blade count
@@ -2082,6 +2278,39 @@ class StagePatchHandler:
                     else:
                         print(
                             f"Object name: {object_name} not currently supported for check patching."
+                        )
+
+                # Vanilla freestanding items (Item objects with no AP check) follow the
+                # textbox mode too. They get an entry with no custom flag, recorded after the AP
+                # checks so they can never push a check out of the table. Trap items and items
+                # without a real item id keep their forced textbox.
+                for layer_key, layer_bzs in room_bzs["LAY "].items():
+                    if not (
+                        isinstance(layer_bzs, dict)
+                        and layer_key[:1] == "l"
+                        and layer_key[1:].isdigit()
+                    ):
+                        continue
+                    layer_number = int(layer_key[1:])
+                    for obj in layer_bzs.get("OBJ ", []):
+                        if obj.get("name") != "Item":
+                            continue
+                        vanilla_itemid = obj["params1"] & 0x1FF
+                        if vanilla_itemid in (0, 0x1FF):
+                            continue
+                        if ((obj.get("params2", 0xFFFFFFFF) >> 4) & 0xF) != 0xF:
+                            continue
+                        self._add_freestanding_entry(
+                            stage_name,
+                            roomid,
+                            layer_number,
+                            (
+                                _f32_bits(obj["posx"]),
+                                _f32_bits(obj["posz"]),
+                                vanilla_itemid | (0xF << 9),
+                                0x3FF,
+                            ),
+                            strict=False,
                         )
 
                 bzs_u8.add_file_data(
@@ -2377,6 +2606,7 @@ class StagePatchHandler:
         custom_flag: int = -1,
         original_itemid: int = 0,
         tbox_subtype: int = -1,
+        ap_important: bool = False,
     ):
         self.check_patches[stage].append(
             (
@@ -2389,6 +2619,7 @@ class StagePatchHandler:
                 custom_flag,
                 original_itemid,
                 tbox_subtype,
+                ap_important,
             )
         )
 
@@ -2399,7 +2630,7 @@ class StagePatchHandler:
         itemid slot and the count in the trapid slot, since both are plain ints.
         """
         self.check_patches[stage].append(
-            (room, "MassTagBlade", -1, objectid, base, count, 0x3FF, 0, -1)
+            (room, "MassTagBlade", -1, objectid, base, count, 0x3FF, 0, -1, False)
         )
 
     def add_global_patch(self, patch: dict):

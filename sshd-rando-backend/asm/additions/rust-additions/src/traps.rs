@@ -612,6 +612,12 @@ pub extern "C" fn setup_traps(item_actor: *mut item::dAcItem) -> u16 {
         // set this — stateGet runs AFTER the event fires, so writing there
         // would leave stale values for the next item pickup.
         let itemid = (*item_actor).itemid;
+        // Record this placeholder's textbox decision (see silent_textbox_removed).
+        // fix_item_get only sees the item id, so the silent get path reads it from
+        // here.
+        if itemid == 216 {
+            item::note_ap_pickup_textbox(item_actor);
+        }
         if itemid == 216 && item::blade_side_contains(item_actor as *mut c_void) {
             // Grass blade: its names come from the blade's own reserved slot.
             // Queue it here, before the textbox event, not in handle_custom_item_get

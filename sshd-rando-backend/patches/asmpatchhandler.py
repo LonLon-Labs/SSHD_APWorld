@@ -665,6 +665,16 @@ class ASMPatchHandler:
             _teleport_duration = 0
         _teleport_duration = max(0, min(60, _teleport_duration))
 
+        # Item textbox mode (RandomizerSettings.item_textbox_mode, byte 50 of
+        # RANDOMIZER_SETTINGS, see item.rs): 0 = Off, 1 = Rupees, 2 = All Filler Items,
+        # 3 = All Non-Important, 4 = All. The Archipelago backend defaults to
+        # All Filler Items unless the world provides an item_textbox_mode setting.
+        try:
+            _textbox_mode = int(world.setting("item_textbox_mode").value_index())
+        except Exception:
+            _textbox_mode = 2
+        _textbox_mode = max(0, min(4, _textbox_mode))
+
         init_rw_globals_dict = {
             0x712E54B6BC: [
                 daytime_sky_color_index,
@@ -686,7 +696,8 @@ class ASMPatchHandler:
             + list(
                 (str(getattr(world, "ap_slot_name", "") or "")[:16] + "\0" * 17)[:17]
                 .encode("utf-16-le")
-            ),  # RANDOMIZER_SETTINGS (+8: ap_seed u64, +16: ap_slot_name [u16; 17])
+            )
+            + [_textbox_mode],  # RANDOMIZER_SETTINGS (+8: ap_seed u64, +16: ap_slot_name [u16; 17], +50: item_textbox_mode)
             0x712E5FF020: [
                 0xFF,
                 0xFF,
@@ -892,6 +903,44 @@ class ASMPatchHandler:
                     "<IIHH", px_bits, pz_bits, item_word, custom_flag
                 )
             init_rw_globals_dict[0x712E54EDA0] = list(sign_table)  # SIGN_TABLE_*
+
+        # Freestanding Item shuffle: stage name + position keyed table at
+        # FREESTANDING_TABLE_MAGIC / _COUNT / _ENTRIES (symbols.yaml). Each entry is 20 bytes:
+        # stage name (8, zero padded), X bits, Z bits, item word, flag. Nothing is written
+        # (magic stays zero) when no freestanding item has an AP check.
+        freestanding_entries = getattr(self, "freestanding_entries", [])
+        if freestanding_entries:
+            # 512 = FREESTANDING_TABLE_MAX in stagepatchhandler.py (24-byte entries)
+            assert len(freestanding_entries) <= 512, "Too many freestanding table entries"
+            freestanding_table = bytearray(b"FSTD")  # 0x44545346 little endian
+            freestanding_table += struct.pack("<I", len(freestanding_entries))
+            for stage_bytes, room, layer, px_bits, pz_bits, item_word, flag in freestanding_entries:
+                freestanding_table += struct.pack(
+                    "<8sBBHIIHH", stage_bytes, room, layer, 0, px_bits, pz_bits, item_word, flag
+                )
+            init_rw_globals_dict[0x712E54F240] = list(freestanding_table)  # FREESTANDING_TABLE_*
+
+        # Pot shuffle: position keyed table at POT_TABLE_MAGIC / _COUNT / _ENTRIES. Entries
+        # are 12 bytes, same layout as the pumpkin table. Nothing is written when no pot has
+        # an AP check (magic stays zero, so the game keeps the vanilla drop).
+        pot_entries = getattr(self, "pot_entries", [])
+        if pot_entries:
+            assert len(pot_entries) <= 512, "Too many pot table entries"
+            pot_table = bytearray(b"POTS")  # 0x53544F50 little endian
+            pot_table += struct.pack("<I", len(pot_entries))
+            for stage_bytes, room, layer, px_bits, pz_bits, item_word, custom_flag in pot_entries:
+                pot_table += struct.pack(
+                    "<8sBBHIIHH", stage_bytes, room, layer, 0, px_bits, pz_bits, item_word, custom_flag
+                )
+            init_rw_globals_dict[0x712E553000] = list(pot_table)  # POT_TABLE_*
+
+        # Grass blade importance bitmap at BLADE_IMPORTANT_MAGIC / _BITS. Written only when at
+        # least one blade placeholder is important; without it the game treats every blade's
+        # placeholder as filler-free (progression class) for the mode (see blade_is_important).
+        blade_bits = getattr(self, "blade_important_bits", None)
+        if blade_bits is not None and any(blade_bits):
+            init_rw_globals_dict[0x712E557000] = list(b"BLDI")  # BLADE_IMPORTANT_MAGIC
+            init_rw_globals_dict[0x712E557004] = list(bytes(blade_bits))  # BLADE_IMPORTANT_BITS
 
         # Apply additional symbol initializers provided by stage patch setup.
         global_symbol_values: dict[str, int] = getattr(self, "global_symbol_values", {})

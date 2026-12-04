@@ -181,6 +181,16 @@ class AllPatchHandler:
         self.asm_patch_handler.sign_entries = (
             self.stage_patch_handler.sign_entries
         )
+        # Pot shuffle table (position keyed, see pot_drop_custom_item in item.rs).
+        self.asm_patch_handler.pot_entries = self.stage_patch_handler.pot_entries
+        # Grass blade mode importance bitmap (see blade_is_important in item.rs).
+        self.asm_patch_handler.blade_important_bits = (
+            self.stage_patch_handler.blade_important_bits
+        )
+        # Freestanding Item shuffle table (stage name + position keyed, see item.rs).
+        self.asm_patch_handler.freestanding_entries = (
+            self.stage_patch_handler.freestanding_entries
+        )
         # Pass global symbol initializers collected during stage patch setup
         # (e.g. EXTRA_DEMISE_COUNT) so init_global_variables can emit them.
         self.asm_patch_handler.global_symbol_values = (

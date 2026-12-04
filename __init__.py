@@ -669,7 +669,7 @@ class SSHDWorld(World):
         "faster_air_meter_depletion": ("faster_air_meter_depletion", "toggle", None),
         "unlock_all_groosenator_destinations": ("unlock_all_groosenator_destinations", "toggle", None),
         "allow_flying_at_night": ("allow_flying_at_night", "toggle", None),
-        "randomize_loftwing": ("randomize_loftwing", "choice", {"off": 0, "on": 1, "random": 2}),
+        "randomize_loftwing": ("randomize_loftwing", "choice", {"on": 0, "off": 1, "random": 2}),
         "bird_statues_give_items": ("bird_statues_give_items", "toggle", None),
         "bird_statues_need_unlock": ("bird_statues_need_unlock", "toggle", None),
         "start_with_region_bird_statues": ("start_with_region_bird_statues", "toggle", None),
@@ -4588,6 +4588,16 @@ class SSHDWorld(World):
         ):
             settings_dict[_copy_key] = str(getattr(self.options, _copy_key).value)
         
+        # Item textbox mode (backend setting item_textbox_mode, read by asmpatchhandler).
+        textbox_mode_map = {
+            0: "off",
+            1: "rupees",
+            2: "all_filler",
+            3: "all_non_important",
+            4: "all",
+        }
+        settings_dict["item_textbox_mode"] = textbox_mode_map[self.options.item_textbox_mode.value]
+
         # Set skip settings based on goal
         goal_value = self.options.goal.value
         if goal_value == 0:  # defeat_demise
