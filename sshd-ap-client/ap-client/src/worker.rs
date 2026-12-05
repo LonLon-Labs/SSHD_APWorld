@@ -299,6 +299,11 @@ const TRACKER_POSITION_INTERVAL: Duration = Duration::from_millis(100);
 /// suspicious. Real play finds a handful at once at most.
 const CHECK_BURST_LIMIT: usize = 60;
 
+/// After the emulator is lost, wait this long before searching again. The
+/// old emulator process can linger for a moment while it closes, so an
+/// immediate search keeps finding the same dying process.
+const EMULATOR_RETRY_DELAY: Duration = Duration::from_secs(5);
+
 /// True if `root_addr` still holds the live `AP_IPC_ROOT`. A plain "can I read
 /// a byte there" test is not enough: when the emulator restarts the game, the
 /// old address usually stays mapped but holds stale or reused memory, which
@@ -392,6 +397,8 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
     // marker was seen, so retries and re-attaches re-probe those instead of
     // rescanning the whole process (see `process_memory::find_ap_ipc_root`).
     let mut root_searches: HashMap<i64, RootSearch> = HashMap::new();
+    // Earliest time a new emulator search may start after the emulator was lost.
+    let mut emulator_retry_at: Option<Instant> = None;
 
     // Archipelago side: `None` until a `Connect` (button or command)
     // arrives; `ap_connected` only flips true once `Event::Connected`
@@ -435,6 +442,7 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
                     emulator = None;
                     emulator_search_logged = false;
                     root_searches.clear();
+                    emulator_retry_at = None;
                 },
                 WorkerInput::Command(text) => {
                     if let Some(follow_up) = handle_command(
@@ -451,6 +459,7 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
                                 emulator = None;
                                 emulator_search_logged = false;
                                 root_searches.clear();
+                                emulator_retry_at = None;
                             },
                             WorkerInput::Connect { server, slot, password } => {
                                 own_name = slot.clone();
@@ -478,6 +487,7 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
         // ── Emulator discovery (always running, independent of AP) ───
         if emulator.is_none()
             && last_discovery.map_or(true, |t| t.elapsed() >= Duration::from_secs(2))
+            && emulator_retry_at.map_or(true, |t| Instant::now() >= t)
         {
             last_discovery = Some(Instant::now());
             if !emulator_search_logged {
@@ -539,6 +549,8 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
                                         sync.pending_blade_names = sync.blade_names_live.clone();
                                         sync.item_info_verify_pending = true;
                                     }
+                                    // The game process is new, so its cheat flags are back to off.
+                                    sync.pending_cheat_slot_data = sync.blade_names_live.clone();
                                 }
                                 // Fresh game process: anything not in its save is gone.
                                 sync.delivery.game_lost();
@@ -579,10 +591,11 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
             // closed (or the game/mod isn't there anymore) and go back
             // to searching.
             if !root_is_live(mem, *root_addr) {
-                log!(&output, "WARNING: Lost connection to the emulator (the game closed or restarted). Searching again...");
+                log!(&output, "WARNING: Lost connection to the emulator (the game closed or restarted). Searching again in {} seconds...", EMULATOR_RETRY_DELAY.as_secs());
                 sync.delivery.game_lost();
                 emulator = None;
                 emulator_search_logged = false;
+                emulator_retry_at = Some(Instant::now() + EMULATOR_RETRY_DELAY);
             }
         }
 

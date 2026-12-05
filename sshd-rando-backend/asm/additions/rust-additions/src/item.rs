@@ -2775,6 +2775,18 @@ fn barrel_drop_custom_item(
 // the bit when the patch is created, so a reload makes the grass spawn again.
 // ---------------------------------------------------------------------------
 const GRASS_BLADE_VALUE_OFFSET: usize = 0x38;
+
+/// Grass shuffle on/off (RandomizerSettings.grass_shuffle, byte 51, written by
+/// the patcher). When off, every grass hook takes the vanilla path, and
+/// grass.asm hooks E and F run their vanilla code.
+#[inline]
+fn grass_shuffle_on() -> bool {
+    unsafe { RANDOMIZER_SETTINGS.grass_shuffle != 0 }
+}
+
+/// Item id of the Green Rupee (see the rupee mapping in item.rs). Dropped by
+/// the grass fallback when a cut doesn't carry a shuffled grass item.
+const GRASS_FALLBACK_RUPEE_ITEMID: u16 = 2;
 const GRASS_PATCH_PARAMS2_OFFSET: usize = 0x12C;
 static mut GRASS_CURRENT_BLADE_VALUE: u32 = 0;
 // Grass blades (blade mode). Each cut blade spawns an AP item (placeholder
@@ -3382,17 +3394,6 @@ pub unsafe fn blade_first_textbox_key(actor: *mut c_void) -> Option<u16> {
 /// its flag.
 unsafe fn grass_blade_cut(blade: *mut u8, roomid: u32, pos: *mut math::Vec3f, packed: u32) -> u32 {
     let flag = (packed & 0xFFFF) as u16;
-    // [GB] debug log: the flag a cut blade will set, and the blade's object
-    // address.
-    crate::debug::debug_print_nums(
-        c"[GB] cut f=%x blade=%x".as_ptr(),
-        flag as usize,
-        blade as usize,
-        0,
-        0,
-        0,
-        0,
-    );
     if pos.is_null() {
         return 0;
     }
@@ -3445,6 +3446,10 @@ static mut GRASS_PATCH_BLADE_BASE: u32 = 0;
 static mut GRASS_PATCH_BLADE_COUNT: u32 = 0;
 static mut GRASS_ATTEMPT: u32 = 0;
 static mut GRASS_PATCH_SKIP: u32 = 0;
+// [PRESENT] debug: patch params1 bit 18 (present-timeline flag from the BZS).
+// Set in grass_patch_begin_hook, carried in blade value bit 24 to the cut
+// hook.
+static mut GRASS_PATCH_PRESENT: bool = false;
 static mut GRASS_PENDING: [u32; 2048] = [0; 2048];
 
 #[inline]
@@ -3606,8 +3611,41 @@ unsafe fn grass_pending_bit(flag: u16) -> (usize, u32) {
     (idx, bit)
 }
 
+// Grass blade count (landingpad #119, grass.asm G). Called where the game
+// turns the random fraction into the blade count: fraction = floor(random *
+// valid), with valid = the spawn points that passed the test. For blade
+// patches the count is the valid points capped at the patch's blade count
+// (params2 bits 14-21), so every blade can spawn. Vanilla patches keep the
+// random count. Blade patch = params2 bit 31 set and low 24 bits not all ones
+// (same test the begin hook uses).
+#[no_mangle]
+pub extern "C" fn grass_blade_count_hook(fraction: u32, valid: u32, patch: *mut c_void) -> u32 {
+    if !grass_shuffle_on() {
+        return fraction;
+    }
+    unsafe {
+        let params2 =
+            ((patch as *const u8).add(GRASS_PATCH_PARAMS2_OFFSET) as *const u32).read_unaligned();
+        let is_blade = (params2 & 0x8000_0000) != 0 && (params2 & 0x00FF_FFFF) != 0x00FF_FFFF;
+        if !is_blade {
+            return fraction;
+        }
+        let blades = (params2 >> 14) & 0xFF;
+        let result = valid.min(blades);
+        result
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn grass_patch_begin_hook(patch: *mut c_void) {
+    if !grass_shuffle_on() {
+        unsafe {
+            GRASS_PATCH_IS_BLADE = false;
+            GRASS_CURRENT_BLADE_VALUE = 0;
+            GRASS_PATCH_SKIP = 0;
+        }
+        return;
+    }
     unsafe {
         let params2 =
             ((patch as *const u8).add(GRASS_PATCH_PARAMS2_OFFSET) as *const u32).read_unaligned();
@@ -3619,6 +3657,8 @@ pub extern "C" fn grass_patch_begin_hook(patch: *mut c_void) {
             GRASS_PATCH_IS_BLADE = true;
             GRASS_PATCH_BLADE_BASE = params2 & 0x3FFF;
             GRASS_PATCH_BLADE_COUNT = (params2 >> 14) & 0xFF;
+            GRASS_PATCH_PRESENT =
+                ((*(patch as *const actor::dAcOBase)).basebase.members.param1 >> 18) & 1 != 0;
             GRASS_ATTEMPT = 0;
             GRASS_CURRENT_BLADE_VALUE = 0;
             GRASS_PATCH_SKIP = 0;
@@ -3673,8 +3713,34 @@ unsafe fn grass_free_list_ok(shared: *const u8) -> bool {
     grass_guest_ptr_ok(next) && (next as *const u64).read_unaligned() == head
 }
 
+// Blade numbers already spawned for the current room load. The two twins of a
+// patch (past and present copies at the same spot) both spawn, so each blade
+// would appear twice. The first copy to claim a number keeps it. Claims reset
+// when the shared grass-kind object changes (it is per room load).
+static mut GRASS_CLAIM_SHARED: usize = 0;
+static mut GRASS_CLAIM_BITS: [u64; 1000] = [0; 1000];
+
+unsafe fn grass_claim_blade(shared: usize, n: u32) -> bool {
+    if GRASS_CLAIM_SHARED != shared {
+        GRASS_CLAIM_SHARED = shared;
+        GRASS_CLAIM_BITS = [0; 1000];
+    }
+    let word = (n / 64) as usize;
+    let bit = 1u64 << (n % 64);
+    if GRASS_CLAIM_BITS[word] & bit != 0 {
+        return false;
+    }
+    GRASS_CLAIM_BITS[word] |= bit;
+    true
+}
+
 #[no_mangle]
 pub extern "C" fn grass_spawn_skip_hook(_shared: *mut c_void) -> u32 {
+    if !grass_shuffle_on() {
+        // Vanilla: spawnSingleGrass runs unchanged (return 0 = normal path in
+        // grass.asm B).
+        return 0;
+    }
     unsafe {
         // spawnSingleGrass pops a blade from the shared grass-kind object's free
         // list (sentinel +0x48, head +0x50) without checking it. If the list is
@@ -3695,24 +3761,34 @@ pub extern "C" fn grass_spawn_skip_hook(_shared: *mut c_void) -> u32 {
             let attempt = GRASS_ATTEMPT;
             GRASS_ATTEMPT = attempt.wrapping_add(1);
             if attempt >= GRASS_PATCH_BLADE_COUNT {
-                // Past the blade count the APWorld knows for this patch: keep the vanilla
-                // behaviour.
+                // Past the blade count the APWorld knows for this patch. Report success
+                // without creating a blade (code 2). Returning 0 here made vanilla blades,
+                // which drop vanilla items (the soup), so extra spawn points were not
+                // harmless.
                 GRASS_CURRENT_BLADE_VALUE = 0;
-                return 0;
+                return 2;
             }
             let n = GRASS_PATCH_BLADE_BASE + attempt;
             if n >= BLADE_CAPACITY {
                 GRASS_CURRENT_BLADE_VALUE = 0;
-                return 0;
+                return 2;
             }
             let flag = blade_number_to_flag(n);
-            if check_blade_flag(flag) {
+            let collected = check_blade_flag(flag);
+            if collected {
                 // Collected earlier: report success without creating the blade (code 2).
                 GRASS_CURRENT_BLADE_VALUE = 0;
                 return 2;
             }
-            GRASS_CURRENT_BLADE_VALUE =
-                GRASS_BLADE_MODE_BIT | (flag as u32) | ((blade_is_important(n) as u32) << 25);
+            // The other twin already spawned this blade in this room load.
+            if !grass_claim_blade(shared as usize, n) {
+                GRASS_CURRENT_BLADE_VALUE = 0;
+                return 2;
+            }
+            GRASS_CURRENT_BLADE_VALUE = GRASS_BLADE_MODE_BIT
+                | (flag as u32)
+                | ((blade_is_important(n) as u32) << 25)
+                | ((GRASS_PATCH_PRESENT as u32) << 24);
             return 0;
         }
         GRASS_PATCH_SKIP
@@ -3721,6 +3797,11 @@ pub extern "C" fn grass_spawn_skip_hook(_shared: *mut c_void) -> u32 {
 
 #[no_mangle]
 pub extern "C" fn grass_blade_init_hook(blade: *mut u8) {
+    // Vanilla: keep the blade's own value at +0x38 (the original store already
+    // ran).
+    if !grass_shuffle_on() {
+        return;
+    }
     unsafe {
         (blade.add(GRASS_BLADE_VALUE_OFFSET) as *mut u32)
             .write_unaligned(GRASS_CURRENT_BLADE_VALUE);
@@ -3736,6 +3817,11 @@ pub extern "C" fn grass_cut_drop_hook(
     param_5: *mut c_void,
     blade: *mut u8,
 ) -> u32 {
+    if !grass_shuffle_on() {
+        unsafe {
+            return checkParam2OnDestroy(param2_s0x18, roomid, pos, param_4, param_5);
+        }
+    }
     unsafe {
         let packed = (blade.add(GRASS_BLADE_VALUE_OFFSET) as *const u32).read_unaligned();
         if (packed & GRASS_BLADE_MODE_BIT) != 0 {
@@ -3743,7 +3829,22 @@ pub extern "C" fn grass_cut_drop_hook(
         }
         let flag = (packed & 0xFFF) as u16;
         if !grass_is_group2_flag(flag) {
-            return checkParam2OnDestroy(param2_s0x18, roomid, pos, param_4, param_5);
+            // Not a shuffled grass item. The vanilla drop reads the packed blade value as
+            // an item id, so it gave random items (cold pumpkin soup). Drop a
+            // Green Rupee instead. Vanilla param2 (0xFFFFFFFF) means no AP
+            // custom flag, so there is no check.
+            if pos.is_null() {
+                return 0;
+            }
+            let rupee_actor = spawn_item_on_destroy_marked(
+                roomid,
+                *pos,
+                0,
+                GRASS_FALLBACK_RUPEE_ITEMID,
+                0xFFFF_FFFF,
+                0,
+            );
+            return if rupee_actor.is_null() { 0 } else { 1 };
         }
         // Every cut blade drops its own item (no one-item-per-patch limit).
         let (idx, bit) = grass_pending_bit(flag);

@@ -995,7 +995,11 @@ def patch_grass(
     )
 
 
-def patch_grass_blade_base(room_layers: dict, objectid: str, base: int, count: int) -> None:
+def patch_grass_blade_base(
+    room_layers: dict, objectid: str, base: int, count: int,
+    shift: tuple[float, float] | None = None,
+    min_size: float = 200.0,
+) -> None:
     """Blade mode (grass_shuffle == "blades"): store a patch's blade base and blade count.
 
     params2 becomes 0x80000000 | (count << 14) | base:
@@ -1025,7 +1029,24 @@ def patch_grass_blade_base(room_layers: dict, objectid: str, base: int, count: i
         raise Exception(
             f"Expected exactly one grass patch (MassTag) with id '{hex(id)}' in this room, found {len(matches)}."
         )
+    # Displacement is the jitter applied to each blade, in percent of spacing (params1
+    # bits 11-17). Patch 9128 is the only blade patch with displacement 0, and its blades
+    # stop after the first one. Give such a patch a nonzero displacement so the blades spread
+    # out and every blade gets placed. Only blade patches with displacement 0 are touched.
+    displacement = (matches[0]["params1"] >> 11) & 0x7F
+    if displacement == 0:
+        matches[0]["params1"] = (matches[0]["params1"] & ~(0x7F << 11)) | (50 << 11)
+    # The number of blades the game spawns in a patch is a random fraction of the valid
+    # spawn points inside its box, and the box is sizex by sizez. A small box has too few
+    # valid points, so 9128 (100 x 100) got about one blade. Raise small blade patches to
+    # 200 x 200, like 9111, which spawns all its blades. Larger patches are left alone.
+    for axis in ("sizex", "sizez"):
+        if matches[0][axis] < min_size:
+            matches[0][axis] = min_size
     matches[0]["params2"] = 0x80000000 | (count << 14) | base
+    if shift is not None:
+        matches[0]["posx"] += shift[0]
+        matches[0]["posz"] += shift[1]
 
 
 def _f32_bits(value: float) -> int:
@@ -1646,6 +1667,20 @@ def arcn_add(bzs: dict, patch: dict):
 # game reads the same cap in item.rs.
 FREESTANDING_TABLE_MAX = 512
 
+# Blade patches whose box grows toward the open side. Key: (stage, room, object id). Value:
+# (dx, dz), added to the patch position. With the northeast edge kept on the wall, a box of
+# size S moves its center by (50 - S/2, -50 + S/2) from the 100 box (north is -Z, east is +X).
+# For S = 400 that is X -150, Z +150. Applies to the 9128 patch and its twin.
+GRASS_BLADE_SHIFT: dict[tuple[str, int, int], tuple[float, float]] = {
+    ("F300_1", 2, 64593): (-150.0, 150.0),
+    ("F300_1", 2, 64598): (-150.0, 150.0),
+}
+# Minimum box size (sizex and sizez) for those patches. Other blade patches use 200.
+GRASS_BLADE_MIN_SIZE: dict[tuple[str, int, int], float] = {
+    ("F300_1", 2, 64593): 400.0,
+    ("F300_1", 2, 64598): 400.0,
+}
+
 
 class StagePatchHandler:
     # Stage names where goddess chests reside → scene index in the 26-scene array.
@@ -2244,7 +2279,13 @@ class StagePatchHandler:
                     elif object_name == "MassTagBlade":
                         # Blade mode: itemid carries the blade base and trapid the blade count
                         # (see add_grass_blade_base).
-                        patch_grass_blade_base(room_bzs["LAY "], objectid, itemid, trapid)
+                        patch_grass_blade_base(
+                            room_bzs["LAY "], objectid, itemid, trapid,
+                            shift=GRASS_BLADE_SHIFT.get((stage_name, roomid, int(objectid, 0))),
+                            min_size=GRASS_BLADE_MIN_SIZE.get(
+                                (stage_name, roomid, int(objectid, 0)), 200.0
+                            ),
+                        )
                     elif object_name == "Bell":
                         patch_academy_bell(
                             room_bzs["LAY "][f"l{layer}"],

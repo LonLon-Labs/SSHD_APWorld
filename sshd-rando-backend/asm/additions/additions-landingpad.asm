@@ -400,6 +400,11 @@ b.eq grass_patch_begin_hook
 cmp w8, #118
 b.eq grass_spawn_skip_hook
 
+; Grass blade count (index 119). Called from the stub at 0x7100659d20 (grass.asm G).
+; (w0 = random fraction, w1 = valid spawn points, x2 = patch) -> w0 = blade count.
+cmp w8, #119
+b.eq grass_blade_count_hook
+
 ; Grass RNG site D (index 120): hash of the inline candidate position. Returns
 ; w8 = hash through the bl in the game-side stub at 0x7100659f68 (grass-rng.asm).
 cmp w8, #120

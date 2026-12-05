@@ -1,5 +1,7 @@
+import json
 import logging
 import random
+from pathlib import Path
 from constants.itemconstants import (
     BIRD_STATUE_UNLOCK_FLAG_RESERVED_COUNT,
     CTMC_ITEMS_TO_FILTER_OUT,
@@ -99,6 +101,17 @@ GODDESS_CUBE_NAME_TO_STORYFLAG: dict[str, int] = {
     "Lake Floria - Goddess Cube near Bird Statue": 254,
     "Mogma Turf - Goddess Cube on Raised Pillar": 255,
     "Ancient Harbour - Goddess Cube in North Cave": 256,
+}
+
+
+# Grass past/present twins: key is stage|room|object_id, value is the other object at the
+# same spot, which is active in the other timeline. Only the twin with no blades is listed.
+# Built from grass.yaml by the blade-mode fix (see grass_twins.json).
+GRASS_TWINS: dict[str, int] = {
+    str(k): int(v)
+    for k, v in json.loads(
+        (Path(__file__).resolve().parent.parent / "grass_twins.json").read_text(encoding="utf-8")
+    ).items()
 }
 
 
@@ -482,6 +495,21 @@ def determine_check_patches(
                 grass_blade["index"],
                 grass_blade["count"],
             )
+            # Past and present grass are separate objects at the same spot (one is
+            # active in the past, one in the present). Give the empty twin the same
+            # blades so the patch works in either timeline. Blade flags are shared, so
+            # collecting a blade in one timeline stops it from sending again in the other.
+            twin_id = GRASS_TWINS.get(
+                f"{grass_blade['stage']}|{grass_blade['room']}|{grass_blade['object_id']}"
+            )
+            if twin_id is not None:
+                stage_patch_handler.add_grass_blade_base(
+                    grass_blade["stage"],
+                    grass_blade["room"],
+                    str(twin_id),
+                    grass_blade["index"],
+                    grass_blade["count"],
+                )
 
         # Blade mode: every blade location records whether its placeholder is important, by
         # global blade number (location.grass_blade["index"], the same numbering the game's

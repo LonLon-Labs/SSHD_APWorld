@@ -2931,9 +2931,9 @@
   pretty: Lanayru Desert - West Desert Bird Statue
   cryptic: a <r<winged guardian>> in the <y<sands>>
 
-- name: Lanayru Desert - Desert Gorge Bird Statue
-  standard: Lanayru Desert - Desert Gorge Bird Statue
-  pretty: Lanayru Desert - Desert Gorge Bird Statue
+- name: Temple of Time - Desert Gorge Bird Statue
+  standard: Temple of Time - Desert Gorge Bird Statue
+  pretty: Temple of Time - Desert Gorge Bird Statue
   cryptic: a <r<winged guardian>> in the <y<sands>>
 
 - name: Temple of Time - Temple of Time Bird Statue
@@ -7437,34 +7437,34 @@
   pretty: ET Hub Room - Pot 3
   cryptic: smashing <r+<pots>> in a <r+<temple's>> crossroads
 
-- name: FS In Front of Boss Door - Pot 1
-  standard: FS In Front of Boss Door - Pot 1
-  pretty: FS In Front of Boss Door - Pot 1
+- name: FS Entry - Pot 1
+  standard: FS Entry - Pot 1
+  pretty: FS Entry - Pot 1
   cryptic: smashing <r<pots>> before a <r<fiery showdown>>
 
-- name: FS In Front of Boss Door - Pot 2
-  standard: FS In Front of Boss Door - Pot 2
-  pretty: FS In Front of Boss Door - Pot 2
+- name: FS Entry - Pot 2
+  standard: FS Entry - Pot 2
+  pretty: FS Entry - Pot 2
   cryptic: smashing <r<pots>> before a <r<fiery showdown>>
 
-- name: FS In Front of Boss Door - Pot 3
-  standard: FS In Front of Boss Door - Pot 3
-  pretty: FS In Front of Boss Door - Pot 3
+- name: FS Entry - Pot 3
+  standard: FS Entry - Pot 3
+  pretty: FS Entry - Pot 3
   cryptic: smashing <r<pots>> before a <r<fiery showdown>>
 
-- name: FS In Front of Boss Door - Pot 4
-  standard: FS In Front of Boss Door - Pot 4
-  pretty: FS In Front of Boss Door - Pot 4
+- name: FS Entry - Pot 4
+  standard: FS Entry - Pot 4
+  pretty: FS Entry - Pot 4
   cryptic: smashing <r<pots>> before a <r<fiery showdown>>
 
-- name: FS In Front of Boss Door - Pot 5
-  standard: FS In Front of Boss Door - Pot 5
-  pretty: FS In Front of Boss Door - Pot 5
+- name: FS Entry - Pot 5
+  standard: FS Entry - Pot 5
+  pretty: FS Entry - Pot 5
   cryptic: smashing <r<pots>> before a <r<fiery showdown>>
 
-- name: FS In Front of Boss Door - Pot 6
-  standard: FS In Front of Boss Door - Pot 6
-  pretty: FS In Front of Boss Door - Pot 6
+- name: FS Entry - Pot 6
+  standard: FS Entry - Pot 6
+  pretty: FS Entry - Pot 6
   cryptic: smashing <r<pots>> before a <r<fiery showdown>>
 
 - name: FS In Front of Boss Door - Pot 7
@@ -8012,61 +8012,6 @@
   pretty: Bokoblin Base Summit - Pot 13
   cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
 
-- name: Bokoblin Base Summit - Pot 14
-  standard: Bokoblin Base Summit - Pot 14
-  pretty: Bokoblin Base Summit - Pot 14
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 15
-  standard: Bokoblin Base Summit - Pot 15
-  pretty: Bokoblin Base Summit - Pot 15
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 16
-  standard: Bokoblin Base Summit - Pot 16
-  pretty: Bokoblin Base Summit - Pot 16
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 17
-  standard: Bokoblin Base Summit - Pot 17
-  pretty: Bokoblin Base Summit - Pot 17
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 18
-  standard: Bokoblin Base Summit - Pot 18
-  pretty: Bokoblin Base Summit - Pot 18
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 19
-  standard: Bokoblin Base Summit - Pot 19
-  pretty: Bokoblin Base Summit - Pot 19
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 20
-  standard: Bokoblin Base Summit - Pot 20
-  pretty: Bokoblin Base Summit - Pot 20
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 21
-  standard: Bokoblin Base Summit - Pot 21
-  pretty: Bokoblin Base Summit - Pot 21
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 22
-  standard: Bokoblin Base Summit - Pot 22
-  pretty: Bokoblin Base Summit - Pot 22
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 23
-  standard: Bokoblin Base Summit - Pot 23
-  pretty: Bokoblin Base Summit - Pot 23
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
-- name: Bokoblin Base Summit - Pot 24
-  standard: Bokoblin Base Summit - Pot 24
-  pretty: Bokoblin Base Summit - Pot 24
-  cryptic: smashing <r<pots>> atop a <r<goblin stronghold>>
-
 - name: Past Volcano Summit - Pot 1
   standard: Past Volcano Summit - Pot 1
   pretty: Past Volcano Summit - Pot 1
@@ -8462,21 +8407,6 @@
   pretty: Temple of Time South - Pot 3
   cryptic: breaking <y<jars>> in <y<time's>> southern ruins
 
-- name: Temple of Time South - Pot 4
-  standard: Temple of Time South - Pot 4
-  pretty: Temple of Time South - Pot 4
-  cryptic: breaking <y<jars>> in <y<time's>> southern ruins
-
-- name: Temple of Time South - Pot 5
-  standard: Temple of Time South - Pot 5
-  pretty: Temple of Time South - Pot 5
-  cryptic: breaking <y<jars>> in <y<time's>> southern ruins
-
-- name: Temple of Time South - Pot 6
-  standard: Temple of Time South - Pot 6
-  pretty: Temple of Time South - Pot 6
-  cryptic: breaking <y<jars>> in <y<time's>> southern ruins
-
 - name: Skipper's Retreat Shack - Pot 1
   standard: Skipper's Retreat Shack - Pot 1
   pretty: Skipper's Retreat Shack - Pot 1
@@ -8587,6 +8517,66 @@
   pretty: Lanayru Caves - Pot 13
   cryptic: breaking <ye<jars>> in <ye<desert caves>>
 
+- name: Sealed Temple - Pot 1
+  standard: Sealed Temple - Pot 1
+  pretty: Sealed Temple - Pot 1
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 2
+  standard: Sealed Temple - Pot 2
+  pretty: Sealed Temple - Pot 2
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 3
+  standard: Sealed Temple - Pot 3
+  pretty: Sealed Temple - Pot 3
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 4
+  standard: Sealed Temple - Pot 4
+  pretty: Sealed Temple - Pot 4
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 5
+  standard: Sealed Temple - Pot 5
+  pretty: Sealed Temple - Pot 5
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 6
+  standard: Sealed Temple - Pot 6
+  pretty: Sealed Temple - Pot 6
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 7
+  standard: Sealed Temple - Pot 7
+  pretty: Sealed Temple - Pot 7
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 8
+  standard: Sealed Temple - Pot 8
+  pretty: Sealed Temple - Pot 8
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 9
+  standard: Sealed Temple - Pot 9
+  pretty: Sealed Temple - Pot 9
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 10
+  standard: Sealed Temple - Pot 10
+  pretty: Sealed Temple - Pot 10
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 11
+  standard: Sealed Temple - Pot 11
+  pretty: Sealed Temple - Pot 11
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
+- name: Sealed Temple - Pot 12
+  standard: Sealed Temple - Pot 12
+  pretty: Sealed Temple - Pot 12
+  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
+
 - name: Temple of Hylia - Pot 1
   standard: Temple of Hylia - Pot 1
   pretty: Temple of Hylia - Pot 1
@@ -8605,66 +8595,6 @@
 - name: Temple of Hylia - Pot 4
   standard: Temple of Hylia - Pot 4
   pretty: Temple of Hylia - Pot 4
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 5
-  standard: Temple of Hylia - Pot 5
-  pretty: Temple of Hylia - Pot 5
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 6
-  standard: Temple of Hylia - Pot 6
-  pretty: Temple of Hylia - Pot 6
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 7
-  standard: Temple of Hylia - Pot 7
-  pretty: Temple of Hylia - Pot 7
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 8
-  standard: Temple of Hylia - Pot 8
-  pretty: Temple of Hylia - Pot 8
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 9
-  standard: Temple of Hylia - Pot 9
-  pretty: Temple of Hylia - Pot 9
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 10
-  standard: Temple of Hylia - Pot 10
-  pretty: Temple of Hylia - Pot 10
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 11
-  standard: Temple of Hylia - Pot 11
-  pretty: Temple of Hylia - Pot 11
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 12
-  standard: Temple of Hylia - Pot 12
-  pretty: Temple of Hylia - Pot 12
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 13
-  standard: Temple of Hylia - Pot 13
-  pretty: Temple of Hylia - Pot 13
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 14
-  standard: Temple of Hylia - Pot 14
-  pretty: Temple of Hylia - Pot 14
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 15
-  standard: Temple of Hylia - Pot 15
-  pretty: Temple of Hylia - Pot 15
-  cryptic: smashing <b<pots>> at a <b<goddess's temple>>
-
-- name: Temple of Hylia - Pot 16
-  standard: Temple of Hylia - Pot 16
-  pretty: Temple of Hylia - Pot 16
   cryptic: smashing <b<pots>> at a <b<goddess's temple>>
 
 # Pumpkin Locations
@@ -11908,45 +11838,45 @@
   standard: Lake Floria - Grass Patch 15
   pretty: Lake Floria - Grass Patch 15
 
-- name: Ancient Cistern - Grass Patch 33
-  standard: Ancient Cistern - Grass Patch 33
-  pretty: Ancient Cistern - Grass Patch 33
+- name: Floria Waterfall - Grass Patch 1
+  standard: Floria Waterfall - Grass Patch 1
+  pretty: Floria Waterfall - Grass Patch 1
 
-- name: Ancient Cistern - Grass Patch 34
-  standard: Ancient Cistern - Grass Patch 34
-  pretty: Ancient Cistern - Grass Patch 34
+- name: Floria Waterfall - Grass Patch 2
+  standard: Floria Waterfall - Grass Patch 2
+  pretty: Floria Waterfall - Grass Patch 2
 
-- name: Ancient Cistern - Grass Patch 35
-  standard: Ancient Cistern - Grass Patch 35
-  pretty: Ancient Cistern - Grass Patch 35
+- name: Floria Waterfall - Grass Patch 3
+  standard: Floria Waterfall - Grass Patch 3
+  pretty: Floria Waterfall - Grass Patch 3
 
-- name: Ancient Cistern - Grass Patch 36
-  standard: Ancient Cistern - Grass Patch 36
-  pretty: Ancient Cistern - Grass Patch 36
+- name: Floria Waterfall - Grass Patch 4
+  standard: Floria Waterfall - Grass Patch 4
+  pretty: Floria Waterfall - Grass Patch 4
 
-- name: Ancient Cistern - Grass Patch 37
-  standard: Ancient Cistern - Grass Patch 37
-  pretty: Ancient Cistern - Grass Patch 37
+- name: Floria Waterfall - Grass Patch 5
+  standard: Floria Waterfall - Grass Patch 5
+  pretty: Floria Waterfall - Grass Patch 5
 
-- name: Ancient Cistern - Grass Patch 38
-  standard: Ancient Cistern - Grass Patch 38
-  pretty: Ancient Cistern - Grass Patch 38
+- name: Floria Waterfall - Grass Patch 6
+  standard: Floria Waterfall - Grass Patch 6
+  pretty: Floria Waterfall - Grass Patch 6
 
-- name: Ancient Cistern - Grass Patch 39
-  standard: Ancient Cistern - Grass Patch 39
-  pretty: Ancient Cistern - Grass Patch 39
+- name: Floria Waterfall - Grass Patch 7
+  standard: Floria Waterfall - Grass Patch 7
+  pretty: Floria Waterfall - Grass Patch 7
 
-- name: Ancient Cistern - Grass Patch 40
-  standard: Ancient Cistern - Grass Patch 40
-  pretty: Ancient Cistern - Grass Patch 40
+- name: Floria Waterfall - Grass Patch 8
+  standard: Floria Waterfall - Grass Patch 8
+  pretty: Floria Waterfall - Grass Patch 8
 
-- name: Ancient Cistern - Grass Patch 41
-  standard: Ancient Cistern - Grass Patch 41
-  pretty: Ancient Cistern - Grass Patch 41
+- name: Floria Waterfall - Grass Patch 9
+  standard: Floria Waterfall - Grass Patch 9
+  pretty: Floria Waterfall - Grass Patch 9
 
-- name: Ancient Cistern - Grass Patch 42
-  standard: Ancient Cistern - Grass Patch 42
-  pretty: Ancient Cistern - Grass Patch 42
+- name: Floria Waterfall - Grass Patch 10
+  standard: Floria Waterfall - Grass Patch 10
+  pretty: Floria Waterfall - Grass Patch 10
 
 - name: Lake Floria - Grass Patch 16
   standard: Lake Floria - Grass Patch 16
@@ -12151,10 +12081,6 @@
 - name: Eldin Volcano - Grass Patch 22
   standard: Eldin Volcano - Grass Patch 22
   pretty: Eldin Volcano - Grass Patch 22
-
-- name: Eldin Volcano - Grass Patch 23
-  standard: Eldin Volcano - Grass Patch 23
-  pretty: Eldin Volcano - Grass Patch 23
 
 - name: Eldin Volcano - Grass Patch 24
   standard: Eldin Volcano - Grass Patch 24
@@ -12816,10 +12742,6 @@
   standard: Lanayru Mine - Grass Patch 42
   pretty: Lanayru Mine - Grass Patch 42
 
-- name: Lanayru Mine - Grass Patch 43
-  standard: Lanayru Mine - Grass Patch 43
-  pretty: Lanayru Mine - Grass Patch 43
-
 - name: Lanayru Mine - Grass Patch 44
   standard: Lanayru Mine - Grass Patch 44
   pretty: Lanayru Mine - Grass Patch 44
@@ -12879,6 +12801,50 @@
 - name: Lanayru Mine - Grass Patch 58
   standard: Lanayru Mine - Grass Patch 58
   pretty: Lanayru Mine - Grass Patch 58
+
+- name: Lanayru Mine - Grass Patch 59
+  standard: Lanayru Mine - Grass Patch 59
+  pretty: Lanayru Mine - Grass Patch 59
+
+- name: Lanayru Mine - Grass Patch 60
+  standard: Lanayru Mine - Grass Patch 60
+  pretty: Lanayru Mine - Grass Patch 60
+
+- name: Lanayru Mine - Grass Patch 61
+  standard: Lanayru Mine - Grass Patch 61
+  pretty: Lanayru Mine - Grass Patch 61
+
+- name: Lanayru Mine - Grass Patch 62
+  standard: Lanayru Mine - Grass Patch 62
+  pretty: Lanayru Mine - Grass Patch 62
+
+- name: Lanayru Mine - Grass Patch 63
+  standard: Lanayru Mine - Grass Patch 63
+  pretty: Lanayru Mine - Grass Patch 63
+
+- name: Lanayru Mine - Grass Patch 64
+  standard: Lanayru Mine - Grass Patch 64
+  pretty: Lanayru Mine - Grass Patch 64
+
+- name: Lanayru Mine - Grass Patch 65
+  standard: Lanayru Mine - Grass Patch 65
+  pretty: Lanayru Mine - Grass Patch 65
+
+- name: Lanayru Mine - Grass Patch 66
+  standard: Lanayru Mine - Grass Patch 66
+  pretty: Lanayru Mine - Grass Patch 66
+
+- name: Lanayru Mine - Grass Patch 67
+  standard: Lanayru Mine - Grass Patch 67
+  pretty: Lanayru Mine - Grass Patch 67
+
+- name: Lanayru Mine - Grass Patch 68
+  standard: Lanayru Mine - Grass Patch 68
+  pretty: Lanayru Mine - Grass Patch 68
+
+- name: Lanayru Mine - Grass Patch 69
+  standard: Lanayru Mine - Grass Patch 69
+  pretty: Lanayru Mine - Grass Patch 69
 
 - name: Temple of Time - Grass Patch 1
   standard: Temple of Time - Grass Patch 1
@@ -13204,10 +13170,6 @@
   standard: Lanayru Gorge - Grass Patch 22
   pretty: Lanayru Gorge - Grass Patch 22
 
-- name: Lanayru Gorge - Grass Patch 23
-  standard: Lanayru Gorge - Grass Patch 23
-  pretty: Lanayru Gorge - Grass Patch 23
-
 - name: Lanayru Gorge - Grass Patch 24
   standard: Lanayru Gorge - Grass Patch 24
   pretty: Lanayru Gorge - Grass Patch 24
@@ -13435,114 +13397,6 @@
 - name: Lanayru Gorge - Grass Patch 80
   standard: Lanayru Gorge - Grass Patch 80
   pretty: Lanayru Gorge - Grass Patch 80
-
-- name: Lanayru Gorge - Grass Patch 81
-  standard: Lanayru Gorge - Grass Patch 81
-  pretty: Lanayru Gorge - Grass Patch 81
-
-- name: Lanayru Gorge - Grass Patch 82
-  standard: Lanayru Gorge - Grass Patch 82
-  pretty: Lanayru Gorge - Grass Patch 82
-
-- name: Lanayru Gorge - Grass Patch 83
-  standard: Lanayru Gorge - Grass Patch 83
-  pretty: Lanayru Gorge - Grass Patch 83
-
-- name: Lanayru Gorge - Grass Patch 84
-  standard: Lanayru Gorge - Grass Patch 84
-  pretty: Lanayru Gorge - Grass Patch 84
-
-- name: Lanayru Gorge - Grass Patch 85
-  standard: Lanayru Gorge - Grass Patch 85
-  pretty: Lanayru Gorge - Grass Patch 85
-
-- name: Lanayru Gorge - Grass Patch 86
-  standard: Lanayru Gorge - Grass Patch 86
-  pretty: Lanayru Gorge - Grass Patch 86
-
-- name: Lanayru Gorge - Grass Patch 87
-  standard: Lanayru Gorge - Grass Patch 87
-  pretty: Lanayru Gorge - Grass Patch 87
-
-- name: Lanayru Gorge - Grass Patch 88
-  standard: Lanayru Gorge - Grass Patch 88
-  pretty: Lanayru Gorge - Grass Patch 88
-
-- name: Lanayru Gorge - Grass Patch 89
-  standard: Lanayru Gorge - Grass Patch 89
-  pretty: Lanayru Gorge - Grass Patch 89
-
-- name: Lanayru Gorge - Grass Patch 90
-  standard: Lanayru Gorge - Grass Patch 90
-  pretty: Lanayru Gorge - Grass Patch 90
-
-- name: Lanayru Gorge - Grass Patch 91
-  standard: Lanayru Gorge - Grass Patch 91
-  pretty: Lanayru Gorge - Grass Patch 91
-
-- name: Lanayru Gorge - Grass Patch 92
-  standard: Lanayru Gorge - Grass Patch 92
-  pretty: Lanayru Gorge - Grass Patch 92
-
-- name: Lanayru Gorge - Grass Patch 93
-  standard: Lanayru Gorge - Grass Patch 93
-  pretty: Lanayru Gorge - Grass Patch 93
-
-- name: Lanayru Gorge - Grass Patch 94
-  standard: Lanayru Gorge - Grass Patch 94
-  pretty: Lanayru Gorge - Grass Patch 94
-
-- name: Lanayru Gorge - Grass Patch 95
-  standard: Lanayru Gorge - Grass Patch 95
-  pretty: Lanayru Gorge - Grass Patch 95
-
-- name: Lanayru Gorge - Grass Patch 96
-  standard: Lanayru Gorge - Grass Patch 96
-  pretty: Lanayru Gorge - Grass Patch 96
-
-- name: Lanayru Gorge - Grass Patch 97
-  standard: Lanayru Gorge - Grass Patch 97
-  pretty: Lanayru Gorge - Grass Patch 97
-
-- name: Lanayru Gorge - Grass Patch 98
-  standard: Lanayru Gorge - Grass Patch 98
-  pretty: Lanayru Gorge - Grass Patch 98
-
-- name: Lanayru Gorge - Grass Patch 99
-  standard: Lanayru Gorge - Grass Patch 99
-  pretty: Lanayru Gorge - Grass Patch 99
-
-- name: Lanayru Gorge - Grass Patch 100
-  standard: Lanayru Gorge - Grass Patch 100
-  pretty: Lanayru Gorge - Grass Patch 100
-
-- name: Lanayru Gorge - Grass Patch 101
-  standard: Lanayru Gorge - Grass Patch 101
-  pretty: Lanayru Gorge - Grass Patch 101
-
-- name: Lanayru Gorge - Grass Patch 102
-  standard: Lanayru Gorge - Grass Patch 102
-  pretty: Lanayru Gorge - Grass Patch 102
-
-- name: Lanayru Gorge - Grass Patch 103
-  standard: Lanayru Gorge - Grass Patch 103
-  pretty: Lanayru Gorge - Grass Patch 103
-
-- name: Lanayru Gorge - Grass Patch 104
-  standard: Lanayru Gorge - Grass Patch 104
-  pretty: Lanayru Gorge - Grass Patch 104
-
-- name: Lanayru Gorge - Grass Patch 105
-  standard: Lanayru Gorge - Grass Patch 105
-  pretty: Lanayru Gorge - Grass Patch 105
-
-- name: Lanayru Gorge - Grass Patch 106
-  standard: Lanayru Gorge - Grass Patch 106
-  pretty: Lanayru Gorge - Grass Patch 106
-
-- name: Lanayru Gorge - Grass Patch 107
-  standard: Lanayru Gorge - Grass Patch 107
-  pretty: Lanayru Gorge - Grass Patch 107
 
 - name: Lanayru Caves - Grass Patch 1
   standard: Lanayru Caves - Grass Patch 1
@@ -35212,541 +35066,541 @@
   standard: Lake Floria - Grass Patch 15 - Blade 4
   pretty: Lake Floria - Grass Patch 15 - Blade 4
 
-- name: Ancient Cistern - Grass Patch 33 - Blade 1
-  standard: Ancient Cistern - Grass Patch 33 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 33 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 33 - Blade 2
-  standard: Ancient Cistern - Grass Patch 33 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 33 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 1
-  standard: Ancient Cistern - Grass Patch 34 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 2
-  standard: Ancient Cistern - Grass Patch 34 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 3
-  standard: Ancient Cistern - Grass Patch 34 - Blade 3
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 3
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 4
-  standard: Ancient Cistern - Grass Patch 34 - Blade 4
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 4
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 5
-  standard: Ancient Cistern - Grass Patch 34 - Blade 5
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 5
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 6
-  standard: Ancient Cistern - Grass Patch 34 - Blade 6
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 6
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 7
-  standard: Ancient Cistern - Grass Patch 34 - Blade 7
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 7
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 8
-  standard: Ancient Cistern - Grass Patch 34 - Blade 8
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 8
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 9
-  standard: Ancient Cistern - Grass Patch 34 - Blade 9
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 9
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 10
-  standard: Ancient Cistern - Grass Patch 34 - Blade 10
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 10
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 11
-  standard: Ancient Cistern - Grass Patch 34 - Blade 11
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 11
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 12
-  standard: Ancient Cistern - Grass Patch 34 - Blade 12
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 12
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 13
-  standard: Ancient Cistern - Grass Patch 34 - Blade 13
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 13
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 14
-  standard: Ancient Cistern - Grass Patch 34 - Blade 14
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 14
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 15
-  standard: Ancient Cistern - Grass Patch 34 - Blade 15
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 15
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 16
-  standard: Ancient Cistern - Grass Patch 34 - Blade 16
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 16
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 17
-  standard: Ancient Cistern - Grass Patch 34 - Blade 17
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 17
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 18
-  standard: Ancient Cistern - Grass Patch 34 - Blade 18
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 18
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 19
-  standard: Ancient Cistern - Grass Patch 34 - Blade 19
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 19
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 20
-  standard: Ancient Cistern - Grass Patch 34 - Blade 20
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 20
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 21
-  standard: Ancient Cistern - Grass Patch 34 - Blade 21
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 21
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 22
-  standard: Ancient Cistern - Grass Patch 34 - Blade 22
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 22
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 23
-  standard: Ancient Cistern - Grass Patch 34 - Blade 23
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 23
-
-- name: Ancient Cistern - Grass Patch 34 - Blade 24
-  standard: Ancient Cistern - Grass Patch 34 - Blade 24
-  pretty: Ancient Cistern - Grass Patch 34 - Blade 24
-
-- name: Ancient Cistern - Grass Patch 35 - Blade 1
-  standard: Ancient Cistern - Grass Patch 35 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 35 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 35 - Blade 2
-  standard: Ancient Cistern - Grass Patch 35 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 35 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 35 - Blade 3
-  standard: Ancient Cistern - Grass Patch 35 - Blade 3
-  pretty: Ancient Cistern - Grass Patch 35 - Blade 3
-
-- name: Ancient Cistern - Grass Patch 35 - Blade 4
-  standard: Ancient Cistern - Grass Patch 35 - Blade 4
-  pretty: Ancient Cistern - Grass Patch 35 - Blade 4
-
-- name: Ancient Cistern - Grass Patch 35 - Blade 5
-  standard: Ancient Cistern - Grass Patch 35 - Blade 5
-  pretty: Ancient Cistern - Grass Patch 35 - Blade 5
-
-- name: Ancient Cistern - Grass Patch 35 - Blade 6
-  standard: Ancient Cistern - Grass Patch 35 - Blade 6
-  pretty: Ancient Cistern - Grass Patch 35 - Blade 6
-
-- name: Ancient Cistern - Grass Patch 36 - Blade 1
-  standard: Ancient Cistern - Grass Patch 36 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 36 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 36 - Blade 2
-  standard: Ancient Cistern - Grass Patch 36 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 36 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 37 - Blade 1
-  standard: Ancient Cistern - Grass Patch 37 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 37 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 37 - Blade 2
-  standard: Ancient Cistern - Grass Patch 37 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 37 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 37 - Blade 3
-  standard: Ancient Cistern - Grass Patch 37 - Blade 3
-  pretty: Ancient Cistern - Grass Patch 37 - Blade 3
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 1
-  standard: Ancient Cistern - Grass Patch 38 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 2
-  standard: Ancient Cistern - Grass Patch 38 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 3
-  standard: Ancient Cistern - Grass Patch 38 - Blade 3
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 3
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 4
-  standard: Ancient Cistern - Grass Patch 38 - Blade 4
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 4
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 5
-  standard: Ancient Cistern - Grass Patch 38 - Blade 5
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 5
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 6
-  standard: Ancient Cistern - Grass Patch 38 - Blade 6
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 6
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 7
-  standard: Ancient Cistern - Grass Patch 38 - Blade 7
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 7
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 8
-  standard: Ancient Cistern - Grass Patch 38 - Blade 8
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 8
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 9
-  standard: Ancient Cistern - Grass Patch 38 - Blade 9
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 9
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 10
-  standard: Ancient Cistern - Grass Patch 38 - Blade 10
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 10
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 11
-  standard: Ancient Cistern - Grass Patch 38 - Blade 11
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 11
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 12
-  standard: Ancient Cistern - Grass Patch 38 - Blade 12
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 12
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 13
-  standard: Ancient Cistern - Grass Patch 38 - Blade 13
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 13
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 14
-  standard: Ancient Cistern - Grass Patch 38 - Blade 14
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 14
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 15
-  standard: Ancient Cistern - Grass Patch 38 - Blade 15
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 15
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 16
-  standard: Ancient Cistern - Grass Patch 38 - Blade 16
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 16
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 17
-  standard: Ancient Cistern - Grass Patch 38 - Blade 17
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 17
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 18
-  standard: Ancient Cistern - Grass Patch 38 - Blade 18
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 18
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 19
-  standard: Ancient Cistern - Grass Patch 38 - Blade 19
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 19
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 20
-  standard: Ancient Cistern - Grass Patch 38 - Blade 20
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 20
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 21
-  standard: Ancient Cistern - Grass Patch 38 - Blade 21
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 21
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 22
-  standard: Ancient Cistern - Grass Patch 38 - Blade 22
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 22
-
-- name: Ancient Cistern - Grass Patch 38 - Blade 23
-  standard: Ancient Cistern - Grass Patch 38 - Blade 23
-  pretty: Ancient Cistern - Grass Patch 38 - Blade 23
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 1
-  standard: Ancient Cistern - Grass Patch 39 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 2
-  standard: Ancient Cistern - Grass Patch 39 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 3
-  standard: Ancient Cistern - Grass Patch 39 - Blade 3
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 3
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 4
-  standard: Ancient Cistern - Grass Patch 39 - Blade 4
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 4
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 5
-  standard: Ancient Cistern - Grass Patch 39 - Blade 5
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 5
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 6
-  standard: Ancient Cistern - Grass Patch 39 - Blade 6
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 6
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 7
-  standard: Ancient Cistern - Grass Patch 39 - Blade 7
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 7
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 8
-  standard: Ancient Cistern - Grass Patch 39 - Blade 8
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 8
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 9
-  standard: Ancient Cistern - Grass Patch 39 - Blade 9
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 9
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 10
-  standard: Ancient Cistern - Grass Patch 39 - Blade 10
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 10
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 11
-  standard: Ancient Cistern - Grass Patch 39 - Blade 11
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 11
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 12
-  standard: Ancient Cistern - Grass Patch 39 - Blade 12
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 12
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 13
-  standard: Ancient Cistern - Grass Patch 39 - Blade 13
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 13
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 14
-  standard: Ancient Cistern - Grass Patch 39 - Blade 14
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 14
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 15
-  standard: Ancient Cistern - Grass Patch 39 - Blade 15
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 15
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 16
-  standard: Ancient Cistern - Grass Patch 39 - Blade 16
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 16
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 17
-  standard: Ancient Cistern - Grass Patch 39 - Blade 17
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 17
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 18
-  standard: Ancient Cistern - Grass Patch 39 - Blade 18
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 18
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 19
-  standard: Ancient Cistern - Grass Patch 39 - Blade 19
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 19
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 20
-  standard: Ancient Cistern - Grass Patch 39 - Blade 20
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 20
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 21
-  standard: Ancient Cistern - Grass Patch 39 - Blade 21
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 21
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 22
-  standard: Ancient Cistern - Grass Patch 39 - Blade 22
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 22
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 23
-  standard: Ancient Cistern - Grass Patch 39 - Blade 23
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 23
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 24
-  standard: Ancient Cistern - Grass Patch 39 - Blade 24
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 24
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 25
-  standard: Ancient Cistern - Grass Patch 39 - Blade 25
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 25
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 26
-  standard: Ancient Cistern - Grass Patch 39 - Blade 26
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 26
-
-- name: Ancient Cistern - Grass Patch 39 - Blade 27
-  standard: Ancient Cistern - Grass Patch 39 - Blade 27
-  pretty: Ancient Cistern - Grass Patch 39 - Blade 27
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 1
-  standard: Ancient Cistern - Grass Patch 40 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 2
-  standard: Ancient Cistern - Grass Patch 40 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 3
-  standard: Ancient Cistern - Grass Patch 40 - Blade 3
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 3
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 4
-  standard: Ancient Cistern - Grass Patch 40 - Blade 4
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 4
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 5
-  standard: Ancient Cistern - Grass Patch 40 - Blade 5
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 5
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 6
-  standard: Ancient Cistern - Grass Patch 40 - Blade 6
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 6
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 7
-  standard: Ancient Cistern - Grass Patch 40 - Blade 7
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 7
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 8
-  standard: Ancient Cistern - Grass Patch 40 - Blade 8
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 8
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 9
-  standard: Ancient Cistern - Grass Patch 40 - Blade 9
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 9
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 10
-  standard: Ancient Cistern - Grass Patch 40 - Blade 10
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 10
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 11
-  standard: Ancient Cistern - Grass Patch 40 - Blade 11
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 11
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 12
-  standard: Ancient Cistern - Grass Patch 40 - Blade 12
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 12
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 13
-  standard: Ancient Cistern - Grass Patch 40 - Blade 13
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 13
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 14
-  standard: Ancient Cistern - Grass Patch 40 - Blade 14
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 14
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 15
-  standard: Ancient Cistern - Grass Patch 40 - Blade 15
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 15
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 16
-  standard: Ancient Cistern - Grass Patch 40 - Blade 16
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 16
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 17
-  standard: Ancient Cistern - Grass Patch 40 - Blade 17
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 17
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 18
-  standard: Ancient Cistern - Grass Patch 40 - Blade 18
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 18
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 19
-  standard: Ancient Cistern - Grass Patch 40 - Blade 19
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 19
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 20
-  standard: Ancient Cistern - Grass Patch 40 - Blade 20
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 20
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 21
-  standard: Ancient Cistern - Grass Patch 40 - Blade 21
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 21
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 22
-  standard: Ancient Cistern - Grass Patch 40 - Blade 22
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 22
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 23
-  standard: Ancient Cistern - Grass Patch 40 - Blade 23
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 23
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 24
-  standard: Ancient Cistern - Grass Patch 40 - Blade 24
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 24
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 25
-  standard: Ancient Cistern - Grass Patch 40 - Blade 25
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 25
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 26
-  standard: Ancient Cistern - Grass Patch 40 - Blade 26
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 26
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 27
-  standard: Ancient Cistern - Grass Patch 40 - Blade 27
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 27
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 28
-  standard: Ancient Cistern - Grass Patch 40 - Blade 28
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 28
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 29
-  standard: Ancient Cistern - Grass Patch 40 - Blade 29
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 29
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 30
-  standard: Ancient Cistern - Grass Patch 40 - Blade 30
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 30
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 31
-  standard: Ancient Cistern - Grass Patch 40 - Blade 31
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 31
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 32
-  standard: Ancient Cistern - Grass Patch 40 - Blade 32
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 32
-
-- name: Ancient Cistern - Grass Patch 40 - Blade 33
-  standard: Ancient Cistern - Grass Patch 40 - Blade 33
-  pretty: Ancient Cistern - Grass Patch 40 - Blade 33
-
-- name: Ancient Cistern - Grass Patch 41 - Blade 1
-  standard: Ancient Cistern - Grass Patch 41 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 41 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 41 - Blade 2
-  standard: Ancient Cistern - Grass Patch 41 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 41 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 41 - Blade 3
-  standard: Ancient Cistern - Grass Patch 41 - Blade 3
-  pretty: Ancient Cistern - Grass Patch 41 - Blade 3
-
-- name: Ancient Cistern - Grass Patch 41 - Blade 4
-  standard: Ancient Cistern - Grass Patch 41 - Blade 4
-  pretty: Ancient Cistern - Grass Patch 41 - Blade 4
-
-- name: Ancient Cistern - Grass Patch 41 - Blade 5
-  standard: Ancient Cistern - Grass Patch 41 - Blade 5
-  pretty: Ancient Cistern - Grass Patch 41 - Blade 5
-
-- name: Ancient Cistern - Grass Patch 42 - Blade 1
-  standard: Ancient Cistern - Grass Patch 42 - Blade 1
-  pretty: Ancient Cistern - Grass Patch 42 - Blade 1
-
-- name: Ancient Cistern - Grass Patch 42 - Blade 2
-  standard: Ancient Cistern - Grass Patch 42 - Blade 2
-  pretty: Ancient Cistern - Grass Patch 42 - Blade 2
-
-- name: Ancient Cistern - Grass Patch 42 - Blade 3
-  standard: Ancient Cistern - Grass Patch 42 - Blade 3
-  pretty: Ancient Cistern - Grass Patch 42 - Blade 3
-
-- name: Ancient Cistern - Grass Patch 42 - Blade 4
-  standard: Ancient Cistern - Grass Patch 42 - Blade 4
-  pretty: Ancient Cistern - Grass Patch 42 - Blade 4
-
-- name: Ancient Cistern - Grass Patch 42 - Blade 5
-  standard: Ancient Cistern - Grass Patch 42 - Blade 5
-  pretty: Ancient Cistern - Grass Patch 42 - Blade 5
-
-- name: Ancient Cistern - Grass Patch 42 - Blade 6
-  standard: Ancient Cistern - Grass Patch 42 - Blade 6
-  pretty: Ancient Cistern - Grass Patch 42 - Blade 6
-
-- name: Ancient Cistern - Grass Patch 42 - Blade 7
-  standard: Ancient Cistern - Grass Patch 42 - Blade 7
-  pretty: Ancient Cistern - Grass Patch 42 - Blade 7
-
-- name: Ancient Cistern - Grass Patch 42 - Blade 8
-  standard: Ancient Cistern - Grass Patch 42 - Blade 8
-  pretty: Ancient Cistern - Grass Patch 42 - Blade 8
-
-- name: Ancient Cistern - Grass Patch 42 - Blade 9
-  standard: Ancient Cistern - Grass Patch 42 - Blade 9
-  pretty: Ancient Cistern - Grass Patch 42 - Blade 9
+- name: Floria Waterfall - Grass Patch 1 - Blade 1
+  standard: Floria Waterfall - Grass Patch 1 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 1 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 1 - Blade 2
+  standard: Floria Waterfall - Grass Patch 1 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 1 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 1
+  standard: Floria Waterfall - Grass Patch 2 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 2
+  standard: Floria Waterfall - Grass Patch 2 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 3
+  standard: Floria Waterfall - Grass Patch 2 - Blade 3
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 3
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 4
+  standard: Floria Waterfall - Grass Patch 2 - Blade 4
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 4
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 5
+  standard: Floria Waterfall - Grass Patch 2 - Blade 5
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 5
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 6
+  standard: Floria Waterfall - Grass Patch 2 - Blade 6
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 6
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 7
+  standard: Floria Waterfall - Grass Patch 2 - Blade 7
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 7
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 8
+  standard: Floria Waterfall - Grass Patch 2 - Blade 8
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 8
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 9
+  standard: Floria Waterfall - Grass Patch 2 - Blade 9
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 9
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 10
+  standard: Floria Waterfall - Grass Patch 2 - Blade 10
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 10
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 11
+  standard: Floria Waterfall - Grass Patch 2 - Blade 11
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 11
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 12
+  standard: Floria Waterfall - Grass Patch 2 - Blade 12
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 12
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 13
+  standard: Floria Waterfall - Grass Patch 2 - Blade 13
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 13
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 14
+  standard: Floria Waterfall - Grass Patch 2 - Blade 14
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 14
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 15
+  standard: Floria Waterfall - Grass Patch 2 - Blade 15
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 15
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 16
+  standard: Floria Waterfall - Grass Patch 2 - Blade 16
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 16
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 17
+  standard: Floria Waterfall - Grass Patch 2 - Blade 17
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 17
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 18
+  standard: Floria Waterfall - Grass Patch 2 - Blade 18
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 18
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 19
+  standard: Floria Waterfall - Grass Patch 2 - Blade 19
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 19
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 20
+  standard: Floria Waterfall - Grass Patch 2 - Blade 20
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 20
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 21
+  standard: Floria Waterfall - Grass Patch 2 - Blade 21
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 21
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 22
+  standard: Floria Waterfall - Grass Patch 2 - Blade 22
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 22
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 23
+  standard: Floria Waterfall - Grass Patch 2 - Blade 23
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 23
+
+- name: Floria Waterfall - Grass Patch 2 - Blade 24
+  standard: Floria Waterfall - Grass Patch 2 - Blade 24
+  pretty: Floria Waterfall - Grass Patch 2 - Blade 24
+
+- name: Floria Waterfall - Grass Patch 3 - Blade 1
+  standard: Floria Waterfall - Grass Patch 3 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 3 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 3 - Blade 2
+  standard: Floria Waterfall - Grass Patch 3 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 3 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 3 - Blade 3
+  standard: Floria Waterfall - Grass Patch 3 - Blade 3
+  pretty: Floria Waterfall - Grass Patch 3 - Blade 3
+
+- name: Floria Waterfall - Grass Patch 3 - Blade 4
+  standard: Floria Waterfall - Grass Patch 3 - Blade 4
+  pretty: Floria Waterfall - Grass Patch 3 - Blade 4
+
+- name: Floria Waterfall - Grass Patch 3 - Blade 5
+  standard: Floria Waterfall - Grass Patch 3 - Blade 5
+  pretty: Floria Waterfall - Grass Patch 3 - Blade 5
+
+- name: Floria Waterfall - Grass Patch 3 - Blade 6
+  standard: Floria Waterfall - Grass Patch 3 - Blade 6
+  pretty: Floria Waterfall - Grass Patch 3 - Blade 6
+
+- name: Floria Waterfall - Grass Patch 4 - Blade 1
+  standard: Floria Waterfall - Grass Patch 4 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 4 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 4 - Blade 2
+  standard: Floria Waterfall - Grass Patch 4 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 4 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 5 - Blade 1
+  standard: Floria Waterfall - Grass Patch 5 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 5 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 5 - Blade 2
+  standard: Floria Waterfall - Grass Patch 5 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 5 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 5 - Blade 3
+  standard: Floria Waterfall - Grass Patch 5 - Blade 3
+  pretty: Floria Waterfall - Grass Patch 5 - Blade 3
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 1
+  standard: Floria Waterfall - Grass Patch 6 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 2
+  standard: Floria Waterfall - Grass Patch 6 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 3
+  standard: Floria Waterfall - Grass Patch 6 - Blade 3
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 3
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 4
+  standard: Floria Waterfall - Grass Patch 6 - Blade 4
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 4
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 5
+  standard: Floria Waterfall - Grass Patch 6 - Blade 5
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 5
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 6
+  standard: Floria Waterfall - Grass Patch 6 - Blade 6
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 6
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 7
+  standard: Floria Waterfall - Grass Patch 6 - Blade 7
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 7
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 8
+  standard: Floria Waterfall - Grass Patch 6 - Blade 8
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 8
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 9
+  standard: Floria Waterfall - Grass Patch 6 - Blade 9
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 9
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 10
+  standard: Floria Waterfall - Grass Patch 6 - Blade 10
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 10
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 11
+  standard: Floria Waterfall - Grass Patch 6 - Blade 11
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 11
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 12
+  standard: Floria Waterfall - Grass Patch 6 - Blade 12
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 12
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 13
+  standard: Floria Waterfall - Grass Patch 6 - Blade 13
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 13
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 14
+  standard: Floria Waterfall - Grass Patch 6 - Blade 14
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 14
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 15
+  standard: Floria Waterfall - Grass Patch 6 - Blade 15
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 15
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 16
+  standard: Floria Waterfall - Grass Patch 6 - Blade 16
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 16
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 17
+  standard: Floria Waterfall - Grass Patch 6 - Blade 17
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 17
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 18
+  standard: Floria Waterfall - Grass Patch 6 - Blade 18
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 18
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 19
+  standard: Floria Waterfall - Grass Patch 6 - Blade 19
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 19
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 20
+  standard: Floria Waterfall - Grass Patch 6 - Blade 20
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 20
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 21
+  standard: Floria Waterfall - Grass Patch 6 - Blade 21
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 21
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 22
+  standard: Floria Waterfall - Grass Patch 6 - Blade 22
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 22
+
+- name: Floria Waterfall - Grass Patch 6 - Blade 23
+  standard: Floria Waterfall - Grass Patch 6 - Blade 23
+  pretty: Floria Waterfall - Grass Patch 6 - Blade 23
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 1
+  standard: Floria Waterfall - Grass Patch 7 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 2
+  standard: Floria Waterfall - Grass Patch 7 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 3
+  standard: Floria Waterfall - Grass Patch 7 - Blade 3
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 3
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 4
+  standard: Floria Waterfall - Grass Patch 7 - Blade 4
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 4
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 5
+  standard: Floria Waterfall - Grass Patch 7 - Blade 5
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 5
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 6
+  standard: Floria Waterfall - Grass Patch 7 - Blade 6
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 6
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 7
+  standard: Floria Waterfall - Grass Patch 7 - Blade 7
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 7
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 8
+  standard: Floria Waterfall - Grass Patch 7 - Blade 8
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 8
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 9
+  standard: Floria Waterfall - Grass Patch 7 - Blade 9
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 9
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 10
+  standard: Floria Waterfall - Grass Patch 7 - Blade 10
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 10
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 11
+  standard: Floria Waterfall - Grass Patch 7 - Blade 11
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 11
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 12
+  standard: Floria Waterfall - Grass Patch 7 - Blade 12
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 12
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 13
+  standard: Floria Waterfall - Grass Patch 7 - Blade 13
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 13
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 14
+  standard: Floria Waterfall - Grass Patch 7 - Blade 14
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 14
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 15
+  standard: Floria Waterfall - Grass Patch 7 - Blade 15
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 15
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 16
+  standard: Floria Waterfall - Grass Patch 7 - Blade 16
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 16
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 17
+  standard: Floria Waterfall - Grass Patch 7 - Blade 17
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 17
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 18
+  standard: Floria Waterfall - Grass Patch 7 - Blade 18
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 18
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 19
+  standard: Floria Waterfall - Grass Patch 7 - Blade 19
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 19
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 20
+  standard: Floria Waterfall - Grass Patch 7 - Blade 20
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 20
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 21
+  standard: Floria Waterfall - Grass Patch 7 - Blade 21
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 21
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 22
+  standard: Floria Waterfall - Grass Patch 7 - Blade 22
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 22
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 23
+  standard: Floria Waterfall - Grass Patch 7 - Blade 23
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 23
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 24
+  standard: Floria Waterfall - Grass Patch 7 - Blade 24
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 24
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 25
+  standard: Floria Waterfall - Grass Patch 7 - Blade 25
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 25
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 26
+  standard: Floria Waterfall - Grass Patch 7 - Blade 26
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 26
+
+- name: Floria Waterfall - Grass Patch 7 - Blade 27
+  standard: Floria Waterfall - Grass Patch 7 - Blade 27
+  pretty: Floria Waterfall - Grass Patch 7 - Blade 27
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 1
+  standard: Floria Waterfall - Grass Patch 8 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 2
+  standard: Floria Waterfall - Grass Patch 8 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 3
+  standard: Floria Waterfall - Grass Patch 8 - Blade 3
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 3
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 4
+  standard: Floria Waterfall - Grass Patch 8 - Blade 4
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 4
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 5
+  standard: Floria Waterfall - Grass Patch 8 - Blade 5
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 5
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 6
+  standard: Floria Waterfall - Grass Patch 8 - Blade 6
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 6
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 7
+  standard: Floria Waterfall - Grass Patch 8 - Blade 7
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 7
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 8
+  standard: Floria Waterfall - Grass Patch 8 - Blade 8
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 8
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 9
+  standard: Floria Waterfall - Grass Patch 8 - Blade 9
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 9
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 10
+  standard: Floria Waterfall - Grass Patch 8 - Blade 10
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 10
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 11
+  standard: Floria Waterfall - Grass Patch 8 - Blade 11
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 11
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 12
+  standard: Floria Waterfall - Grass Patch 8 - Blade 12
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 12
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 13
+  standard: Floria Waterfall - Grass Patch 8 - Blade 13
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 13
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 14
+  standard: Floria Waterfall - Grass Patch 8 - Blade 14
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 14
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 15
+  standard: Floria Waterfall - Grass Patch 8 - Blade 15
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 15
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 16
+  standard: Floria Waterfall - Grass Patch 8 - Blade 16
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 16
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 17
+  standard: Floria Waterfall - Grass Patch 8 - Blade 17
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 17
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 18
+  standard: Floria Waterfall - Grass Patch 8 - Blade 18
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 18
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 19
+  standard: Floria Waterfall - Grass Patch 8 - Blade 19
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 19
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 20
+  standard: Floria Waterfall - Grass Patch 8 - Blade 20
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 20
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 21
+  standard: Floria Waterfall - Grass Patch 8 - Blade 21
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 21
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 22
+  standard: Floria Waterfall - Grass Patch 8 - Blade 22
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 22
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 23
+  standard: Floria Waterfall - Grass Patch 8 - Blade 23
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 23
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 24
+  standard: Floria Waterfall - Grass Patch 8 - Blade 24
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 24
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 25
+  standard: Floria Waterfall - Grass Patch 8 - Blade 25
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 25
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 26
+  standard: Floria Waterfall - Grass Patch 8 - Blade 26
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 26
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 27
+  standard: Floria Waterfall - Grass Patch 8 - Blade 27
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 27
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 28
+  standard: Floria Waterfall - Grass Patch 8 - Blade 28
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 28
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 29
+  standard: Floria Waterfall - Grass Patch 8 - Blade 29
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 29
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 30
+  standard: Floria Waterfall - Grass Patch 8 - Blade 30
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 30
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 31
+  standard: Floria Waterfall - Grass Patch 8 - Blade 31
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 31
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 32
+  standard: Floria Waterfall - Grass Patch 8 - Blade 32
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 32
+
+- name: Floria Waterfall - Grass Patch 8 - Blade 33
+  standard: Floria Waterfall - Grass Patch 8 - Blade 33
+  pretty: Floria Waterfall - Grass Patch 8 - Blade 33
+
+- name: Floria Waterfall - Grass Patch 9 - Blade 1
+  standard: Floria Waterfall - Grass Patch 9 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 9 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 9 - Blade 2
+  standard: Floria Waterfall - Grass Patch 9 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 9 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 9 - Blade 3
+  standard: Floria Waterfall - Grass Patch 9 - Blade 3
+  pretty: Floria Waterfall - Grass Patch 9 - Blade 3
+
+- name: Floria Waterfall - Grass Patch 9 - Blade 4
+  standard: Floria Waterfall - Grass Patch 9 - Blade 4
+  pretty: Floria Waterfall - Grass Patch 9 - Blade 4
+
+- name: Floria Waterfall - Grass Patch 9 - Blade 5
+  standard: Floria Waterfall - Grass Patch 9 - Blade 5
+  pretty: Floria Waterfall - Grass Patch 9 - Blade 5
+
+- name: Floria Waterfall - Grass Patch 10 - Blade 1
+  standard: Floria Waterfall - Grass Patch 10 - Blade 1
+  pretty: Floria Waterfall - Grass Patch 10 - Blade 1
+
+- name: Floria Waterfall - Grass Patch 10 - Blade 2
+  standard: Floria Waterfall - Grass Patch 10 - Blade 2
+  pretty: Floria Waterfall - Grass Patch 10 - Blade 2
+
+- name: Floria Waterfall - Grass Patch 10 - Blade 3
+  standard: Floria Waterfall - Grass Patch 10 - Blade 3
+  pretty: Floria Waterfall - Grass Patch 10 - Blade 3
+
+- name: Floria Waterfall - Grass Patch 10 - Blade 4
+  standard: Floria Waterfall - Grass Patch 10 - Blade 4
+  pretty: Floria Waterfall - Grass Patch 10 - Blade 4
+
+- name: Floria Waterfall - Grass Patch 10 - Blade 5
+  standard: Floria Waterfall - Grass Patch 10 - Blade 5
+  pretty: Floria Waterfall - Grass Patch 10 - Blade 5
+
+- name: Floria Waterfall - Grass Patch 10 - Blade 6
+  standard: Floria Waterfall - Grass Patch 10 - Blade 6
+  pretty: Floria Waterfall - Grass Patch 10 - Blade 6
+
+- name: Floria Waterfall - Grass Patch 10 - Blade 7
+  standard: Floria Waterfall - Grass Patch 10 - Blade 7
+  pretty: Floria Waterfall - Grass Patch 10 - Blade 7
+
+- name: Floria Waterfall - Grass Patch 10 - Blade 8
+  standard: Floria Waterfall - Grass Patch 10 - Blade 8
+  pretty: Floria Waterfall - Grass Patch 10 - Blade 8
+
+- name: Floria Waterfall - Grass Patch 10 - Blade 9
+  standard: Floria Waterfall - Grass Patch 10 - Blade 9
+  pretty: Floria Waterfall - Grass Patch 10 - Blade 9
 
 - name: Lake Floria - Grass Patch 16 - Blade 1
   standard: Lake Floria - Grass Patch 16 - Blade 1
@@ -39855,30 +39709,6 @@
 - name: Eldin Volcano - Grass Patch 22 - Blade 17
   standard: Eldin Volcano - Grass Patch 22 - Blade 17
   pretty: Eldin Volcano - Grass Patch 22 - Blade 17
-
-- name: Eldin Volcano - Grass Patch 23 - Blade 1
-  standard: Eldin Volcano - Grass Patch 23 - Blade 1
-  pretty: Eldin Volcano - Grass Patch 23 - Blade 1
-
-- name: Eldin Volcano - Grass Patch 23 - Blade 2
-  standard: Eldin Volcano - Grass Patch 23 - Blade 2
-  pretty: Eldin Volcano - Grass Patch 23 - Blade 2
-
-- name: Eldin Volcano - Grass Patch 23 - Blade 3
-  standard: Eldin Volcano - Grass Patch 23 - Blade 3
-  pretty: Eldin Volcano - Grass Patch 23 - Blade 3
-
-- name: Eldin Volcano - Grass Patch 23 - Blade 4
-  standard: Eldin Volcano - Grass Patch 23 - Blade 4
-  pretty: Eldin Volcano - Grass Patch 23 - Blade 4
-
-- name: Eldin Volcano - Grass Patch 23 - Blade 5
-  standard: Eldin Volcano - Grass Patch 23 - Blade 5
-  pretty: Eldin Volcano - Grass Patch 23 - Blade 5
-
-- name: Eldin Volcano - Grass Patch 23 - Blade 6
-  standard: Eldin Volcano - Grass Patch 23 - Blade 6
-  pretty: Eldin Volcano - Grass Patch 23 - Blade 6
 
 - name: Eldin Volcano - Grass Patch 24 - Blade 1
   standard: Eldin Volcano - Grass Patch 24 - Blade 1
@@ -48028,6 +47858,18 @@
   standard: Lanayru Mine - Grass Patch 10 - Blade 11
   pretty: Lanayru Mine - Grass Patch 10 - Blade 11
 
+- name: Lanayru Mine - Grass Patch 10 - Blade 12
+  standard: Lanayru Mine - Grass Patch 10 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 10 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 10 - Blade 13
+  standard: Lanayru Mine - Grass Patch 10 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 10 - Blade 13
+
+- name: Lanayru Mine - Grass Patch 10 - Blade 14
+  standard: Lanayru Mine - Grass Patch 10 - Blade 14
+  pretty: Lanayru Mine - Grass Patch 10 - Blade 14
+
 - name: Lanayru Mine - Grass Patch 11 - Blade 1
   standard: Lanayru Mine - Grass Patch 11 - Blade 1
   pretty: Lanayru Mine - Grass Patch 11 - Blade 1
@@ -48047,6 +47889,38 @@
 - name: Lanayru Mine - Grass Patch 11 - Blade 5
   standard: Lanayru Mine - Grass Patch 11 - Blade 5
   pretty: Lanayru Mine - Grass Patch 11 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 11 - Blade 6
+  standard: Lanayru Mine - Grass Patch 11 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 11 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 11 - Blade 7
+  standard: Lanayru Mine - Grass Patch 11 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 11 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 11 - Blade 8
+  standard: Lanayru Mine - Grass Patch 11 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 11 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 11 - Blade 9
+  standard: Lanayru Mine - Grass Patch 11 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 11 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 11 - Blade 10
+  standard: Lanayru Mine - Grass Patch 11 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 11 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 11 - Blade 11
+  standard: Lanayru Mine - Grass Patch 11 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 11 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 11 - Blade 12
+  standard: Lanayru Mine - Grass Patch 11 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 11 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 11 - Blade 13
+  standard: Lanayru Mine - Grass Patch 11 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 11 - Blade 13
 
 - name: Lanayru Mine - Grass Patch 12 - Blade 1
   standard: Lanayru Mine - Grass Patch 12 - Blade 1
@@ -48092,10 +47966,6 @@
   standard: Lanayru Mine - Grass Patch 12 - Blade 11
   pretty: Lanayru Mine - Grass Patch 12 - Blade 11
 
-- name: Lanayru Mine - Grass Patch 12 - Blade 12
-  standard: Lanayru Mine - Grass Patch 12 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 12 - Blade 12
-
 - name: Lanayru Mine - Grass Patch 13 - Blade 1
   standard: Lanayru Mine - Grass Patch 13 - Blade 1
   pretty: Lanayru Mine - Grass Patch 13 - Blade 1
@@ -48115,22 +47985,6 @@
 - name: Lanayru Mine - Grass Patch 13 - Blade 5
   standard: Lanayru Mine - Grass Patch 13 - Blade 5
   pretty: Lanayru Mine - Grass Patch 13 - Blade 5
-
-- name: Lanayru Mine - Grass Patch 13 - Blade 6
-  standard: Lanayru Mine - Grass Patch 13 - Blade 6
-  pretty: Lanayru Mine - Grass Patch 13 - Blade 6
-
-- name: Lanayru Mine - Grass Patch 13 - Blade 7
-  standard: Lanayru Mine - Grass Patch 13 - Blade 7
-  pretty: Lanayru Mine - Grass Patch 13 - Blade 7
-
-- name: Lanayru Mine - Grass Patch 13 - Blade 8
-  standard: Lanayru Mine - Grass Patch 13 - Blade 8
-  pretty: Lanayru Mine - Grass Patch 13 - Blade 8
-
-- name: Lanayru Mine - Grass Patch 13 - Blade 9
-  standard: Lanayru Mine - Grass Patch 13 - Blade 9
-  pretty: Lanayru Mine - Grass Patch 13 - Blade 9
 
 - name: Lanayru Mine - Grass Patch 14 - Blade 1
   standard: Lanayru Mine - Grass Patch 14 - Blade 1
@@ -48176,6 +48030,10 @@
   standard: Lanayru Mine - Grass Patch 14 - Blade 11
   pretty: Lanayru Mine - Grass Patch 14 - Blade 11
 
+- name: Lanayru Mine - Grass Patch 14 - Blade 12
+  standard: Lanayru Mine - Grass Patch 14 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 14 - Blade 12
+
 - name: Lanayru Mine - Grass Patch 15 - Blade 1
   standard: Lanayru Mine - Grass Patch 15 - Blade 1
   pretty: Lanayru Mine - Grass Patch 15 - Blade 1
@@ -48211,18 +48069,6 @@
 - name: Lanayru Mine - Grass Patch 15 - Blade 9
   standard: Lanayru Mine - Grass Patch 15 - Blade 9
   pretty: Lanayru Mine - Grass Patch 15 - Blade 9
-
-- name: Lanayru Mine - Grass Patch 15 - Blade 10
-  standard: Lanayru Mine - Grass Patch 15 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 15 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 15 - Blade 11
-  standard: Lanayru Mine - Grass Patch 15 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 15 - Blade 11
-
-- name: Lanayru Mine - Grass Patch 15 - Blade 12
-  standard: Lanayru Mine - Grass Patch 15 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 15 - Blade 12
 
 - name: Lanayru Mine - Grass Patch 16 - Blade 1
   standard: Lanayru Mine - Grass Patch 16 - Blade 1
@@ -48268,22 +48114,6 @@
   standard: Lanayru Mine - Grass Patch 16 - Blade 11
   pretty: Lanayru Mine - Grass Patch 16 - Blade 11
 
-- name: Lanayru Mine - Grass Patch 16 - Blade 12
-  standard: Lanayru Mine - Grass Patch 16 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 16 - Blade 12
-
-- name: Lanayru Mine - Grass Patch 16 - Blade 13
-  standard: Lanayru Mine - Grass Patch 16 - Blade 13
-  pretty: Lanayru Mine - Grass Patch 16 - Blade 13
-
-- name: Lanayru Mine - Grass Patch 16 - Blade 14
-  standard: Lanayru Mine - Grass Patch 16 - Blade 14
-  pretty: Lanayru Mine - Grass Patch 16 - Blade 14
-
-- name: Lanayru Mine - Grass Patch 16 - Blade 15
-  standard: Lanayru Mine - Grass Patch 16 - Blade 15
-  pretty: Lanayru Mine - Grass Patch 16 - Blade 15
-
 - name: Lanayru Mine - Grass Patch 17 - Blade 1
   standard: Lanayru Mine - Grass Patch 17 - Blade 1
   pretty: Lanayru Mine - Grass Patch 17 - Blade 1
@@ -48307,6 +48137,30 @@
 - name: Lanayru Mine - Grass Patch 17 - Blade 6
   standard: Lanayru Mine - Grass Patch 17 - Blade 6
   pretty: Lanayru Mine - Grass Patch 17 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 17 - Blade 7
+  standard: Lanayru Mine - Grass Patch 17 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 17 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 17 - Blade 8
+  standard: Lanayru Mine - Grass Patch 17 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 17 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 17 - Blade 9
+  standard: Lanayru Mine - Grass Patch 17 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 17 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 17 - Blade 10
+  standard: Lanayru Mine - Grass Patch 17 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 17 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 17 - Blade 11
+  standard: Lanayru Mine - Grass Patch 17 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 17 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 17 - Blade 12
+  standard: Lanayru Mine - Grass Patch 17 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 17 - Blade 12
 
 - name: Lanayru Mine - Grass Patch 18 - Blade 1
   standard: Lanayru Mine - Grass Patch 18 - Blade 1
@@ -48355,66 +48209,6 @@
 - name: Lanayru Mine - Grass Patch 18 - Blade 12
   standard: Lanayru Mine - Grass Patch 18 - Blade 12
   pretty: Lanayru Mine - Grass Patch 18 - Blade 12
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 13
-  standard: Lanayru Mine - Grass Patch 18 - Blade 13
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 13
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 14
-  standard: Lanayru Mine - Grass Patch 18 - Blade 14
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 14
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 15
-  standard: Lanayru Mine - Grass Patch 18 - Blade 15
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 15
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 16
-  standard: Lanayru Mine - Grass Patch 18 - Blade 16
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 16
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 17
-  standard: Lanayru Mine - Grass Patch 18 - Blade 17
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 17
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 18
-  standard: Lanayru Mine - Grass Patch 18 - Blade 18
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 18
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 19
-  standard: Lanayru Mine - Grass Patch 18 - Blade 19
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 19
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 20
-  standard: Lanayru Mine - Grass Patch 18 - Blade 20
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 20
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 21
-  standard: Lanayru Mine - Grass Patch 18 - Blade 21
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 21
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 22
-  standard: Lanayru Mine - Grass Patch 18 - Blade 22
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 22
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 23
-  standard: Lanayru Mine - Grass Patch 18 - Blade 23
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 23
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 24
-  standard: Lanayru Mine - Grass Patch 18 - Blade 24
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 24
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 25
-  standard: Lanayru Mine - Grass Patch 18 - Blade 25
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 25
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 26
-  standard: Lanayru Mine - Grass Patch 18 - Blade 26
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 26
-
-- name: Lanayru Mine - Grass Patch 18 - Blade 27
-  standard: Lanayru Mine - Grass Patch 18 - Blade 27
-  pretty: Lanayru Mine - Grass Patch 18 - Blade 27
 
 - name: Lanayru Mine - Grass Patch 19 - Blade 1
   standard: Lanayru Mine - Grass Patch 19 - Blade 1
@@ -48475,114 +48269,6 @@
 - name: Lanayru Mine - Grass Patch 19 - Blade 15
   standard: Lanayru Mine - Grass Patch 19 - Blade 15
   pretty: Lanayru Mine - Grass Patch 19 - Blade 15
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 16
-  standard: Lanayru Mine - Grass Patch 19 - Blade 16
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 16
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 17
-  standard: Lanayru Mine - Grass Patch 19 - Blade 17
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 17
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 18
-  standard: Lanayru Mine - Grass Patch 19 - Blade 18
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 18
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 19
-  standard: Lanayru Mine - Grass Patch 19 - Blade 19
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 19
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 20
-  standard: Lanayru Mine - Grass Patch 19 - Blade 20
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 20
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 21
-  standard: Lanayru Mine - Grass Patch 19 - Blade 21
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 21
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 22
-  standard: Lanayru Mine - Grass Patch 19 - Blade 22
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 22
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 23
-  standard: Lanayru Mine - Grass Patch 19 - Blade 23
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 23
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 24
-  standard: Lanayru Mine - Grass Patch 19 - Blade 24
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 24
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 25
-  standard: Lanayru Mine - Grass Patch 19 - Blade 25
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 25
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 26
-  standard: Lanayru Mine - Grass Patch 19 - Blade 26
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 26
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 27
-  standard: Lanayru Mine - Grass Patch 19 - Blade 27
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 27
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 28
-  standard: Lanayru Mine - Grass Patch 19 - Blade 28
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 28
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 29
-  standard: Lanayru Mine - Grass Patch 19 - Blade 29
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 29
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 30
-  standard: Lanayru Mine - Grass Patch 19 - Blade 30
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 30
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 31
-  standard: Lanayru Mine - Grass Patch 19 - Blade 31
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 31
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 32
-  standard: Lanayru Mine - Grass Patch 19 - Blade 32
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 32
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 33
-  standard: Lanayru Mine - Grass Patch 19 - Blade 33
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 33
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 34
-  standard: Lanayru Mine - Grass Patch 19 - Blade 34
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 34
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 35
-  standard: Lanayru Mine - Grass Patch 19 - Blade 35
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 35
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 36
-  standard: Lanayru Mine - Grass Patch 19 - Blade 36
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 36
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 37
-  standard: Lanayru Mine - Grass Patch 19 - Blade 37
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 37
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 38
-  standard: Lanayru Mine - Grass Patch 19 - Blade 38
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 38
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 39
-  standard: Lanayru Mine - Grass Patch 19 - Blade 39
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 39
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 40
-  standard: Lanayru Mine - Grass Patch 19 - Blade 40
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 40
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 41
-  standard: Lanayru Mine - Grass Patch 19 - Blade 41
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 41
-
-- name: Lanayru Mine - Grass Patch 19 - Blade 42
-  standard: Lanayru Mine - Grass Patch 19 - Blade 42
-  pretty: Lanayru Mine - Grass Patch 19 - Blade 42
 
 - name: Lanayru Mine - Grass Patch 20 - Blade 1
   standard: Lanayru Mine - Grass Patch 20 - Blade 1
@@ -48648,6 +48334,74 @@
   standard: Lanayru Mine - Grass Patch 21 - Blade 10
   pretty: Lanayru Mine - Grass Patch 21 - Blade 10
 
+- name: Lanayru Mine - Grass Patch 21 - Blade 11
+  standard: Lanayru Mine - Grass Patch 21 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 12
+  standard: Lanayru Mine - Grass Patch 21 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 13
+  standard: Lanayru Mine - Grass Patch 21 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 13
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 14
+  standard: Lanayru Mine - Grass Patch 21 - Blade 14
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 14
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 15
+  standard: Lanayru Mine - Grass Patch 21 - Blade 15
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 15
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 16
+  standard: Lanayru Mine - Grass Patch 21 - Blade 16
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 16
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 17
+  standard: Lanayru Mine - Grass Patch 21 - Blade 17
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 17
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 18
+  standard: Lanayru Mine - Grass Patch 21 - Blade 18
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 18
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 19
+  standard: Lanayru Mine - Grass Patch 21 - Blade 19
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 19
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 20
+  standard: Lanayru Mine - Grass Patch 21 - Blade 20
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 20
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 21
+  standard: Lanayru Mine - Grass Patch 21 - Blade 21
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 21
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 22
+  standard: Lanayru Mine - Grass Patch 21 - Blade 22
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 22
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 23
+  standard: Lanayru Mine - Grass Patch 21 - Blade 23
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 23
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 24
+  standard: Lanayru Mine - Grass Patch 21 - Blade 24
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 24
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 25
+  standard: Lanayru Mine - Grass Patch 21 - Blade 25
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 25
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 26
+  standard: Lanayru Mine - Grass Patch 21 - Blade 26
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 26
+
+- name: Lanayru Mine - Grass Patch 21 - Blade 27
+  standard: Lanayru Mine - Grass Patch 21 - Blade 27
+  pretty: Lanayru Mine - Grass Patch 21 - Blade 27
+
 - name: Lanayru Mine - Grass Patch 22 - Blade 1
   standard: Lanayru Mine - Grass Patch 22 - Blade 1
   pretty: Lanayru Mine - Grass Patch 22 - Blade 1
@@ -48663,6 +48417,158 @@
 - name: Lanayru Mine - Grass Patch 22 - Blade 4
   standard: Lanayru Mine - Grass Patch 22 - Blade 4
   pretty: Lanayru Mine - Grass Patch 22 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 5
+  standard: Lanayru Mine - Grass Patch 22 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 6
+  standard: Lanayru Mine - Grass Patch 22 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 7
+  standard: Lanayru Mine - Grass Patch 22 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 8
+  standard: Lanayru Mine - Grass Patch 22 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 9
+  standard: Lanayru Mine - Grass Patch 22 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 10
+  standard: Lanayru Mine - Grass Patch 22 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 11
+  standard: Lanayru Mine - Grass Patch 22 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 12
+  standard: Lanayru Mine - Grass Patch 22 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 13
+  standard: Lanayru Mine - Grass Patch 22 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 13
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 14
+  standard: Lanayru Mine - Grass Patch 22 - Blade 14
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 14
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 15
+  standard: Lanayru Mine - Grass Patch 22 - Blade 15
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 15
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 16
+  standard: Lanayru Mine - Grass Patch 22 - Blade 16
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 16
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 17
+  standard: Lanayru Mine - Grass Patch 22 - Blade 17
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 17
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 18
+  standard: Lanayru Mine - Grass Patch 22 - Blade 18
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 18
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 19
+  standard: Lanayru Mine - Grass Patch 22 - Blade 19
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 19
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 20
+  standard: Lanayru Mine - Grass Patch 22 - Blade 20
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 20
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 21
+  standard: Lanayru Mine - Grass Patch 22 - Blade 21
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 21
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 22
+  standard: Lanayru Mine - Grass Patch 22 - Blade 22
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 22
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 23
+  standard: Lanayru Mine - Grass Patch 22 - Blade 23
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 23
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 24
+  standard: Lanayru Mine - Grass Patch 22 - Blade 24
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 24
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 25
+  standard: Lanayru Mine - Grass Patch 22 - Blade 25
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 25
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 26
+  standard: Lanayru Mine - Grass Patch 22 - Blade 26
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 26
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 27
+  standard: Lanayru Mine - Grass Patch 22 - Blade 27
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 27
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 28
+  standard: Lanayru Mine - Grass Patch 22 - Blade 28
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 28
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 29
+  standard: Lanayru Mine - Grass Patch 22 - Blade 29
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 29
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 30
+  standard: Lanayru Mine - Grass Patch 22 - Blade 30
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 30
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 31
+  standard: Lanayru Mine - Grass Patch 22 - Blade 31
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 31
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 32
+  standard: Lanayru Mine - Grass Patch 22 - Blade 32
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 32
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 33
+  standard: Lanayru Mine - Grass Patch 22 - Blade 33
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 33
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 34
+  standard: Lanayru Mine - Grass Patch 22 - Blade 34
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 34
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 35
+  standard: Lanayru Mine - Grass Patch 22 - Blade 35
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 35
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 36
+  standard: Lanayru Mine - Grass Patch 22 - Blade 36
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 36
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 37
+  standard: Lanayru Mine - Grass Patch 22 - Blade 37
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 37
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 38
+  standard: Lanayru Mine - Grass Patch 22 - Blade 38
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 38
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 39
+  standard: Lanayru Mine - Grass Patch 22 - Blade 39
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 39
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 40
+  standard: Lanayru Mine - Grass Patch 22 - Blade 40
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 40
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 41
+  standard: Lanayru Mine - Grass Patch 22 - Blade 41
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 41
+
+- name: Lanayru Mine - Grass Patch 22 - Blade 42
+  standard: Lanayru Mine - Grass Patch 22 - Blade 42
+  pretty: Lanayru Mine - Grass Patch 22 - Blade 42
 
 - name: Lanayru Mine - Grass Patch 23 - Blade 1
   standard: Lanayru Mine - Grass Patch 23 - Blade 1
@@ -48687,34 +48593,6 @@
 - name: Lanayru Mine - Grass Patch 23 - Blade 6
   standard: Lanayru Mine - Grass Patch 23 - Blade 6
   pretty: Lanayru Mine - Grass Patch 23 - Blade 6
-
-- name: Lanayru Mine - Grass Patch 23 - Blade 7
-  standard: Lanayru Mine - Grass Patch 23 - Blade 7
-  pretty: Lanayru Mine - Grass Patch 23 - Blade 7
-
-- name: Lanayru Mine - Grass Patch 23 - Blade 8
-  standard: Lanayru Mine - Grass Patch 23 - Blade 8
-  pretty: Lanayru Mine - Grass Patch 23 - Blade 8
-
-- name: Lanayru Mine - Grass Patch 23 - Blade 9
-  standard: Lanayru Mine - Grass Patch 23 - Blade 9
-  pretty: Lanayru Mine - Grass Patch 23 - Blade 9
-
-- name: Lanayru Mine - Grass Patch 23 - Blade 10
-  standard: Lanayru Mine - Grass Patch 23 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 23 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 23 - Blade 11
-  standard: Lanayru Mine - Grass Patch 23 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 23 - Blade 11
-
-- name: Lanayru Mine - Grass Patch 23 - Blade 12
-  standard: Lanayru Mine - Grass Patch 23 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 23 - Blade 12
-
-- name: Lanayru Mine - Grass Patch 23 - Blade 13
-  standard: Lanayru Mine - Grass Patch 23 - Blade 13
-  pretty: Lanayru Mine - Grass Patch 23 - Blade 13
 
 - name: Lanayru Mine - Grass Patch 24 - Blade 1
   standard: Lanayru Mine - Grass Patch 24 - Blade 1
@@ -48752,6 +48630,10 @@
   standard: Lanayru Mine - Grass Patch 24 - Blade 9
   pretty: Lanayru Mine - Grass Patch 24 - Blade 9
 
+- name: Lanayru Mine - Grass Patch 24 - Blade 10
+  standard: Lanayru Mine - Grass Patch 24 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 24 - Blade 10
+
 - name: Lanayru Mine - Grass Patch 25 - Blade 1
   standard: Lanayru Mine - Grass Patch 25 - Blade 1
   pretty: Lanayru Mine - Grass Patch 25 - Blade 1
@@ -48767,10 +48649,6 @@
 - name: Lanayru Mine - Grass Patch 25 - Blade 4
   standard: Lanayru Mine - Grass Patch 25 - Blade 4
   pretty: Lanayru Mine - Grass Patch 25 - Blade 4
-
-- name: Lanayru Mine - Grass Patch 25 - Blade 5
-  standard: Lanayru Mine - Grass Patch 25 - Blade 5
-  pretty: Lanayru Mine - Grass Patch 25 - Blade 5
 
 - name: Lanayru Mine - Grass Patch 26 - Blade 1
   standard: Lanayru Mine - Grass Patch 26 - Blade 1
@@ -48816,6 +48694,14 @@
   standard: Lanayru Mine - Grass Patch 26 - Blade 11
   pretty: Lanayru Mine - Grass Patch 26 - Blade 11
 
+- name: Lanayru Mine - Grass Patch 26 - Blade 12
+  standard: Lanayru Mine - Grass Patch 26 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 26 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 26 - Blade 13
+  standard: Lanayru Mine - Grass Patch 26 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 26 - Blade 13
+
 - name: Lanayru Mine - Grass Patch 27 - Blade 1
   standard: Lanayru Mine - Grass Patch 27 - Blade 1
   pretty: Lanayru Mine - Grass Patch 27 - Blade 1
@@ -48852,22 +48738,6 @@
   standard: Lanayru Mine - Grass Patch 27 - Blade 9
   pretty: Lanayru Mine - Grass Patch 27 - Blade 9
 
-- name: Lanayru Mine - Grass Patch 27 - Blade 10
-  standard: Lanayru Mine - Grass Patch 27 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 27 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 27 - Blade 11
-  standard: Lanayru Mine - Grass Patch 27 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 27 - Blade 11
-
-- name: Lanayru Mine - Grass Patch 27 - Blade 12
-  standard: Lanayru Mine - Grass Patch 27 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 27 - Blade 12
-
-- name: Lanayru Mine - Grass Patch 27 - Blade 13
-  standard: Lanayru Mine - Grass Patch 27 - Blade 13
-  pretty: Lanayru Mine - Grass Patch 27 - Blade 13
-
 - name: Lanayru Mine - Grass Patch 28 - Blade 1
   standard: Lanayru Mine - Grass Patch 28 - Blade 1
   pretty: Lanayru Mine - Grass Patch 28 - Blade 1
@@ -48883,6 +48753,10 @@
 - name: Lanayru Mine - Grass Patch 28 - Blade 4
   standard: Lanayru Mine - Grass Patch 28 - Blade 4
   pretty: Lanayru Mine - Grass Patch 28 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 28 - Blade 5
+  standard: Lanayru Mine - Grass Patch 28 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 28 - Blade 5
 
 - name: Lanayru Mine - Grass Patch 29 - Blade 1
   standard: Lanayru Mine - Grass Patch 29 - Blade 1
@@ -48964,6 +48838,22 @@
   standard: Lanayru Mine - Grass Patch 30 - Blade 9
   pretty: Lanayru Mine - Grass Patch 30 - Blade 9
 
+- name: Lanayru Mine - Grass Patch 30 - Blade 10
+  standard: Lanayru Mine - Grass Patch 30 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 30 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 30 - Blade 11
+  standard: Lanayru Mine - Grass Patch 30 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 30 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 30 - Blade 12
+  standard: Lanayru Mine - Grass Patch 30 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 30 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 30 - Blade 13
+  standard: Lanayru Mine - Grass Patch 30 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 30 - Blade 13
+
 - name: Lanayru Mine - Grass Patch 31 - Blade 1
   standard: Lanayru Mine - Grass Patch 31 - Blade 1
   pretty: Lanayru Mine - Grass Patch 31 - Blade 1
@@ -48979,42 +48869,6 @@
 - name: Lanayru Mine - Grass Patch 31 - Blade 4
   standard: Lanayru Mine - Grass Patch 31 - Blade 4
   pretty: Lanayru Mine - Grass Patch 31 - Blade 4
-
-- name: Lanayru Mine - Grass Patch 31 - Blade 5
-  standard: Lanayru Mine - Grass Patch 31 - Blade 5
-  pretty: Lanayru Mine - Grass Patch 31 - Blade 5
-
-- name: Lanayru Mine - Grass Patch 31 - Blade 6
-  standard: Lanayru Mine - Grass Patch 31 - Blade 6
-  pretty: Lanayru Mine - Grass Patch 31 - Blade 6
-
-- name: Lanayru Mine - Grass Patch 31 - Blade 7
-  standard: Lanayru Mine - Grass Patch 31 - Blade 7
-  pretty: Lanayru Mine - Grass Patch 31 - Blade 7
-
-- name: Lanayru Mine - Grass Patch 31 - Blade 8
-  standard: Lanayru Mine - Grass Patch 31 - Blade 8
-  pretty: Lanayru Mine - Grass Patch 31 - Blade 8
-
-- name: Lanayru Mine - Grass Patch 31 - Blade 9
-  standard: Lanayru Mine - Grass Patch 31 - Blade 9
-  pretty: Lanayru Mine - Grass Patch 31 - Blade 9
-
-- name: Lanayru Mine - Grass Patch 31 - Blade 10
-  standard: Lanayru Mine - Grass Patch 31 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 31 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 31 - Blade 11
-  standard: Lanayru Mine - Grass Patch 31 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 31 - Blade 11
-
-- name: Lanayru Mine - Grass Patch 31 - Blade 12
-  standard: Lanayru Mine - Grass Patch 31 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 31 - Blade 12
-
-- name: Lanayru Mine - Grass Patch 31 - Blade 13
-  standard: Lanayru Mine - Grass Patch 31 - Blade 13
-  pretty: Lanayru Mine - Grass Patch 31 - Blade 13
 
 - name: Lanayru Mine - Grass Patch 32 - Blade 1
   standard: Lanayru Mine - Grass Patch 32 - Blade 1
@@ -49052,6 +48906,14 @@
   standard: Lanayru Mine - Grass Patch 32 - Blade 9
   pretty: Lanayru Mine - Grass Patch 32 - Blade 9
 
+- name: Lanayru Mine - Grass Patch 32 - Blade 10
+  standard: Lanayru Mine - Grass Patch 32 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 32 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 32 - Blade 11
+  standard: Lanayru Mine - Grass Patch 32 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 32 - Blade 11
+
 - name: Lanayru Mine - Grass Patch 33 - Blade 1
   standard: Lanayru Mine - Grass Patch 33 - Blade 1
   pretty: Lanayru Mine - Grass Patch 33 - Blade 1
@@ -49088,26 +48950,6 @@
   standard: Lanayru Mine - Grass Patch 33 - Blade 9
   pretty: Lanayru Mine - Grass Patch 33 - Blade 9
 
-- name: Lanayru Mine - Grass Patch 33 - Blade 10
-  standard: Lanayru Mine - Grass Patch 33 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 33 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 33 - Blade 11
-  standard: Lanayru Mine - Grass Patch 33 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 33 - Blade 11
-
-- name: Lanayru Mine - Grass Patch 33 - Blade 12
-  standard: Lanayru Mine - Grass Patch 33 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 33 - Blade 12
-
-- name: Lanayru Mine - Grass Patch 33 - Blade 13
-  standard: Lanayru Mine - Grass Patch 33 - Blade 13
-  pretty: Lanayru Mine - Grass Patch 33 - Blade 13
-
-- name: Lanayru Mine - Grass Patch 33 - Blade 14
-  standard: Lanayru Mine - Grass Patch 33 - Blade 14
-  pretty: Lanayru Mine - Grass Patch 33 - Blade 14
-
 - name: Lanayru Mine - Grass Patch 34 - Blade 1
   standard: Lanayru Mine - Grass Patch 34 - Blade 1
   pretty: Lanayru Mine - Grass Patch 34 - Blade 1
@@ -49139,6 +48981,26 @@
 - name: Lanayru Mine - Grass Patch 34 - Blade 8
   standard: Lanayru Mine - Grass Patch 34 - Blade 8
   pretty: Lanayru Mine - Grass Patch 34 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 34 - Blade 9
+  standard: Lanayru Mine - Grass Patch 34 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 34 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 34 - Blade 10
+  standard: Lanayru Mine - Grass Patch 34 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 34 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 34 - Blade 11
+  standard: Lanayru Mine - Grass Patch 34 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 34 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 34 - Blade 12
+  standard: Lanayru Mine - Grass Patch 34 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 34 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 34 - Blade 13
+  standard: Lanayru Mine - Grass Patch 34 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 34 - Blade 13
 
 - name: Lanayru Mine - Grass Patch 35 - Blade 1
   standard: Lanayru Mine - Grass Patch 35 - Blade 1
@@ -49188,6 +49050,50 @@
   standard: Lanayru Mine - Grass Patch 36 - Blade 3
   pretty: Lanayru Mine - Grass Patch 36 - Blade 3
 
+- name: Lanayru Mine - Grass Patch 36 - Blade 4
+  standard: Lanayru Mine - Grass Patch 36 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 5
+  standard: Lanayru Mine - Grass Patch 36 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 6
+  standard: Lanayru Mine - Grass Patch 36 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 7
+  standard: Lanayru Mine - Grass Patch 36 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 8
+  standard: Lanayru Mine - Grass Patch 36 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 9
+  standard: Lanayru Mine - Grass Patch 36 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 10
+  standard: Lanayru Mine - Grass Patch 36 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 11
+  standard: Lanayru Mine - Grass Patch 36 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 12
+  standard: Lanayru Mine - Grass Patch 36 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 13
+  standard: Lanayru Mine - Grass Patch 36 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 13
+
+- name: Lanayru Mine - Grass Patch 36 - Blade 14
+  standard: Lanayru Mine - Grass Patch 36 - Blade 14
+  pretty: Lanayru Mine - Grass Patch 36 - Blade 14
+
 - name: Lanayru Mine - Grass Patch 37 - Blade 1
   standard: Lanayru Mine - Grass Patch 37 - Blade 1
   pretty: Lanayru Mine - Grass Patch 37 - Blade 1
@@ -49215,6 +49121,10 @@
 - name: Lanayru Mine - Grass Patch 37 - Blade 7
   standard: Lanayru Mine - Grass Patch 37 - Blade 7
   pretty: Lanayru Mine - Grass Patch 37 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 37 - Blade 8
+  standard: Lanayru Mine - Grass Patch 37 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 37 - Blade 8
 
 - name: Lanayru Mine - Grass Patch 38 - Blade 1
   standard: Lanayru Mine - Grass Patch 38 - Blade 1
@@ -49252,22 +49162,6 @@
   standard: Lanayru Mine - Grass Patch 38 - Blade 9
   pretty: Lanayru Mine - Grass Patch 38 - Blade 9
 
-- name: Lanayru Mine - Grass Patch 38 - Blade 10
-  standard: Lanayru Mine - Grass Patch 38 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 38 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 38 - Blade 11
-  standard: Lanayru Mine - Grass Patch 38 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 38 - Blade 11
-
-- name: Lanayru Mine - Grass Patch 38 - Blade 12
-  standard: Lanayru Mine - Grass Patch 38 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 38 - Blade 12
-
-- name: Lanayru Mine - Grass Patch 38 - Blade 13
-  standard: Lanayru Mine - Grass Patch 38 - Blade 13
-  pretty: Lanayru Mine - Grass Patch 38 - Blade 13
-
 - name: Lanayru Mine - Grass Patch 39 - Blade 1
   standard: Lanayru Mine - Grass Patch 39 - Blade 1
   pretty: Lanayru Mine - Grass Patch 39 - Blade 1
@@ -49279,42 +49173,6 @@
 - name: Lanayru Mine - Grass Patch 39 - Blade 3
   standard: Lanayru Mine - Grass Patch 39 - Blade 3
   pretty: Lanayru Mine - Grass Patch 39 - Blade 3
-
-- name: Lanayru Mine - Grass Patch 39 - Blade 4
-  standard: Lanayru Mine - Grass Patch 39 - Blade 4
-  pretty: Lanayru Mine - Grass Patch 39 - Blade 4
-
-- name: Lanayru Mine - Grass Patch 39 - Blade 5
-  standard: Lanayru Mine - Grass Patch 39 - Blade 5
-  pretty: Lanayru Mine - Grass Patch 39 - Blade 5
-
-- name: Lanayru Mine - Grass Patch 39 - Blade 6
-  standard: Lanayru Mine - Grass Patch 39 - Blade 6
-  pretty: Lanayru Mine - Grass Patch 39 - Blade 6
-
-- name: Lanayru Mine - Grass Patch 39 - Blade 7
-  standard: Lanayru Mine - Grass Patch 39 - Blade 7
-  pretty: Lanayru Mine - Grass Patch 39 - Blade 7
-
-- name: Lanayru Mine - Grass Patch 39 - Blade 8
-  standard: Lanayru Mine - Grass Patch 39 - Blade 8
-  pretty: Lanayru Mine - Grass Patch 39 - Blade 8
-
-- name: Lanayru Mine - Grass Patch 39 - Blade 9
-  standard: Lanayru Mine - Grass Patch 39 - Blade 9
-  pretty: Lanayru Mine - Grass Patch 39 - Blade 9
-
-- name: Lanayru Mine - Grass Patch 39 - Blade 10
-  standard: Lanayru Mine - Grass Patch 39 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 39 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 39 - Blade 11
-  standard: Lanayru Mine - Grass Patch 39 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 39 - Blade 11
-
-- name: Lanayru Mine - Grass Patch 39 - Blade 12
-  standard: Lanayru Mine - Grass Patch 39 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 39 - Blade 12
 
 - name: Lanayru Mine - Grass Patch 40 - Blade 1
   standard: Lanayru Mine - Grass Patch 40 - Blade 1
@@ -49343,70 +49201,6 @@
 - name: Lanayru Mine - Grass Patch 40 - Blade 7
   standard: Lanayru Mine - Grass Patch 40 - Blade 7
   pretty: Lanayru Mine - Grass Patch 40 - Blade 7
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 8
-  standard: Lanayru Mine - Grass Patch 40 - Blade 8
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 8
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 9
-  standard: Lanayru Mine - Grass Patch 40 - Blade 9
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 9
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 10
-  standard: Lanayru Mine - Grass Patch 40 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 11
-  standard: Lanayru Mine - Grass Patch 40 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 11
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 12
-  standard: Lanayru Mine - Grass Patch 40 - Blade 12
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 12
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 13
-  standard: Lanayru Mine - Grass Patch 40 - Blade 13
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 13
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 14
-  standard: Lanayru Mine - Grass Patch 40 - Blade 14
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 14
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 15
-  standard: Lanayru Mine - Grass Patch 40 - Blade 15
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 15
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 16
-  standard: Lanayru Mine - Grass Patch 40 - Blade 16
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 16
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 17
-  standard: Lanayru Mine - Grass Patch 40 - Blade 17
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 17
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 18
-  standard: Lanayru Mine - Grass Patch 40 - Blade 18
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 18
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 19
-  standard: Lanayru Mine - Grass Patch 40 - Blade 19
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 19
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 20
-  standard: Lanayru Mine - Grass Patch 40 - Blade 20
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 20
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 21
-  standard: Lanayru Mine - Grass Patch 40 - Blade 21
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 21
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 22
-  standard: Lanayru Mine - Grass Patch 40 - Blade 22
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 22
-
-- name: Lanayru Mine - Grass Patch 40 - Blade 23
-  standard: Lanayru Mine - Grass Patch 40 - Blade 23
-  pretty: Lanayru Mine - Grass Patch 40 - Blade 23
 
 - name: Lanayru Mine - Grass Patch 41 - Blade 1
   standard: Lanayru Mine - Grass Patch 41 - Blade 1
@@ -49460,62 +49254,6 @@
   standard: Lanayru Mine - Grass Patch 41 - Blade 13
   pretty: Lanayru Mine - Grass Patch 41 - Blade 13
 
-- name: Lanayru Mine - Grass Patch 41 - Blade 14
-  standard: Lanayru Mine - Grass Patch 41 - Blade 14
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 14
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 15
-  standard: Lanayru Mine - Grass Patch 41 - Blade 15
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 15
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 16
-  standard: Lanayru Mine - Grass Patch 41 - Blade 16
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 16
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 17
-  standard: Lanayru Mine - Grass Patch 41 - Blade 17
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 17
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 18
-  standard: Lanayru Mine - Grass Patch 41 - Blade 18
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 18
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 19
-  standard: Lanayru Mine - Grass Patch 41 - Blade 19
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 19
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 20
-  standard: Lanayru Mine - Grass Patch 41 - Blade 20
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 20
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 21
-  standard: Lanayru Mine - Grass Patch 41 - Blade 21
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 21
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 22
-  standard: Lanayru Mine - Grass Patch 41 - Blade 22
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 22
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 23
-  standard: Lanayru Mine - Grass Patch 41 - Blade 23
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 23
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 24
-  standard: Lanayru Mine - Grass Patch 41 - Blade 24
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 24
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 25
-  standard: Lanayru Mine - Grass Patch 41 - Blade 25
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 25
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 26
-  standard: Lanayru Mine - Grass Patch 41 - Blade 26
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 26
-
-- name: Lanayru Mine - Grass Patch 41 - Blade 27
-  standard: Lanayru Mine - Grass Patch 41 - Blade 27
-  pretty: Lanayru Mine - Grass Patch 41 - Blade 27
-
 - name: Lanayru Mine - Grass Patch 42 - Blade 1
   standard: Lanayru Mine - Grass Patch 42 - Blade 1
   pretty: Lanayru Mine - Grass Patch 42 - Blade 1
@@ -49564,50 +49302,6 @@
   standard: Lanayru Mine - Grass Patch 42 - Blade 12
   pretty: Lanayru Mine - Grass Patch 42 - Blade 12
 
-- name: Lanayru Mine - Grass Patch 42 - Blade 13
-  standard: Lanayru Mine - Grass Patch 42 - Blade 13
-  pretty: Lanayru Mine - Grass Patch 42 - Blade 13
-
-- name: Lanayru Mine - Grass Patch 42 - Blade 14
-  standard: Lanayru Mine - Grass Patch 42 - Blade 14
-  pretty: Lanayru Mine - Grass Patch 42 - Blade 14
-
-- name: Lanayru Mine - Grass Patch 43 - Blade 1
-  standard: Lanayru Mine - Grass Patch 43 - Blade 1
-  pretty: Lanayru Mine - Grass Patch 43 - Blade 1
-
-- name: Lanayru Mine - Grass Patch 43 - Blade 2
-  standard: Lanayru Mine - Grass Patch 43 - Blade 2
-  pretty: Lanayru Mine - Grass Patch 43 - Blade 2
-
-- name: Lanayru Mine - Grass Patch 43 - Blade 3
-  standard: Lanayru Mine - Grass Patch 43 - Blade 3
-  pretty: Lanayru Mine - Grass Patch 43 - Blade 3
-
-- name: Lanayru Mine - Grass Patch 43 - Blade 4
-  standard: Lanayru Mine - Grass Patch 43 - Blade 4
-  pretty: Lanayru Mine - Grass Patch 43 - Blade 4
-
-- name: Lanayru Mine - Grass Patch 43 - Blade 5
-  standard: Lanayru Mine - Grass Patch 43 - Blade 5
-  pretty: Lanayru Mine - Grass Patch 43 - Blade 5
-
-- name: Lanayru Mine - Grass Patch 43 - Blade 6
-  standard: Lanayru Mine - Grass Patch 43 - Blade 6
-  pretty: Lanayru Mine - Grass Patch 43 - Blade 6
-
-- name: Lanayru Mine - Grass Patch 43 - Blade 7
-  standard: Lanayru Mine - Grass Patch 43 - Blade 7
-  pretty: Lanayru Mine - Grass Patch 43 - Blade 7
-
-- name: Lanayru Mine - Grass Patch 43 - Blade 8
-  standard: Lanayru Mine - Grass Patch 43 - Blade 8
-  pretty: Lanayru Mine - Grass Patch 43 - Blade 8
-
-- name: Lanayru Mine - Grass Patch 43 - Blade 9
-  standard: Lanayru Mine - Grass Patch 43 - Blade 9
-  pretty: Lanayru Mine - Grass Patch 43 - Blade 9
-
 - name: Lanayru Mine - Grass Patch 44 - Blade 1
   standard: Lanayru Mine - Grass Patch 44 - Blade 1
   pretty: Lanayru Mine - Grass Patch 44 - Blade 1
@@ -49644,6 +49338,166 @@
   standard: Lanayru Mine - Grass Patch 44 - Blade 9
   pretty: Lanayru Mine - Grass Patch 44 - Blade 9
 
+- name: Lanayru Mine - Grass Patch 44 - Blade 10
+  standard: Lanayru Mine - Grass Patch 44 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 11
+  standard: Lanayru Mine - Grass Patch 44 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 12
+  standard: Lanayru Mine - Grass Patch 44 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 13
+  standard: Lanayru Mine - Grass Patch 44 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 13
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 14
+  standard: Lanayru Mine - Grass Patch 44 - Blade 14
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 14
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 15
+  standard: Lanayru Mine - Grass Patch 44 - Blade 15
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 15
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 16
+  standard: Lanayru Mine - Grass Patch 44 - Blade 16
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 16
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 17
+  standard: Lanayru Mine - Grass Patch 44 - Blade 17
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 17
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 18
+  standard: Lanayru Mine - Grass Patch 44 - Blade 18
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 18
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 19
+  standard: Lanayru Mine - Grass Patch 44 - Blade 19
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 19
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 20
+  standard: Lanayru Mine - Grass Patch 44 - Blade 20
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 20
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 21
+  standard: Lanayru Mine - Grass Patch 44 - Blade 21
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 21
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 22
+  standard: Lanayru Mine - Grass Patch 44 - Blade 22
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 22
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 23
+  standard: Lanayru Mine - Grass Patch 44 - Blade 23
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 23
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 24
+  standard: Lanayru Mine - Grass Patch 44 - Blade 24
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 24
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 25
+  standard: Lanayru Mine - Grass Patch 44 - Blade 25
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 25
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 26
+  standard: Lanayru Mine - Grass Patch 44 - Blade 26
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 26
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 27
+  standard: Lanayru Mine - Grass Patch 44 - Blade 27
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 27
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 28
+  standard: Lanayru Mine - Grass Patch 44 - Blade 28
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 28
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 29
+  standard: Lanayru Mine - Grass Patch 44 - Blade 29
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 29
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 30
+  standard: Lanayru Mine - Grass Patch 44 - Blade 30
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 30
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 31
+  standard: Lanayru Mine - Grass Patch 44 - Blade 31
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 31
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 32
+  standard: Lanayru Mine - Grass Patch 44 - Blade 32
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 32
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 33
+  standard: Lanayru Mine - Grass Patch 44 - Blade 33
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 33
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 34
+  standard: Lanayru Mine - Grass Patch 44 - Blade 34
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 34
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 35
+  standard: Lanayru Mine - Grass Patch 44 - Blade 35
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 35
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 36
+  standard: Lanayru Mine - Grass Patch 44 - Blade 36
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 36
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 37
+  standard: Lanayru Mine - Grass Patch 44 - Blade 37
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 37
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 38
+  standard: Lanayru Mine - Grass Patch 44 - Blade 38
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 38
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 39
+  standard: Lanayru Mine - Grass Patch 44 - Blade 39
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 39
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 40
+  standard: Lanayru Mine - Grass Patch 44 - Blade 40
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 40
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 41
+  standard: Lanayru Mine - Grass Patch 44 - Blade 41
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 41
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 42
+  standard: Lanayru Mine - Grass Patch 44 - Blade 42
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 42
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 43
+  standard: Lanayru Mine - Grass Patch 44 - Blade 43
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 43
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 44
+  standard: Lanayru Mine - Grass Patch 44 - Blade 44
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 44
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 45
+  standard: Lanayru Mine - Grass Patch 44 - Blade 45
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 45
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 46
+  standard: Lanayru Mine - Grass Patch 44 - Blade 46
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 46
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 47
+  standard: Lanayru Mine - Grass Patch 44 - Blade 47
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 47
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 48
+  standard: Lanayru Mine - Grass Patch 44 - Blade 48
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 48
+
+- name: Lanayru Mine - Grass Patch 44 - Blade 49
+  standard: Lanayru Mine - Grass Patch 44 - Blade 49
+  pretty: Lanayru Mine - Grass Patch 44 - Blade 49
+
 - name: Lanayru Mine - Grass Patch 45 - Blade 1
   standard: Lanayru Mine - Grass Patch 45 - Blade 1
   pretty: Lanayru Mine - Grass Patch 45 - Blade 1
@@ -49675,18 +49529,6 @@
 - name: Lanayru Mine - Grass Patch 45 - Blade 8
   standard: Lanayru Mine - Grass Patch 45 - Blade 8
   pretty: Lanayru Mine - Grass Patch 45 - Blade 8
-
-- name: Lanayru Mine - Grass Patch 45 - Blade 9
-  standard: Lanayru Mine - Grass Patch 45 - Blade 9
-  pretty: Lanayru Mine - Grass Patch 45 - Blade 9
-
-- name: Lanayru Mine - Grass Patch 45 - Blade 10
-  standard: Lanayru Mine - Grass Patch 45 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 45 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 45 - Blade 11
-  standard: Lanayru Mine - Grass Patch 45 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 45 - Blade 11
 
 - name: Lanayru Mine - Grass Patch 46 - Blade 1
   standard: Lanayru Mine - Grass Patch 46 - Blade 1
@@ -49728,6 +49570,18 @@
   standard: Lanayru Mine - Grass Patch 46 - Blade 10
   pretty: Lanayru Mine - Grass Patch 46 - Blade 10
 
+- name: Lanayru Mine - Grass Patch 46 - Blade 11
+  standard: Lanayru Mine - Grass Patch 46 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 46 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 46 - Blade 12
+  standard: Lanayru Mine - Grass Patch 46 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 46 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 46 - Blade 13
+  standard: Lanayru Mine - Grass Patch 46 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 46 - Blade 13
+
 - name: Lanayru Mine - Grass Patch 47 - Blade 1
   standard: Lanayru Mine - Grass Patch 47 - Blade 1
   pretty: Lanayru Mine - Grass Patch 47 - Blade 1
@@ -49751,10 +49605,6 @@
 - name: Lanayru Mine - Grass Patch 47 - Blade 6
   standard: Lanayru Mine - Grass Patch 47 - Blade 6
   pretty: Lanayru Mine - Grass Patch 47 - Blade 6
-
-- name: Lanayru Mine - Grass Patch 47 - Blade 7
-  standard: Lanayru Mine - Grass Patch 47 - Blade 7
-  pretty: Lanayru Mine - Grass Patch 47 - Blade 7
 
 - name: Lanayru Mine - Grass Patch 48 - Blade 1
   standard: Lanayru Mine - Grass Patch 48 - Blade 1
@@ -49824,6 +49674,46 @@
   standard: Lanayru Mine - Grass Patch 48 - Blade 17
   pretty: Lanayru Mine - Grass Patch 48 - Blade 17
 
+- name: Lanayru Mine - Grass Patch 48 - Blade 18
+  standard: Lanayru Mine - Grass Patch 48 - Blade 18
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 18
+
+- name: Lanayru Mine - Grass Patch 48 - Blade 19
+  standard: Lanayru Mine - Grass Patch 48 - Blade 19
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 19
+
+- name: Lanayru Mine - Grass Patch 48 - Blade 20
+  standard: Lanayru Mine - Grass Patch 48 - Blade 20
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 20
+
+- name: Lanayru Mine - Grass Patch 48 - Blade 21
+  standard: Lanayru Mine - Grass Patch 48 - Blade 21
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 21
+
+- name: Lanayru Mine - Grass Patch 48 - Blade 22
+  standard: Lanayru Mine - Grass Patch 48 - Blade 22
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 22
+
+- name: Lanayru Mine - Grass Patch 48 - Blade 23
+  standard: Lanayru Mine - Grass Patch 48 - Blade 23
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 23
+
+- name: Lanayru Mine - Grass Patch 48 - Blade 24
+  standard: Lanayru Mine - Grass Patch 48 - Blade 24
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 24
+
+- name: Lanayru Mine - Grass Patch 48 - Blade 25
+  standard: Lanayru Mine - Grass Patch 48 - Blade 25
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 25
+
+- name: Lanayru Mine - Grass Patch 48 - Blade 26
+  standard: Lanayru Mine - Grass Patch 48 - Blade 26
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 26
+
+- name: Lanayru Mine - Grass Patch 48 - Blade 27
+  standard: Lanayru Mine - Grass Patch 48 - Blade 27
+  pretty: Lanayru Mine - Grass Patch 48 - Blade 27
+
 - name: Lanayru Mine - Grass Patch 49 - Blade 1
   standard: Lanayru Mine - Grass Patch 49 - Blade 1
   pretty: Lanayru Mine - Grass Patch 49 - Blade 1
@@ -49884,42 +49774,6 @@
   standard: Lanayru Mine - Grass Patch 49 - Blade 15
   pretty: Lanayru Mine - Grass Patch 49 - Blade 15
 
-- name: Lanayru Mine - Grass Patch 49 - Blade 16
-  standard: Lanayru Mine - Grass Patch 49 - Blade 16
-  pretty: Lanayru Mine - Grass Patch 49 - Blade 16
-
-- name: Lanayru Mine - Grass Patch 49 - Blade 17
-  standard: Lanayru Mine - Grass Patch 49 - Blade 17
-  pretty: Lanayru Mine - Grass Patch 49 - Blade 17
-
-- name: Lanayru Mine - Grass Patch 49 - Blade 18
-  standard: Lanayru Mine - Grass Patch 49 - Blade 18
-  pretty: Lanayru Mine - Grass Patch 49 - Blade 18
-
-- name: Lanayru Mine - Grass Patch 49 - Blade 19
-  standard: Lanayru Mine - Grass Patch 49 - Blade 19
-  pretty: Lanayru Mine - Grass Patch 49 - Blade 19
-
-- name: Lanayru Mine - Grass Patch 49 - Blade 20
-  standard: Lanayru Mine - Grass Patch 49 - Blade 20
-  pretty: Lanayru Mine - Grass Patch 49 - Blade 20
-
-- name: Lanayru Mine - Grass Patch 49 - Blade 21
-  standard: Lanayru Mine - Grass Patch 49 - Blade 21
-  pretty: Lanayru Mine - Grass Patch 49 - Blade 21
-
-- name: Lanayru Mine - Grass Patch 49 - Blade 22
-  standard: Lanayru Mine - Grass Patch 49 - Blade 22
-  pretty: Lanayru Mine - Grass Patch 49 - Blade 22
-
-- name: Lanayru Mine - Grass Patch 49 - Blade 23
-  standard: Lanayru Mine - Grass Patch 49 - Blade 23
-  pretty: Lanayru Mine - Grass Patch 49 - Blade 23
-
-- name: Lanayru Mine - Grass Patch 49 - Blade 24
-  standard: Lanayru Mine - Grass Patch 49 - Blade 24
-  pretty: Lanayru Mine - Grass Patch 49 - Blade 24
-
 - name: Lanayru Mine - Grass Patch 50 - Blade 1
   standard: Lanayru Mine - Grass Patch 50 - Blade 1
   pretty: Lanayru Mine - Grass Patch 50 - Blade 1
@@ -49976,34 +49830,6 @@
   standard: Lanayru Mine - Grass Patch 50 - Blade 14
   pretty: Lanayru Mine - Grass Patch 50 - Blade 14
 
-- name: Lanayru Mine - Grass Patch 50 - Blade 15
-  standard: Lanayru Mine - Grass Patch 50 - Blade 15
-  pretty: Lanayru Mine - Grass Patch 50 - Blade 15
-
-- name: Lanayru Mine - Grass Patch 50 - Blade 16
-  standard: Lanayru Mine - Grass Patch 50 - Blade 16
-  pretty: Lanayru Mine - Grass Patch 50 - Blade 16
-
-- name: Lanayru Mine - Grass Patch 50 - Blade 17
-  standard: Lanayru Mine - Grass Patch 50 - Blade 17
-  pretty: Lanayru Mine - Grass Patch 50 - Blade 17
-
-- name: Lanayru Mine - Grass Patch 50 - Blade 18
-  standard: Lanayru Mine - Grass Patch 50 - Blade 18
-  pretty: Lanayru Mine - Grass Patch 50 - Blade 18
-
-- name: Lanayru Mine - Grass Patch 50 - Blade 19
-  standard: Lanayru Mine - Grass Patch 50 - Blade 19
-  pretty: Lanayru Mine - Grass Patch 50 - Blade 19
-
-- name: Lanayru Mine - Grass Patch 50 - Blade 20
-  standard: Lanayru Mine - Grass Patch 50 - Blade 20
-  pretty: Lanayru Mine - Grass Patch 50 - Blade 20
-
-- name: Lanayru Mine - Grass Patch 50 - Blade 21
-  standard: Lanayru Mine - Grass Patch 50 - Blade 21
-  pretty: Lanayru Mine - Grass Patch 50 - Blade 21
-
 - name: Lanayru Mine - Grass Patch 51 - Blade 1
   standard: Lanayru Mine - Grass Patch 51 - Blade 1
   pretty: Lanayru Mine - Grass Patch 51 - Blade 1
@@ -50040,14 +49866,6 @@
   standard: Lanayru Mine - Grass Patch 51 - Blade 9
   pretty: Lanayru Mine - Grass Patch 51 - Blade 9
 
-- name: Lanayru Mine - Grass Patch 51 - Blade 10
-  standard: Lanayru Mine - Grass Patch 51 - Blade 10
-  pretty: Lanayru Mine - Grass Patch 51 - Blade 10
-
-- name: Lanayru Mine - Grass Patch 51 - Blade 11
-  standard: Lanayru Mine - Grass Patch 51 - Blade 11
-  pretty: Lanayru Mine - Grass Patch 51 - Blade 11
-
 - name: Lanayru Mine - Grass Patch 52 - Blade 1
   standard: Lanayru Mine - Grass Patch 52 - Blade 1
   pretty: Lanayru Mine - Grass Patch 52 - Blade 1
@@ -50076,6 +49894,14 @@
   standard: Lanayru Mine - Grass Patch 52 - Blade 7
   pretty: Lanayru Mine - Grass Patch 52 - Blade 7
 
+- name: Lanayru Mine - Grass Patch 52 - Blade 8
+  standard: Lanayru Mine - Grass Patch 52 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 52 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 52 - Blade 9
+  standard: Lanayru Mine - Grass Patch 52 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 52 - Blade 9
+
 - name: Lanayru Mine - Grass Patch 53 - Blade 1
   standard: Lanayru Mine - Grass Patch 53 - Blade 1
   pretty: Lanayru Mine - Grass Patch 53 - Blade 1
@@ -50096,6 +49922,30 @@
   standard: Lanayru Mine - Grass Patch 53 - Blade 5
   pretty: Lanayru Mine - Grass Patch 53 - Blade 5
 
+- name: Lanayru Mine - Grass Patch 53 - Blade 6
+  standard: Lanayru Mine - Grass Patch 53 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 53 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 53 - Blade 7
+  standard: Lanayru Mine - Grass Patch 53 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 53 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 53 - Blade 8
+  standard: Lanayru Mine - Grass Patch 53 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 53 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 53 - Blade 9
+  standard: Lanayru Mine - Grass Patch 53 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 53 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 53 - Blade 10
+  standard: Lanayru Mine - Grass Patch 53 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 53 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 53 - Blade 11
+  standard: Lanayru Mine - Grass Patch 53 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 53 - Blade 11
+
 - name: Lanayru Mine - Grass Patch 54 - Blade 1
   standard: Lanayru Mine - Grass Patch 54 - Blade 1
   pretty: Lanayru Mine - Grass Patch 54 - Blade 1
@@ -50104,9 +49954,65 @@
   standard: Lanayru Mine - Grass Patch 54 - Blade 2
   pretty: Lanayru Mine - Grass Patch 54 - Blade 2
 
+- name: Lanayru Mine - Grass Patch 54 - Blade 3
+  standard: Lanayru Mine - Grass Patch 54 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 54 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 54 - Blade 4
+  standard: Lanayru Mine - Grass Patch 54 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 54 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 54 - Blade 5
+  standard: Lanayru Mine - Grass Patch 54 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 54 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 54 - Blade 6
+  standard: Lanayru Mine - Grass Patch 54 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 54 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 54 - Blade 7
+  standard: Lanayru Mine - Grass Patch 54 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 54 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 54 - Blade 8
+  standard: Lanayru Mine - Grass Patch 54 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 54 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 54 - Blade 9
+  standard: Lanayru Mine - Grass Patch 54 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 54 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 54 - Blade 10
+  standard: Lanayru Mine - Grass Patch 54 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 54 - Blade 10
+
 - name: Lanayru Mine - Grass Patch 55 - Blade 1
   standard: Lanayru Mine - Grass Patch 55 - Blade 1
   pretty: Lanayru Mine - Grass Patch 55 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 55 - Blade 2
+  standard: Lanayru Mine - Grass Patch 55 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 55 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 55 - Blade 3
+  standard: Lanayru Mine - Grass Patch 55 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 55 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 55 - Blade 4
+  standard: Lanayru Mine - Grass Patch 55 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 55 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 55 - Blade 5
+  standard: Lanayru Mine - Grass Patch 55 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 55 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 55 - Blade 6
+  standard: Lanayru Mine - Grass Patch 55 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 55 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 55 - Blade 7
+  standard: Lanayru Mine - Grass Patch 55 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 55 - Blade 7
 
 - name: Lanayru Mine - Grass Patch 56 - Blade 1
   standard: Lanayru Mine - Grass Patch 56 - Blade 1
@@ -50156,6 +50062,26 @@
   standard: Lanayru Mine - Grass Patch 56 - Blade 12
   pretty: Lanayru Mine - Grass Patch 56 - Blade 12
 
+- name: Lanayru Mine - Grass Patch 56 - Blade 13
+  standard: Lanayru Mine - Grass Patch 56 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 56 - Blade 13
+
+- name: Lanayru Mine - Grass Patch 56 - Blade 14
+  standard: Lanayru Mine - Grass Patch 56 - Blade 14
+  pretty: Lanayru Mine - Grass Patch 56 - Blade 14
+
+- name: Lanayru Mine - Grass Patch 56 - Blade 15
+  standard: Lanayru Mine - Grass Patch 56 - Blade 15
+  pretty: Lanayru Mine - Grass Patch 56 - Blade 15
+
+- name: Lanayru Mine - Grass Patch 56 - Blade 16
+  standard: Lanayru Mine - Grass Patch 56 - Blade 16
+  pretty: Lanayru Mine - Grass Patch 56 - Blade 16
+
+- name: Lanayru Mine - Grass Patch 56 - Blade 17
+  standard: Lanayru Mine - Grass Patch 56 - Blade 17
+  pretty: Lanayru Mine - Grass Patch 56 - Blade 17
+
 - name: Lanayru Mine - Grass Patch 57 - Blade 1
   standard: Lanayru Mine - Grass Patch 57 - Blade 1
   pretty: Lanayru Mine - Grass Patch 57 - Blade 1
@@ -50179,6 +50105,50 @@
 - name: Lanayru Mine - Grass Patch 57 - Blade 6
   standard: Lanayru Mine - Grass Patch 57 - Blade 6
   pretty: Lanayru Mine - Grass Patch 57 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 7
+  standard: Lanayru Mine - Grass Patch 57 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 8
+  standard: Lanayru Mine - Grass Patch 57 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 9
+  standard: Lanayru Mine - Grass Patch 57 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 10
+  standard: Lanayru Mine - Grass Patch 57 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 11
+  standard: Lanayru Mine - Grass Patch 57 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 12
+  standard: Lanayru Mine - Grass Patch 57 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 13
+  standard: Lanayru Mine - Grass Patch 57 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 13
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 14
+  standard: Lanayru Mine - Grass Patch 57 - Blade 14
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 14
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 15
+  standard: Lanayru Mine - Grass Patch 57 - Blade 15
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 15
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 16
+  standard: Lanayru Mine - Grass Patch 57 - Blade 16
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 16
+
+- name: Lanayru Mine - Grass Patch 57 - Blade 17
+  standard: Lanayru Mine - Grass Patch 57 - Blade 17
+  pretty: Lanayru Mine - Grass Patch 57 - Blade 17
 
 - name: Lanayru Mine - Grass Patch 58 - Blade 1
   standard: Lanayru Mine - Grass Patch 58 - Blade 1
@@ -50211,6 +50181,410 @@
 - name: Lanayru Mine - Grass Patch 58 - Blade 8
   standard: Lanayru Mine - Grass Patch 58 - Blade 8
   pretty: Lanayru Mine - Grass Patch 58 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 9
+  standard: Lanayru Mine - Grass Patch 58 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 10
+  standard: Lanayru Mine - Grass Patch 58 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 11
+  standard: Lanayru Mine - Grass Patch 58 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 12
+  standard: Lanayru Mine - Grass Patch 58 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 13
+  standard: Lanayru Mine - Grass Patch 58 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 13
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 14
+  standard: Lanayru Mine - Grass Patch 58 - Blade 14
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 14
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 15
+  standard: Lanayru Mine - Grass Patch 58 - Blade 15
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 15
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 16
+  standard: Lanayru Mine - Grass Patch 58 - Blade 16
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 16
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 17
+  standard: Lanayru Mine - Grass Patch 58 - Blade 17
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 17
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 18
+  standard: Lanayru Mine - Grass Patch 58 - Blade 18
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 18
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 19
+  standard: Lanayru Mine - Grass Patch 58 - Blade 19
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 19
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 20
+  standard: Lanayru Mine - Grass Patch 58 - Blade 20
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 20
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 21
+  standard: Lanayru Mine - Grass Patch 58 - Blade 21
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 21
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 22
+  standard: Lanayru Mine - Grass Patch 58 - Blade 22
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 22
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 23
+  standard: Lanayru Mine - Grass Patch 58 - Blade 23
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 23
+
+- name: Lanayru Mine - Grass Patch 58 - Blade 24
+  standard: Lanayru Mine - Grass Patch 58 - Blade 24
+  pretty: Lanayru Mine - Grass Patch 58 - Blade 24
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 1
+  standard: Lanayru Mine - Grass Patch 59 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 2
+  standard: Lanayru Mine - Grass Patch 59 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 3
+  standard: Lanayru Mine - Grass Patch 59 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 4
+  standard: Lanayru Mine - Grass Patch 59 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 5
+  standard: Lanayru Mine - Grass Patch 59 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 6
+  standard: Lanayru Mine - Grass Patch 59 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 7
+  standard: Lanayru Mine - Grass Patch 59 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 8
+  standard: Lanayru Mine - Grass Patch 59 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 9
+  standard: Lanayru Mine - Grass Patch 59 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 10
+  standard: Lanayru Mine - Grass Patch 59 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 11
+  standard: Lanayru Mine - Grass Patch 59 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 12
+  standard: Lanayru Mine - Grass Patch 59 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 13
+  standard: Lanayru Mine - Grass Patch 59 - Blade 13
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 13
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 14
+  standard: Lanayru Mine - Grass Patch 59 - Blade 14
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 14
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 15
+  standard: Lanayru Mine - Grass Patch 59 - Blade 15
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 15
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 16
+  standard: Lanayru Mine - Grass Patch 59 - Blade 16
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 16
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 17
+  standard: Lanayru Mine - Grass Patch 59 - Blade 17
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 17
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 18
+  standard: Lanayru Mine - Grass Patch 59 - Blade 18
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 18
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 19
+  standard: Lanayru Mine - Grass Patch 59 - Blade 19
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 19
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 20
+  standard: Lanayru Mine - Grass Patch 59 - Blade 20
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 20
+
+- name: Lanayru Mine - Grass Patch 59 - Blade 21
+  standard: Lanayru Mine - Grass Patch 59 - Blade 21
+  pretty: Lanayru Mine - Grass Patch 59 - Blade 21
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 1
+  standard: Lanayru Mine - Grass Patch 60 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 2
+  standard: Lanayru Mine - Grass Patch 60 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 3
+  standard: Lanayru Mine - Grass Patch 60 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 4
+  standard: Lanayru Mine - Grass Patch 60 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 5
+  standard: Lanayru Mine - Grass Patch 60 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 6
+  standard: Lanayru Mine - Grass Patch 60 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 7
+  standard: Lanayru Mine - Grass Patch 60 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 8
+  standard: Lanayru Mine - Grass Patch 60 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 9
+  standard: Lanayru Mine - Grass Patch 60 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 10
+  standard: Lanayru Mine - Grass Patch 60 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 60 - Blade 11
+  standard: Lanayru Mine - Grass Patch 60 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 60 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 61 - Blade 1
+  standard: Lanayru Mine - Grass Patch 61 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 61 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 61 - Blade 2
+  standard: Lanayru Mine - Grass Patch 61 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 61 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 61 - Blade 3
+  standard: Lanayru Mine - Grass Patch 61 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 61 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 61 - Blade 4
+  standard: Lanayru Mine - Grass Patch 61 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 61 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 61 - Blade 5
+  standard: Lanayru Mine - Grass Patch 61 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 61 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 61 - Blade 6
+  standard: Lanayru Mine - Grass Patch 61 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 61 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 61 - Blade 7
+  standard: Lanayru Mine - Grass Patch 61 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 61 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 62 - Blade 1
+  standard: Lanayru Mine - Grass Patch 62 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 62 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 62 - Blade 2
+  standard: Lanayru Mine - Grass Patch 62 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 62 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 62 - Blade 3
+  standard: Lanayru Mine - Grass Patch 62 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 62 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 62 - Blade 4
+  standard: Lanayru Mine - Grass Patch 62 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 62 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 63 - Blade 1
+  standard: Lanayru Mine - Grass Patch 63 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 63 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 63 - Blade 2
+  standard: Lanayru Mine - Grass Patch 63 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 63 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 63 - Blade 3
+  standard: Lanayru Mine - Grass Patch 63 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 63 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 63 - Blade 4
+  standard: Lanayru Mine - Grass Patch 63 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 63 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 63 - Blade 5
+  standard: Lanayru Mine - Grass Patch 63 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 63 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 63 - Blade 6
+  standard: Lanayru Mine - Grass Patch 63 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 63 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 63 - Blade 7
+  standard: Lanayru Mine - Grass Patch 63 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 63 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 63 - Blade 8
+  standard: Lanayru Mine - Grass Patch 63 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 63 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 64 - Blade 1
+  standard: Lanayru Mine - Grass Patch 64 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 64 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 64 - Blade 2
+  standard: Lanayru Mine - Grass Patch 64 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 64 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 64 - Blade 3
+  standard: Lanayru Mine - Grass Patch 64 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 64 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 64 - Blade 4
+  standard: Lanayru Mine - Grass Patch 64 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 64 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 64 - Blade 5
+  standard: Lanayru Mine - Grass Patch 64 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 64 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 65 - Blade 1
+  standard: Lanayru Mine - Grass Patch 65 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 65 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 65 - Blade 2
+  standard: Lanayru Mine - Grass Patch 65 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 65 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 66 - Blade 1
+  standard: Lanayru Mine - Grass Patch 66 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 66 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 1
+  standard: Lanayru Mine - Grass Patch 67 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 2
+  standard: Lanayru Mine - Grass Patch 67 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 3
+  standard: Lanayru Mine - Grass Patch 67 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 4
+  standard: Lanayru Mine - Grass Patch 67 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 5
+  standard: Lanayru Mine - Grass Patch 67 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 6
+  standard: Lanayru Mine - Grass Patch 67 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 7
+  standard: Lanayru Mine - Grass Patch 67 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 8
+  standard: Lanayru Mine - Grass Patch 67 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 8
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 9
+  standard: Lanayru Mine - Grass Patch 67 - Blade 9
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 9
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 10
+  standard: Lanayru Mine - Grass Patch 67 - Blade 10
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 10
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 11
+  standard: Lanayru Mine - Grass Patch 67 - Blade 11
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 11
+
+- name: Lanayru Mine - Grass Patch 67 - Blade 12
+  standard: Lanayru Mine - Grass Patch 67 - Blade 12
+  pretty: Lanayru Mine - Grass Patch 67 - Blade 12
+
+- name: Lanayru Mine - Grass Patch 68 - Blade 1
+  standard: Lanayru Mine - Grass Patch 68 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 68 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 68 - Blade 2
+  standard: Lanayru Mine - Grass Patch 68 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 68 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 68 - Blade 3
+  standard: Lanayru Mine - Grass Patch 68 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 68 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 68 - Blade 4
+  standard: Lanayru Mine - Grass Patch 68 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 68 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 68 - Blade 5
+  standard: Lanayru Mine - Grass Patch 68 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 68 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 68 - Blade 6
+  standard: Lanayru Mine - Grass Patch 68 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 68 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 69 - Blade 1
+  standard: Lanayru Mine - Grass Patch 69 - Blade 1
+  pretty: Lanayru Mine - Grass Patch 69 - Blade 1
+
+- name: Lanayru Mine - Grass Patch 69 - Blade 2
+  standard: Lanayru Mine - Grass Patch 69 - Blade 2
+  pretty: Lanayru Mine - Grass Patch 69 - Blade 2
+
+- name: Lanayru Mine - Grass Patch 69 - Blade 3
+  standard: Lanayru Mine - Grass Patch 69 - Blade 3
+  pretty: Lanayru Mine - Grass Patch 69 - Blade 3
+
+- name: Lanayru Mine - Grass Patch 69 - Blade 4
+  standard: Lanayru Mine - Grass Patch 69 - Blade 4
+  pretty: Lanayru Mine - Grass Patch 69 - Blade 4
+
+- name: Lanayru Mine - Grass Patch 69 - Blade 5
+  standard: Lanayru Mine - Grass Patch 69 - Blade 5
+  pretty: Lanayru Mine - Grass Patch 69 - Blade 5
+
+- name: Lanayru Mine - Grass Patch 69 - Blade 6
+  standard: Lanayru Mine - Grass Patch 69 - Blade 6
+  pretty: Lanayru Mine - Grass Patch 69 - Blade 6
+
+- name: Lanayru Mine - Grass Patch 69 - Blade 7
+  standard: Lanayru Mine - Grass Patch 69 - Blade 7
+  pretty: Lanayru Mine - Grass Patch 69 - Blade 7
+
+- name: Lanayru Mine - Grass Patch 69 - Blade 8
+  standard: Lanayru Mine - Grass Patch 69 - Blade 8
+  pretty: Lanayru Mine - Grass Patch 69 - Blade 8
 
 - name: Temple of Time - Grass Patch 1 - Blade 1
   standard: Temple of Time - Grass Patch 1 - Blade 1
@@ -55292,26 +55666,6 @@
   standard: Lanayru Gorge - Grass Patch 22 - Blade 4
   pretty: Lanayru Gorge - Grass Patch 22 - Blade 4
 
-- name: Lanayru Gorge - Grass Patch 23 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 23 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 23 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 23 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 23 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 23 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 23 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 23 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 23 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 23 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 23 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 23 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 23 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 23 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 23 - Blade 5
-
 - name: Lanayru Gorge - Grass Patch 24 - Blade 1
   standard: Lanayru Gorge - Grass Patch 24 - Blade 1
   pretty: Lanayru Gorge - Grass Patch 24 - Blade 1
@@ -57675,1130 +58029,6 @@
 - name: Lanayru Gorge - Grass Patch 80 - Blade 12
   standard: Lanayru Gorge - Grass Patch 80 - Blade 12
   pretty: Lanayru Gorge - Grass Patch 80 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 81 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 81 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 81 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 82 - Blade 16
-  standard: Lanayru Gorge - Grass Patch 82 - Blade 16
-  pretty: Lanayru Gorge - Grass Patch 82 - Blade 16
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 83 - Blade 16
-  standard: Lanayru Gorge - Grass Patch 83 - Blade 16
-  pretty: Lanayru Gorge - Grass Patch 83 - Blade 16
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 84 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 84 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 84 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 85 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 85 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 85 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 86 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 86 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 86 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 87 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 87 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 87 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 88 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 88 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 88 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 89 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 89 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 89 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 90 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 90 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 90 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 91 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 91 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 91 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 92 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 92 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 92 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 93 - Blade 16
-  standard: Lanayru Gorge - Grass Patch 93 - Blade 16
-  pretty: Lanayru Gorge - Grass Patch 93 - Blade 16
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 94 - Blade 16
-  standard: Lanayru Gorge - Grass Patch 94 - Blade 16
-  pretty: Lanayru Gorge - Grass Patch 94 - Blade 16
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 95 - Blade 16
-  standard: Lanayru Gorge - Grass Patch 95 - Blade 16
-  pretty: Lanayru Gorge - Grass Patch 95 - Blade 16
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 96 - Blade 16
-  standard: Lanayru Gorge - Grass Patch 96 - Blade 16
-  pretty: Lanayru Gorge - Grass Patch 96 - Blade 16
-
-- name: Lanayru Gorge - Grass Patch 97 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 97 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 97 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 97 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 97 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 97 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 97 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 97 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 97 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 97 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 97 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 97 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 97 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 97 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 97 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 97 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 97 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 97 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 97 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 97 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 97 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 97 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 97 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 97 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 98 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 98 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 98 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 99 - Blade 16
-  standard: Lanayru Gorge - Grass Patch 99 - Blade 16
-  pretty: Lanayru Gorge - Grass Patch 99 - Blade 16
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 100 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 100 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 100 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 13
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 13
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 13
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 14
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 14
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 14
-
-- name: Lanayru Gorge - Grass Patch 101 - Blade 15
-  standard: Lanayru Gorge - Grass Patch 101 - Blade 15
-  pretty: Lanayru Gorge - Grass Patch 101 - Blade 15
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 102 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 102 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 102 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 103 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 103 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 103 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 103 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 103 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 103 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 103 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 103 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 103 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 103 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 103 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 103 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 103 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 103 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 103 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 103 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 103 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 103 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 104 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 104 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 104 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 105 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 105 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 105 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 8
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 9
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 9
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 9
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 10
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 10
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 10
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 11
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 11
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 11
-
-- name: Lanayru Gorge - Grass Patch 106 - Blade 12
-  standard: Lanayru Gorge - Grass Patch 106 - Blade 12
-  pretty: Lanayru Gorge - Grass Patch 106 - Blade 12
-
-- name: Lanayru Gorge - Grass Patch 107 - Blade 1
-  standard: Lanayru Gorge - Grass Patch 107 - Blade 1
-  pretty: Lanayru Gorge - Grass Patch 107 - Blade 1
-
-- name: Lanayru Gorge - Grass Patch 107 - Blade 2
-  standard: Lanayru Gorge - Grass Patch 107 - Blade 2
-  pretty: Lanayru Gorge - Grass Patch 107 - Blade 2
-
-- name: Lanayru Gorge - Grass Patch 107 - Blade 3
-  standard: Lanayru Gorge - Grass Patch 107 - Blade 3
-  pretty: Lanayru Gorge - Grass Patch 107 - Blade 3
-
-- name: Lanayru Gorge - Grass Patch 107 - Blade 4
-  standard: Lanayru Gorge - Grass Patch 107 - Blade 4
-  pretty: Lanayru Gorge - Grass Patch 107 - Blade 4
-
-- name: Lanayru Gorge - Grass Patch 107 - Blade 5
-  standard: Lanayru Gorge - Grass Patch 107 - Blade 5
-  pretty: Lanayru Gorge - Grass Patch 107 - Blade 5
-
-- name: Lanayru Gorge - Grass Patch 107 - Blade 6
-  standard: Lanayru Gorge - Grass Patch 107 - Blade 6
-  pretty: Lanayru Gorge - Grass Patch 107 - Blade 6
-
-- name: Lanayru Gorge - Grass Patch 107 - Blade 7
-  standard: Lanayru Gorge - Grass Patch 107 - Blade 7
-  pretty: Lanayru Gorge - Grass Patch 107 - Blade 7
-
-- name: Lanayru Gorge - Grass Patch 107 - Blade 8
-  standard: Lanayru Gorge - Grass Patch 107 - Blade 8
-  pretty: Lanayru Gorge - Grass Patch 107 - Blade 8
 
 - name: Lanayru Caves - Grass Patch 1 - Blade 1
   standard: Lanayru Caves - Grass Patch 1 - Blade 1

@@ -10,13 +10,13 @@
   locations:
     Earth Temple - Grass Patch 1: Can_Cut_Grass
     Earth Temple - Grass Patch 2: Can_Cut_Grass
-    Earth Temple - Grass Patch 3: Can_Cut_Grass
-    Earth Temple - Grass Patch 4: Can_Cut_Grass
-    Earth Temple - Grass Patch 5: Can_Cut_Grass
-    Earth Temple - Grass Patch 6: Can_Cut_Grass
-    Earth Temple - Grass Patch 7: Can_Cut_Grass
-    Earth Temple - Grass Patch 8: Can_Cut_Grass
-    Earth Temple - Grass Patch 9: Can_Cut_Grass
+    Earth Temple - Grass Patch 3: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 5: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 7: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 8: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 9: Can_Cut_Grass and (Bow or Beetle)
     Earth Temple - Grass Patch 1 - Blade 1: Can_Cut_Grass
     Earth Temple - Grass Patch 1 - Blade 2: Can_Cut_Grass
     Earth Temple - Grass Patch 1 - Blade 3: Can_Cut_Grass
@@ -59,96 +59,96 @@
     Earth Temple - Grass Patch 2 - Blade 19: Can_Cut_Grass
     Earth Temple - Grass Patch 2 - Blade 20: Can_Cut_Grass
     Earth Temple - Grass Patch 2 - Blade 21: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 1: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 2: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 3: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 4: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 5: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 6: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 7: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 8: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 9: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 10: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 11: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 12: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 13: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 14: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 15: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 16: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 17: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 18: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 19: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 20: Can_Cut_Grass
-    Earth Temple - Grass Patch 3 - Blade 21: Can_Cut_Grass
-    Earth Temple - Grass Patch 4 - Blade 1: Can_Cut_Grass
-    Earth Temple - Grass Patch 4 - Blade 2: Can_Cut_Grass
-    Earth Temple - Grass Patch 4 - Blade 3: Can_Cut_Grass
-    Earth Temple - Grass Patch 4 - Blade 4: Can_Cut_Grass
-    Earth Temple - Grass Patch 4 - Blade 5: Can_Cut_Grass
-    Earth Temple - Grass Patch 4 - Blade 6: Can_Cut_Grass
-    Earth Temple - Grass Patch 4 - Blade 7: Can_Cut_Grass
-    Earth Temple - Grass Patch 4 - Blade 8: Can_Cut_Grass
-    Earth Temple - Grass Patch 4 - Blade 9: Can_Cut_Grass
-    Earth Temple - Grass Patch 5 - Blade 1: Can_Cut_Grass
-    Earth Temple - Grass Patch 5 - Blade 2: Can_Cut_Grass
-    Earth Temple - Grass Patch 5 - Blade 3: Can_Cut_Grass
-    Earth Temple - Grass Patch 5 - Blade 4: Can_Cut_Grass
-    Earth Temple - Grass Patch 5 - Blade 5: Can_Cut_Grass
-    Earth Temple - Grass Patch 5 - Blade 6: Can_Cut_Grass
-    Earth Temple - Grass Patch 5 - Blade 7: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 1: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 2: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 3: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 4: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 5: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 6: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 7: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 8: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 9: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 10: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 11: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 12: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 13: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 14: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 15: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 16: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 17: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 18: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 19: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 20: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 21: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 22: Can_Cut_Grass
-    Earth Temple - Grass Patch 6 - Blade 23: Can_Cut_Grass
-    Earth Temple - Grass Patch 7 - Blade 1: Can_Cut_Grass
-    Earth Temple - Grass Patch 7 - Blade 2: Can_Cut_Grass
-    Earth Temple - Grass Patch 7 - Blade 3: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 1: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 2: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 3: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 4: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 5: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 6: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 7: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 8: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 9: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 10: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 11: Can_Cut_Grass
-    Earth Temple - Grass Patch 8 - Blade 12: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 1: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 2: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 3: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 4: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 5: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 6: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 7: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 8: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 9: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 10: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 11: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 12: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 13: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 14: Can_Cut_Grass
-    Earth Temple - Grass Patch 9 - Blade 15: Can_Cut_Grass
+    Earth Temple - Grass Patch 3 - Blade 1: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 2: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 3: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 4: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 5: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 6: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 7: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 8: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 9: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 10: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 11: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 12: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 13: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 14: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 15: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 16: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 17: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 18: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 19: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 20: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 3 - Blade 21: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4 - Blade 1: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4 - Blade 2: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4 - Blade 3: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4 - Blade 4: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4 - Blade 5: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4 - Blade 6: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4 - Blade 7: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4 - Blade 8: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 4 - Blade 9: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 5 - Blade 1: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 5 - Blade 2: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 5 - Blade 3: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 5 - Blade 4: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 5 - Blade 5: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 5 - Blade 6: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 5 - Blade 7: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 1: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 2: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 3: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 4: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 5: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 6: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 7: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 8: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 9: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 10: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 11: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 12: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 13: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 14: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 15: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 16: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 17: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 18: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 19: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 20: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 21: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 22: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 6 - Blade 23: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 7 - Blade 1: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 7 - Blade 2: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 7 - Blade 3: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 8 - Blade 1: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 2: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 3: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 4: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 5: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 6: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 7: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 8: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 9: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 10: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 11: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 8 - Blade 12: Can_Cut_Grass and Beetle
+    Earth Temple - Grass Patch 9 - Blade 1: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 2: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 3: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 4: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 5: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 6: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 7: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 8: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 9: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 10: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 11: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 12: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 13: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 14: Can_Cut_Grass and (Bow or Beetle)
+    Earth Temple - Grass Patch 9 - Blade 15: Can_Cut_Grass and (Bow or Beetle)
     Earth Temple First Room - Pot 1: Nothing
     Earth Temple First Room - Pot 2: Nothing
     Earth Temple First Room - Pot 3: Nothing

@@ -47,8 +47,12 @@ pub struct RandomizerSettings {
                                              * has a textbox), 1 = Rupees, 2 = All Filler Items,
                                              * 3 = All Non-Important, 4 = All. Written by
                                              * init_global_variables at byte 50. */
+    pub grass_shuffle:             u8, /* 1 = Grass shuffle on. 0 = off: every grass hook
+                                        * (item.rs grass_*_hook, grass.asm hooks E and F)
+                                        * takes the vanilla path. Written by
+                                        * init_global_variables at byte 51. */
 }
-assert_eq_size!([u8; 51], RandomizerSettings);
+assert_eq_size!([u8; 52], RandomizerSettings);
 
 // IMPORTANT: when using vanilla code, the start point must be declared in
 // symbols.yaml and then added to this extern block.

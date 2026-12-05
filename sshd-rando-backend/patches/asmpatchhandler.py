@@ -314,6 +314,10 @@ class ASMPatchHandler:
                 ASM_PATCHES_DIFFS_PATH / damage_multiplier_diff_file_path, world
             )
 
+            print_progress_text("Creating grass shuffle patches")
+            grass_shuffle_diff_file_path = temp_dir_name / "grass-shuffle-diff.yaml"
+            self.create_grass_shuffle_patch(grass_shuffle_diff_file_path, world)
+
             print_progress_text("Creating bird statue unlock patch")
             bird_statue_unlock_diff_file_path = (
                 temp_dir_name / "bird-statue-unlock-diff.yaml"
@@ -675,6 +679,14 @@ class ASMPatchHandler:
             _textbox_mode = 2
         _textbox_mode = max(0, min(4, _textbox_mode))
 
+        # Grass shuffle on/off (RandomizerSettings.grass_shuffle, byte 51 of RANDOMIZER_SETTINGS
+        # at 0x712E54B6F3, see item.rs grass_shuffle_on and grass.asm F/E). 0 = every grass hook
+        # takes the vanilla path.
+        try:
+            _grass_shuffle_flag = 1 if int(world.setting("grass_shuffle").value_index()) != 0 else 0
+        except Exception:
+            _grass_shuffle_flag = 0
+
         init_rw_globals_dict = {
             0x712E54B6BC: [
                 daytime_sky_color_index,
@@ -697,7 +709,7 @@ class ASMPatchHandler:
                 (str(getattr(world, "ap_slot_name", "") or "")[:16] + "\0" * 17)[:17]
                 .encode("utf-16-le")
             )
-            + [_textbox_mode],  # RANDOMIZER_SETTINGS (+8: ap_seed u64, +16: ap_slot_name [u16; 17], +50: item_textbox_mode)
+            + [_textbox_mode, _grass_shuffle_flag],  # RANDOMIZER_SETTINGS (+8: ap_seed u64, +16: ap_slot_name [u16; 17], +50: item_textbox_mode, +51: grass_shuffle)
             0x712E5FF020: [
                 0xFF,
                 0xFF,
@@ -953,6 +965,36 @@ class ASMPatchHandler:
 
         # Write the global variables binary to a non-temp file.
         # yaml_write(Path("./test-global-variables.yaml"), init_globals_dict)
+
+    def create_grass_shuffle_patch(self, output_path: Path, world: World):
+        # Grass shuffle code/data changes that used to live in grass.asm. Both are written
+        # only when grass shuffle is on, so with it off the game keeps its vanilla bytes:
+        #  - E: NOP the checkForHit drop gate (runtime 0x7100e7e178, tbnz w8, #1), so every
+        #    cut reaches the drop call (the Rust hook decides what it drops).
+        #  - F: the grass kind blade pool sizes (u16 at +0x24 of each 0x28-byte record, 5 kinds,
+        #    table at runtime 0x71016825A0) raised to 512. Blade patches need more slots.
+        try:
+            grass_shuffle_on = int(world.setting("grass_shuffle").value_index()) != 0
+        except Exception:
+            grass_shuffle_on = False
+
+        grass_shuffle_dict: dict[int, list[int]] = {}
+
+        if grass_shuffle_on:
+            # nop (d503201f, little endian)
+            grass_shuffle_dict[0x7100E7E178] = [0x1F, 0x20, 0x03, 0xD5]
+
+            grass_kind_table = 0x71016825A0
+            grass_kind_count = 5
+            grass_kind_stride = 0x28
+            grass_kind_pool_offset = 0x24
+            grass_pool_slots = 512  # 0x0200, little endian
+            for kind in range(grass_kind_count):
+                grass_shuffle_dict[
+                    grass_kind_table + kind * grass_kind_stride + grass_kind_pool_offset
+                ] = [grass_pool_slots & 0xFF, (grass_pool_slots >> 8) & 0xFF]
+
+        yaml_write(output_path, grass_shuffle_dict)
 
     def create_damage_multiplier_patch(self, output_path: Path, world: World):
         multiplier = world.setting("damage_multiplier").value_as_number()

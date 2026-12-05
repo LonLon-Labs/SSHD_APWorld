@@ -22,26 +22,21 @@ b 0x7100659ec0
 ; Replaces `str s0, [x8, #0x38]` (x8 = blade base). The original store runs in
 ; the stub, then the Rust hook overwrites the slot with the patch value.
 .offset 0x7100e8074c
-b 0x7100659d20
+b 0x7100659da0
 
 ; D. checkForHit cut branch (Ghidra 0x7100e7b428, runtime 0x7100e7f428).
 ; Replaces `bl checkParam2OnDestroy`. x24 = blade base at this call site.
 .offset 0x7100e7f428
 bl 0x7100659e20
 
-; E. checkForHit drop gate (Ghidra 0x7100e7a178, runtime 0x7100e7e178).
-; `tbnz w8, #1` sends a cut whose object has bit 1 of [x22 + 0x3D] set to the path
-; that never reaches the cut drop call (landingpad #115). NOP it so every cut
-; reaches the drop call. grass_cut_drop_hook returns the vanilla drop for any
-; patch that is not shuffled, so vanilla behaviour is kept for those.
-.offset 0x7100e7e178
-nop
+; E (checkForHit drop gate, runtime 0x7100e7e178) is not in this file. The patcher writes a NOP
+; there only when grass shuffle is on (create_grass_shuffle_patch). Off = the original tbnz.
 
 ; ---- Stubs ----
 
 ; C stub (landingpad #116). Preserves x0-x17 around the call. The float store
 ; comes first; the scratch d-registers are dead here (no float reads after it).
-.offset 0x7100659d20
+.offset 0x7100659da0
 str s0, [x8, #0x38]
 stp x29, x30, [sp, #-16]!
 stp x0, x1, [sp, #-16]!
@@ -53,9 +48,13 @@ stp x10, x11, [sp, #-16]!
 stp x12, x13, [sp, #-16]!
 stp x14, x15, [sp, #-16]!
 stp x16, x17, [sp, #-16]!
+mrs x9, nzcv
+str x9, [sp, #-16]!
 mov x0, x8
 mov w8, #116
 bl additions_jumptable
+ldr x9, [sp], #16
+msr nzcv, x9
 ldp x16, x17, [sp], #16
 ldp x14, x15, [sp], #16
 ldp x12, x13, [sp], #16
@@ -128,3 +127,47 @@ ret
 .offset 0x7100659f20
 mov w0, #1
 ret
+
+; F (grass kind blade pool size) is not in this file. The patcher raises the pool sizes in the
+; kind table only when grass shuffle is on (create_grass_shuffle_patch). Off = vanilla sizes.
+
+; G. Grass blade count (Ghidra 0x7100e7740c, runtime 0x7100e7b40c). Replaces the
+; `fcvtzs w20, s0` that turns the random fraction into the blade count (fraction ×
+; valid spawn points). The stub does the same conversion first, then the Rust hook
+; (landingpad #119) sets the count: for blade patches, the valid spawn points capped at the
+; patch's blade count, so every blade can spawn. Vanilla patches keep the random count.
+; x0-x17 and x29/x30 are saved around the Rust call (x0/x1/x2 carry the arguments). The
+; stub is in the block the C stub used to occupy (0x7100659d20-0x7100659da0), which is now free.
+.offset 0x7100e7b40c
+b 0x7100659d20
+
+.offset 0x7100659d20
+fcvtzs w20, s0
+stp x29, x30, [sp, #-16]!
+stp x0, x1, [sp, #-16]!
+stp x2, x3, [sp, #-16]!
+stp x4, x5, [sp, #-16]!
+stp x6, x7, [sp, #-16]!
+stp x8, x9, [sp, #-16]!
+stp x10, x11, [sp, #-16]!
+stp x12, x13, [sp, #-16]!
+stp x14, x15, [sp, #-16]!
+stp x16, x17, [sp, #-16]!
+mov w0, w20
+mov w1, w23
+ldr x2, [sp, #0xe0]
+mov w8, #119
+bl additions_jumptable
+mov w20, w0
+ldp x16, x17, [sp], #16
+ldp x14, x15, [sp], #16
+ldp x12, x13, [sp], #16
+ldp x10, x11, [sp], #16
+ldp x8, x9, [sp], #16
+ldp x6, x7, [sp], #16
+ldp x4, x5, [sp], #16
+ldp x2, x3, [sp], #16
+ldp x0, x1, [sp], #16
+ldp x29, x30, [sp], #16
+b 0x7100e7b410
+

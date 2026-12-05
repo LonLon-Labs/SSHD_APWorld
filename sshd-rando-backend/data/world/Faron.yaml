@@ -1311,22 +1311,22 @@
   exits:
     Sealed Temple: Nothing # Go through the Gate of Time.
   locations:
+    Sealed Temple - Pot 1: Nothing
+    Sealed Temple - Pot 2: Nothing
+    Sealed Temple - Pot 3: Nothing
+    Sealed Temple - Pot 4: Nothing
+    Sealed Temple - Pot 5: Nothing
+    Sealed Temple - Pot 6: Nothing
+    Sealed Temple - Pot 7: Nothing
+    Sealed Temple - Pot 8: Nothing
+    Sealed Temple - Pot 9: Nothing
+    Sealed Temple - Pot 10: Nothing
+    Sealed Temple - Pot 11: Nothing
+    Sealed Temple - Pot 12: Nothing
     Temple of Hylia - Pot 1: Nothing
     Temple of Hylia - Pot 2: Nothing
     Temple of Hylia - Pot 3: Nothing
     Temple of Hylia - Pot 4: Nothing
-    Temple of Hylia - Pot 5: Nothing
-    Temple of Hylia - Pot 6: Nothing
-    Temple of Hylia - Pot 7: Nothing
-    Temple of Hylia - Pot 8: Nothing
-    Temple of Hylia - Pot 9: Nothing
-    Temple of Hylia - Pot 10: Nothing
-    Temple of Hylia - Pot 11: Nothing
-    Temple of Hylia - Pot 12: Nothing
-    Temple of Hylia - Pot 13: Nothing
-    Temple of Hylia - Pot 14: Nothing
-    Temple of Hylia - Pot 15: Nothing
-    Temple of Hylia - Pot 16: Nothing
     Temple of Hylia - Zelda's Blessing: Nothing # Talk to Impa (ironically ^^').
     Hylia's Realm - Defeat Demise: Goddess_Sword and Complete_Triforce and Can_Obtain_a_Shield
 
@@ -4664,6 +4664,150 @@
     Faron Woods Floria Shortcut Ledge: Nothing # Run towards Faron Woods.
     Farore's Lair: Nothing # Run into Lake Floria.
   locations:
+    Floria Waterfall - Grass Patch 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 3: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 4: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 5: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 9: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 1 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 1 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 3: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 4: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 5: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 6: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 7: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 8: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 9: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 10: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 11: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 12: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 13: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 14: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 15: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 16: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 17: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 18: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 19: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 20: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 21: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 22: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 23: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 2 - Blade 24: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 3 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 3 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 3 - Blade 3: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 3 - Blade 4: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 3 - Blade 5: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 3 - Blade 6: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 4 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 4 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 5 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 5 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 5 - Blade 3: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 3: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 4: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 5: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 6: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 7: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 8: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 9: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 10: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 11: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 12: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 13: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 14: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 15: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 16: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 17: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 18: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 19: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 20: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 21: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 22: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 6 - Blade 23: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 3: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 4: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 5: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 6: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 7: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 8: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 9: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 10: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 11: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 12: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 13: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 14: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 15: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 16: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 17: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 18: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 19: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 20: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 21: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 22: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 23: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 24: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 25: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 26: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 7 - Blade 27: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 3: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 4: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 5: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 6: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 7: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 8: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 9: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 10: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 11: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 12: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 13: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 14: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 15: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 16: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 17: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 18: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 19: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 20: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 21: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 22: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 23: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 24: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 25: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 26: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 27: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 28: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 29: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 30: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 31: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 32: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 8 - Blade 33: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 9 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 9 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 9 - Blade 3: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 9 - Blade 4: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 9 - Blade 5: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10 - Blade 1: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10 - Blade 2: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10 - Blade 3: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10 - Blade 4: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10 - Blade 5: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10 - Blade 6: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10 - Blade 7: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10 - Blade 8: Can_Cut_Grass
+    Floria Waterfall - Grass Patch 10 - Blade 9: Can_Cut_Grass
     Floria Waterfall - Gossip Stone Treasure near Bird Statue: (Goddess's_Harp and Ballad_of_the_Goddess) or gossip_stone_treasure_shuffle == off
     Floria Waterfall - Gossip Stone Hint near Bird Statue: (Goddess's_Harp and Ballad_of_the_Goddess) or gossip_stone_treasure_shuffle == off
     Floria Waterfall - Rupee on High Ledge: Beetle
