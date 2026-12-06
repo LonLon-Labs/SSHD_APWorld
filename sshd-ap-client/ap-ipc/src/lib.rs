@@ -142,7 +142,9 @@ pub struct ApCheatFlags {
     pub magic:                   [u8; 4],
     pub moon_jump:               u8,
     pub hovercraft:              u8,
-    pub _pad:                    [u8; 2],
+    /// Tornadoes Don't Spawn (`/cheat tornadoes`). Takes one of the two former padding bytes at +6.
+    pub no_tornado_spawn:        u8,
+    pub _pad:                    [u8; 1],
     pub hover_vel_y_bits:        u32,
     pub infinite_health:         u8,
     pub infinite_stamina:        u8,
@@ -166,7 +168,8 @@ impl Default for ApCheatFlags {
             magic:                   [0; 4],
             moon_jump:               0,
             hovercraft:              0,
-            _pad:                    [0; 2],
+            no_tornado_spawn:        0,
+            _pad:                    [0; 1],
             hover_vel_y_bits:        0x3FECCCCD, // 1.85f32
             infinite_health:         0,
             infinite_stamina:        0,

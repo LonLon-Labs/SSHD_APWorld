@@ -2069,6 +2069,14 @@ class CheatNoEnemyDamage(Toggle):
     display_name = "No Enemy Damage"
 
 
+class CheatNoTornadoSpawn(Toggle):
+    """
+    When enabled, tornadoes no longer spawn in the sky.
+    Tornadoes already on screen are not removed.
+    """
+    display_name = "Tornadoes Don't Spawn"
+
+
 class CheatInfiniteSilentRealmTime(Toggle):
     """
     When enabled, the Silent Realm trial timer never runs out.
@@ -2414,6 +2422,7 @@ class SSHDOptions(PerGameCommonOptions):
     cheat_infinite_loftwing: CheatInfiniteLoftwing
     cheat_no_electric_stun: CheatNoElectricStun
     cheat_no_enemy_damage: CheatNoEnemyDamage
+    cheat_no_tornado_spawn: CheatNoTornadoSpawn
     cheat_infinite_silent_realm_time: CheatInfiniteSilentRealmTime
     cheat_speed_multiplier: CheatSpeedMultiplier
     
@@ -2668,6 +2677,7 @@ sshd_option_groups = [
         CheatInfiniteLoftwing,
         CheatNoElectricStun,
         CheatNoEnemyDamage,
+        CheatNoTornadoSpawn,
         CheatInfiniteSilentRealmTime,
         CheatSpeedMultiplier,
     ], start_collapsed=True),

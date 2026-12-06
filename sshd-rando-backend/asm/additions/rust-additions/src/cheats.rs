@@ -28,7 +28,8 @@ extern "C" {
 //   +0   magic                [u8; 4]  — "CF\x00\x01"
 //   +4   moon_jump            bool     — Y-button moon jump
 //   +5   hovercraft           bool     — X + L-stick hovercraft
-//   +6   _pad                 [u8; 2]  — alignment padding
+//   +6   no_tornado_spawn     bool     — Tornadoes Don't Spawn (set by /cheat
+// tornadoes)   +7   _pad                 [u8; 1]  — alignment padding
 //   +8   hover_vel_y_bits     u32      — f32 bits: lower-clamp for hover vel_y
 //   +12  infinite_health      bool
 //   +13  infinite_stamina     bool
@@ -51,7 +52,8 @@ pub struct ApCheatFlags {
     pub magic:                      [u8; 4], // +0  "CF\x00\x01" — Python magic scan key
     pub moon_jump:                  bool,    // +4  toggled by /cheat moon_jump
     pub hovercraft:                 bool,    // +5  toggled by /cheat hovercraft
-    pub _pad:                       [u8; 2], // +6..7 alignment
+    pub no_tornado_spawn:           bool,    // +6  toggled by /cheat tornadoes
+    pub _pad:                       [u8; 1], // +7 alignment
     pub hover_vel_y_bits:           u32,     // +8  f32 bits for hover sustain clamp
     pub infinite_health:            bool,    // +12
     pub infinite_stamina:           bool,    // +13
@@ -505,6 +507,19 @@ pub extern "C" fn speed_target_scale_hook(target: f32) -> f32 {
         return target;
     }
     target * multiplier
+}
+
+/// Landingpad index 126 (tornado-spawn.asm). Returns 1 while the Tornadoes
+/// Don't Spawn cheat is on. The spawn check in FUN_7100e97b4c then treats the
+/// tornado count as already at its cap, so no new tornado is spawned.
+#[no_mangle]
+pub extern "C" fn tornado_spawn_gate_hook() -> u32 {
+    let on = unsafe { crate::ipc::AP_IPC_ROOT.cheat_flags.no_tornado_spawn };
+    if on {
+        1
+    } else {
+        0
+    }
 }
 
 /// Services one-shot DeathLink / BreathLink RECEIVE requests written by the

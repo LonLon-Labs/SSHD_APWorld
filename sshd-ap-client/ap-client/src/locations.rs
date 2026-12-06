@@ -215,6 +215,9 @@ pub struct SlotData {
     pub option_cheat_no_electric_stun: u8,
     #[serde(default, rename = "option_cheat_no_enemy_damage")]
     pub option_cheat_no_enemy_damage: u8,
+    /// Tornadoes Don't Spawn. Sets `ApCheatFlags::no_tornado_spawn`.
+    #[serde(default, rename = "option_cheat_no_tornado_spawn")]
+    pub option_cheat_no_tornado_spawn: u8,
     /// Keeps the silent realm trial countdown full (see `cheats.rs`).
     #[serde(default, rename = "option_cheat_infinite_silent_realm_time")]
     pub option_cheat_infinite_silent_realm_time: u8,

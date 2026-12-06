@@ -418,7 +418,8 @@ pub static mut AP_IPC_ROOT: ApIpcRoot = ApIpcRoot {
                                                                * discovery now) */
         moon_jump:                  false,
         hovercraft:                 false,
-        _pad:                       [0u8; 2],
+        no_tornado_spawn:           false,
+        _pad:                       [0u8; 1],
         hover_vel_y_bits:           0x3FECCCCDu32, // 1.85f32 — cancels gravity at 60 Hz
         infinite_health:            false,
         infinite_stamina:           false,

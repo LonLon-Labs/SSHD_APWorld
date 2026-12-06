@@ -432,6 +432,11 @@ b.eq sign_wait_hook
 cmp w8, #125
 b.eq type1_dispatch_hook
 
+; Tornadoes Don't Spawn gate (tornado-spawn.asm stub at 0x7100659e80).
+; Returns w0 = 1 while the cheat is on (cheats.rs tornado_spawn_gate_hook).
+cmp w8, #126
+b.eq tornado_spawn_gate_hook
+
 ret ; this should never be reached
 
 ; Wrapper for custom_event_commands.

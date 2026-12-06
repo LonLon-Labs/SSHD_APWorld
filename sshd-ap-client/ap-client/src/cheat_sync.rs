@@ -47,6 +47,7 @@ pub fn apply_cheat_flags(
     flags.infinite_loftwing = slot_data.option_cheat_infinite_loftwing;
     flags.no_electric_stun = slot_data.option_cheat_no_electric_stun;
     flags.no_enemy_damage = slot_data.option_cheat_no_enemy_damage;
+    flags.no_tornado_spawn = slot_data.option_cheat_no_tornado_spawn;
 
     // Stored as integer x10 (10 = 1.0x) in slot_data, matching the Python
     // client exactly; 0 or exactly 1.0 both mean "disabled" on the game
@@ -96,6 +97,9 @@ pub fn apply_cheat_flags(
     if flags.no_enemy_damage != 0 {
         active.push("No Enemy Damage".to_string());
     }
+    if flags.no_tornado_spawn != 0 {
+        active.push("Tornadoes Don't Spawn".to_string());
+    }
     if flags.infinite_silent_realm_time != 0 {
         active.push("Infinite Silent Realm Time".to_string());
     }
@@ -128,6 +132,7 @@ pub const TOGGLEABLE_CHEAT_NAMES: &[&str] = &[
     "loftwing",
     "no_electric_stun",
     "no_enemy_damage",
+    "tornadoes",
     "silent_realm_time",
 ];
 
@@ -148,6 +153,7 @@ pub fn get_cheat_field(flags: &ap_ipc::ApCheatFlags, name: &str) -> Option<u8> {
         "loftwing" => flags.infinite_loftwing,
         "no_electric_stun" => flags.no_electric_stun,
         "no_enemy_damage" => flags.no_enemy_damage,
+        "tornadoes" => flags.no_tornado_spawn,
         "silent_realm_time" => flags.infinite_silent_realm_time,
         _ => return None,
     })
@@ -171,6 +177,7 @@ pub fn set_cheat_field(flags: &mut ap_ipc::ApCheatFlags, name: &str, value: u8) 
         "loftwing" => flags.infinite_loftwing = value,
         "no_electric_stun" => flags.no_electric_stun = value,
         "no_enemy_damage" => flags.no_enemy_damage = value,
+        "tornadoes" => flags.no_tornado_spawn = value,
         "silent_realm_time" => flags.infinite_silent_realm_time = value,
         _ => return false,
     }
