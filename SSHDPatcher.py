@@ -130,7 +130,7 @@ def _save_extract_path(path: Path) -> None:
 
 
 _GAME_ID = "01002da013484000"
-_ALL_EMULATORS = ["Ryujinx", "yuzu", "suyu", "sudachi", "eden"]
+_ALL_EMULATORS = ["Ryujinx", "yuzu", "suyu", "sudachi", "eden", "lichii"]
 
 
 def _emulator_mod_path(emulator: str) -> Optional[Path]:
@@ -144,6 +144,7 @@ def _emulator_mod_path(emulator: str) -> Optional[Path]:
             "suyu": ".local/share/suyu",
             "sudachi": ".local/share/sudachi",
             "eden": ".local/share/eden",
+            "lichii": ".local/share/lichii",
         }
         dir_name = linux_dirs.get(emulator)
         if dir_name is None:
@@ -696,7 +697,7 @@ def _run_gui(initial_patch_file: Optional[str] = None):
     from PyQt6.QtWidgets import (
         QApplication, QWidget, QVBoxLayout, QHBoxLayout,
         QLabel, QLineEdit, QPushButton, QTextEdit, QProgressBar,
-        QFileDialog, QFrame, QSizePolicy, QComboBox,
+        QFileDialog, QFrame, QSizePolicy, QComboBox, QCheckBox,
     )
     from PyQt6.QtGui import QFont, QTextCursor, QColor, QPalette, QIcon
 
@@ -706,11 +707,13 @@ def _run_gui(initial_patch_file: Optional[str] = None):
         info = pyqtSignal(str, str)  # text, color
         finished_signal = pyqtSignal()
 
-        def __init__(self, patch_path: Path, extract_path: Path, emulator: str = "all"):
+        def __init__(self, patch_path: Path, extract_path: Path, emulator: str = "all",
+                     force_regen: bool = False):
             super().__init__()
             self._patch_path = patch_path
             self._extract_path = extract_path
             self._emulator = emulator
+            self._force_regen = force_regen
 
         def run(self):
             try:
@@ -725,7 +728,7 @@ def _run_gui(initial_patch_file: Optional[str] = None):
                     has_romfs = any(n.startswith("romfs/") for n in zf.namelist())
                     has_exefs = any(n.startswith("exefs/") for n in zf.namelist())
 
-                if has_existing and has_romfs and has_exefs:
+                if has_existing and has_romfs and has_exefs and not self._force_regen:
                     self.log.emit("\nThis .apsshd already contains ROM patches.")
                     self.log.emit("Installing existing patches...")
                     self.progress.emit(50)
@@ -906,6 +909,15 @@ def _run_gui(initial_patch_file: Optional[str] = None):
             row3.addWidget(self.emulator_combo, stretch=1)
             layout.addLayout(row3)
 
+            layout.addSpacing(8)
+
+            # ── Regenerate checkbox (only for patches with bundled romfs/exefs) ──
+            self.regen_check = QCheckBox("Regenerate Mod (Use This If You Are Updating)")
+            self.regen_check.setCursor(Qt.CursorShape.PointingHandCursor)
+            self.regen_check.setStyleSheet("color: #b0c4de; font-size: 12px; padding: 2px 0;")
+            self.regen_check.setVisible(False)
+            layout.addWidget(self.regen_check)
+
             layout.addSpacing(12)
 
             # ── Separator ────────────────────────────────────
@@ -953,6 +965,7 @@ def _run_gui(initial_patch_file: Optional[str] = None):
             layout.addWidget(self.patch_btn)
 
             # Load info if file was passed
+            self._update_regen_visibility()
             if initial_file:
                 self._load_patch_info()
 
@@ -977,8 +990,25 @@ def _run_gui(initial_patch_file: Optional[str] = None):
                 _save_extract_path(Path(path))
 
         def _on_patch_changed(self, text):
+            self._update_regen_visibility()
             if text.strip():
                 self._load_patch_info()
+
+        def _update_regen_visibility(self):
+            """Show the regen checkbox only when the patch bundles romfs and exefs."""
+            p = Path(self.patch_input.text().strip())
+            bundled = False
+            if p.suffix == ".apsshd" and p.is_file():
+                try:
+                    with zipfile.ZipFile(p, "r") as zf:
+                        names = zf.namelist()
+                    bundled = (any(n.startswith("romfs/") for n in names)
+                               and any(n.startswith("exefs/") for n in names))
+                except (OSError, zipfile.BadZipFile):
+                    bundled = False
+            self.regen_check.setVisible(bundled)
+            if not bundled:
+                self.regen_check.setChecked(False)
 
         def _load_patch_info(self):
             path_str = self.patch_input.text().strip()
@@ -1037,7 +1067,10 @@ def _run_gui(initial_patch_file: Optional[str] = None):
             self.progress.setValue(0)
             self._set_info("Patching...", "#6d8be8")
 
-            self._worker = PatchWorker(Path(patch_path), Path(extract_path), self.emulator_combo.currentData())
+            self._worker = PatchWorker(
+                Path(patch_path), Path(extract_path), self.emulator_combo.currentData(),
+                force_regen=self.regen_check.isChecked(),
+            )
             self._worker.log.connect(self._append_log)
             self._worker.progress.connect(self.progress.setValue)
             self._worker.info.connect(self._set_info)

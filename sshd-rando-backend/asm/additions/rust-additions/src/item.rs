@@ -2872,6 +2872,9 @@ static mut BAMBOO_FALL_START_NEXT: usize = 0;
 const BAMBOO_GRANT_SLOTS: usize = 16;
 static mut BAMBOO_GRANTED: [usize; BAMBOO_GRANT_SLOTS] = [0; BAMBOO_GRANT_SLOTS];
 static mut BAMBOO_GRANTED_NEXT: usize = 0;
+/// One flag per BAMBOO table entry: 1 once that entry's item has been granted
+/// for the current cut. Cleared when the cut starts (bamboo_fall_start_hook).
+static mut BAMBOO_GRANTED_IDX: [u8; BAMBOO_TABLE_MAX] = [0; BAMBOO_TABLE_MAX];
 
 /// True if this tree's item has already been granted for its current cut.
 unsafe fn bamboo_already_granted(tree: *mut u8) -> bool {
@@ -2917,8 +2920,13 @@ pub extern "C" fn bamboo_fall_start_hook(tree: *mut u8) {
             core::ptr::addr_of_mut!(BAMBOO_FALL_START_NEXT),
             (slot + 1) % BAMBOO_FALL_SLOTS,
         );
-        if !bamboo_already_granted(tree) {
-            bamboo_cut_drop_hook(tree);
+        // A new cut starts here: clear this entry's granted flag so landing can grant
+        // the item again if it was not collected. The item is granted at landing only.
+        if let Some(index) = find_bamboo_entry(px_bits, pz_bits) {
+            core::ptr::write_volatile(
+                (core::ptr::addr_of_mut!(BAMBOO_GRANTED_IDX) as *mut u8).add(index),
+                0,
+            );
         }
     }
 }
@@ -2926,8 +2934,12 @@ pub extern "C" fn bamboo_fall_start_hook(tree: *mut u8) {
 /// Start position recorded for this tree's current cut, if any.
 unsafe fn bamboo_start_pos(tree: *mut u8) -> Option<(u32, u32)> {
     let base = core::ptr::addr_of!(BAMBOO_FALL_START) as *const BambooFallStart;
+    // Newest first: actor addresses get reused, so an older entry for the same
+    // address may describe a different tree.
+    let newest = core::ptr::read_volatile(core::ptr::addr_of!(BAMBOO_FALL_START_NEXT));
     for i in 0..BAMBOO_FALL_SLOTS {
-        let entry = core::ptr::read_volatile(base.add(i));
+        let slot = (newest + BAMBOO_FALL_SLOTS - 1 - i) % BAMBOO_FALL_SLOTS;
+        let entry = core::ptr::read_volatile(base.add(slot));
         if entry.actor == tree as usize {
             return Some((entry.px_bits, entry.pz_bits));
         }
@@ -2983,6 +2995,12 @@ pub extern "C" fn bamboo_cut_drop_hook(tree: *mut u8) {
         };
 
         let entry = core::ptr::read_unaligned(core::ptr::addr_of!(BAMBOO_TABLE_ENTRIES[index]));
+        // One item per cut, tracked by table entry (not by actor address, which the
+        // game reuses): skip if this cut has already granted its item.
+        let granted_ptr = (core::ptr::addr_of_mut!(BAMBOO_GRANTED_IDX) as *mut u8).add(index);
+        if core::ptr::read_volatile(granted_ptr) != 0 {
+            return;
+        }
         // This tree is shuffled, so its vanilla drop must never spawn: clear the drop
         // id (params1 bits 9-16) to 0xFF, which the cut branch treats as no
         // drop.
@@ -3041,7 +3059,7 @@ pub extern "C" fn bamboo_cut_drop_hook(tree: *mut u8) {
         // Clear the vanilla drop pointer so the landing code skips its fetch. This
         // replaces the old drop-request write, which faulted on the request word.
         core::ptr::write_volatile(tree.add(BAMBOO_DROP_PTR_OFFSET) as *mut usize, 0);
-        bamboo_mark_granted(tree);
+        core::ptr::write_volatile(granted_ptr, 1);
     }
 }
 

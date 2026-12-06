@@ -66,6 +66,16 @@ class ASMPatchHandler:
         # Uses the lz4 decompression.
         return decompress(data, size)
 
+    # Packed (compressed) sizes of .text, .rodata and .data, from the NSO header.
+    # Use these instead of the gaps between segment offsets: when a segment shrinks,
+    # the gap keeps stale bytes that LZ4 rejects.
+    def get_packed_sizes(self, nso_bytes: bytes) -> tuple[int, int, int]:
+        return struct.unpack_from("<3I", nso_bytes, COMPRESSED_SEGMENT_NSO_OFFSET)
+
+    def read_packed(self, nso_bytes: bytes, header, packed_size: int) -> bytes:
+        start = header.get_file_offset()
+        return nso_bytes[start : start + packed_size]
+
     def get_segments(self, nso):
         size = SegmentHeader.SEGMENT_HEADER_SIZE
         nso.seek(0x10)  # Start of .text SegmentHeader
@@ -95,14 +105,11 @@ class ASMPatchHandler:
         nso = BytesIO(nso_path.read_bytes())
         text_header, rodata_header, data_header = self.get_segments(nso)
 
-        nso.seek(text_header.get_file_offset())
-        compressed_text = nso.read(
-            rodata_header.get_file_offset() - text_header.get_file_offset()
-        )
-        compressed_rodata = nso.read(
-            data_header.get_file_offset() - rodata_header.get_file_offset()
-        )
-        compressed_data = nso.read()
+        nso_bytes = nso.getvalue()
+        packed_sizes = self.get_packed_sizes(nso_bytes)
+        compressed_text = self.read_packed(nso_bytes, text_header, packed_sizes[0])
+        compressed_rodata = self.read_packed(nso_bytes, rodata_header, packed_sizes[1])
+        compressed_data = self.read_packed(nso_bytes, data_header, packed_sizes[2])
 
         # Decompress them.
         text_segment = BytesIO(
@@ -387,6 +394,8 @@ class ASMPatchHandler:
                 extra_diffs_path=temp_dir_name,
             )
 
+        self.patch_grass_guards(world, onlyif_handler)
+
         asm_patching_end_time = time.process_time()
         print(
             f"Patching subsdk8.nso took {(asm_patching_end_time - start_subsdk8_patching_time)} seconds"
@@ -394,6 +403,75 @@ class ASMPatchHandler:
         print(
             f"Total asm patching took {(asm_patching_end_time - asm_patching_start_time)} seconds"
         )
+
+    # Grass sanity guards (subsdk8 .text). The stock check compares a masked grass node
+    # pointer against 0x08000000 (movz w11 #0x08000000 / cmp). That only matches the memory
+    # layout of emulators like Ryujinx, so on Lichii and hardware valid grass nodes are
+    # rejected and the grass list is dropped. The replacement compares the node pointer
+    # against its live anchor register instead. Both replacements are the ones from the
+    # working console build (build_console_test.py, split_module console_grass=True).
+    GRASS_GUARD_PATCHES = (
+        (
+            struct.pack("<3I", 0x92659D0A, 0x52A1000B, 0xEB0B015F),
+            struct.pack("<3I", 0x927DF12A, 0xCA0A010A, 0xF260895F),
+        ),
+        (
+            struct.pack("<3I", 0x92659D49, 0x52A1000B, 0xEB0B013F),
+            struct.pack("<3I", 0x927DF12B, 0xCA0B014B, 0xF260897F),
+        ),
+    )
+
+    def patch_grass_guards(self, world: World, onlyif_handler: ConditionalPatchHandler):
+        # Only matters when grass shuffle (blades) is on.
+        try:
+            if int(world.setting("grass_shuffle").value_index()) == 0:
+                return
+        except Exception:
+            return
+
+        nso_bytes = self.subsdk8_nso_path.read_bytes()
+        nso = BytesIO(nso_bytes)
+        text_header, _, _ = self.get_segments(nso)
+        packed_text_size = self.get_packed_sizes(nso_bytes)[0]
+        compressed_text = self.read_packed(nso_bytes, text_header, packed_text_size)
+        text = self.decompress(compressed_text, text_header.get_decompressed_size())
+
+        base = SUBSDK_NSO_OFFSETS.get_text_offset()
+        diffs: dict[int, list[int]] = {}
+
+        for original, replacement in self.GRASS_GUARD_PATCHES:
+            hits = []
+            start = 0
+            while (found := text.find(original, start)) != -1:
+                hits.append(found)
+                start = found + 1
+
+            if len(hits) == 1:
+                diffs[base + hits[0]] = list(replacement)
+            elif len(hits) == 0 and text.find(replacement) != -1:
+                print_progress_text("Grass guard already patched")
+            else:
+                print(
+                    f"[GRASS] WARNING: expected one grass guard, found {len(hits)}. "
+                    "Grass sanity will not work on Lichii/hardware for this build."
+                )
+                return
+
+        if not diffs:
+            return
+
+        print_progress_text("Patching grass sanity guards")
+        with tempfile.TemporaryDirectory() as temp_dir_name:
+            temp_dir_name = Path(temp_dir_name)
+            yaml_write(temp_dir_name / "grass-guard-diff.yaml", diffs)
+            self.patch_asm(
+                world,
+                onlyif_handler,
+                self.subsdk8_nso_path,
+                temp_dir_name,
+                self.subsdk8_nso_path,
+                SUBSDK_NSO_OFFSETS,
+            )
 
     def create_starting_entrance_patch(self, output_path: Path, world: World):
         try:
