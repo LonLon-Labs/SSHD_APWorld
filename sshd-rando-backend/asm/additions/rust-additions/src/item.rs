@@ -2920,15 +2920,89 @@ pub extern "C" fn bamboo_fall_start_hook(tree: *mut u8) {
             core::ptr::addr_of_mut!(BAMBOO_FALL_START_NEXT),
             (slot + 1) % BAMBOO_FALL_SLOTS,
         );
-        // A new cut starts here: clear this entry's granted flag so landing can grant
-        // the item again if it was not collected. The item is granted at landing only.
-        if let Some(index) = find_bamboo_entry(px_bits, pz_bits) {
-            core::ptr::write_volatile(
-                (core::ptr::addr_of_mut!(BAMBOO_GRANTED_IDX) as *mut u8).add(index),
-                0,
-            );
+        bamboo_grant_at_cut_start(tree, px_bits, pz_bits);
+    }
+}
+
+/// Stage the bamboo grant flags belong to. The flags are cleared when the
+/// stage changes, so a tree whose item was never collected drops again after a
+/// reload.
+static mut BAMBOO_GRANT_STAGE: [u8; 8] = [0; 8];
+
+/// Cut start (fall-start hook). Spawns this tree's randomized item once per
+/// table entry, and turns off the tree's vanilla drop so the vanilla cut code
+/// cannot drop anything else from it.
+unsafe fn bamboo_grant_at_cut_start(tree: *mut u8, px_bits: u32, pz_bits: u32) {
+    let granted_base = core::ptr::addr_of_mut!(BAMBOO_GRANTED_IDX) as *mut u8;
+
+    // New stage: forget grants made in the previous one.
+    let stage = core::ptr::read_unaligned(core::ptr::addr_of!(CURRENT_STAGE_NAME));
+    if core::ptr::read_unaligned(core::ptr::addr_of!(BAMBOO_GRANT_STAGE)) != stage {
+        core::ptr::write_unaligned(core::ptr::addr_of_mut!(BAMBOO_GRANT_STAGE), stage);
+        for i in 0..BAMBOO_TABLE_MAX {
+            core::ptr::write_volatile(granted_base.add(i), 0);
         }
     }
+
+    let index = match find_bamboo_entry(px_bits, pz_bits) {
+        Some(index) => index,
+        None => {
+            return;
+        },
+    };
+
+    let entry = core::ptr::read_unaligned(core::ptr::addr_of!(BAMBOO_TABLE_ENTRIES[index]));
+    let local_flag = entry.flag & 0x3FF;
+    if local_flag == CUSTOM_FLAG_NONE {
+        // No check on this tree: leave its vanilla drop alone.
+        return;
+    }
+
+    // The randomized item replaces the vanilla drop, so turn the vanilla drop off.
+    let param1 = tree.add(BAMBOO_PARAM1_OFFSET) as *mut u32;
+    core::ptr::write_volatile(
+        param1,
+        (core::ptr::read_volatile(param1) & !(0xFFu32 << 9)) | (0xFFu32 << 9),
+    );
+    core::ptr::write_volatile(tree.add(BAMBOO_DROP_PTR_OFFSET) as *mut usize, 0);
+
+    if check_ap_custom_flag(local_flag | CUSTOM_FLAG_GROUP1) {
+        return;
+    }
+
+    let granted_ptr = granted_base.add(index);
+    if core::ptr::read_volatile(granted_ptr) != 0 {
+        return;
+    }
+
+    let item_id = entry.item_word & 0x1FF;
+    let trap_nibble = ((entry.item_word >> 9) & 0xF) as u32;
+    let new_itemid = if item_id == 219 || bird_statue_unlock_flag_index(item_id).is_some() {
+        item_id
+    } else {
+        dAcItem__determineFinalItemid(item_id as u64) as u16
+    };
+    let synthetic_param2: u32 =
+        (0xFF << 24) | (1 << 18) | (trap_nibble << 19) | ((local_flag as u32) << 8);
+
+    // The item appears where the tree was cut.
+    let drop_pos = math::Vec3f {
+        x: f32::from_bits(px_bits),
+        y: f32::from_bits((tree.add(BAMBOO_POS_Y_OFFSET) as *const u32).read_unaligned()),
+        z: f32::from_bits(pz_bits),
+    };
+    let roomid: u32 = if ROOM_MGR.is_null() {
+        0
+    } else {
+        (*ROOM_MGR).roomid.into()
+    };
+
+    DROP_PLACEHOLDER_FILLER = (entry.item_word >> 13) & 1 == 0;
+    let item_actor = spawn_item_on_destroy(roomid, drop_pos, 0, new_itemid, synthetic_param2, true);
+    if item_actor.is_null() {
+        return;
+    }
+    core::ptr::write_volatile(granted_ptr, 1);
 }
 
 /// Start position recorded for this tree's current cut, if any.
@@ -2999,6 +3073,7 @@ pub extern "C" fn bamboo_cut_drop_hook(tree: *mut u8) {
         // game reuses): skip if this cut has already granted its item.
         let granted_ptr = (core::ptr::addr_of_mut!(BAMBOO_GRANTED_IDX) as *mut u8).add(index);
         if core::ptr::read_volatile(granted_ptr) != 0 {
+            core::ptr::write_volatile(tree.add(BAMBOO_DROP_PTR_OFFSET) as *mut usize, 0);
             return;
         }
         // This tree is shuffled, so its vanilla drop must never spawn: clear the drop
