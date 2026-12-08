@@ -46,7 +46,7 @@ use static_assertions::assert_eq_size;
 /// a breaking change to `ApIpcRoot`'s layout so old/new clients don't
 /// silently misread each other).
 pub const AP_IPC_MAGIC: [u8; 8] = *b"SSHDAPI\x01";
-pub const AP_IPC_VERSION: u16 = 19;
+pub const AP_IPC_VERSION: u16 = 21;
 
 /// Live BY-VALUE COPY of the player's health and stamina, refreshed every
 /// frame by `item::refresh_ipc_addresses()`. Lets the host client detect
@@ -118,6 +118,35 @@ pub struct ApStageInfo {
     pub in_actually_trigger_entrance: u8,
 }
 assert_eq_size!([u8; 44], ApStageInfo);
+
+/// Live BY-VALUE COPY of the most recent `GameReloader__triggerExit` call,
+/// written by `exit_index::record_exit_index` (hook:
+/// asm/patches/rando_fixes/record-exit-index.asm). `seq` increments on every
+/// call, so the client can tell a new exit from an old one. Added in IPC
+/// version 20.
+#[repr(C, packed(1))]
+pub struct ApLastExit {
+    pub seq:        u32,
+    pub room:       u32,
+    pub exit_index: u32,
+}
+assert_eq_size!([u8; 12], ApLastExit);
+
+/// Live BY-VALUE COPY of the most recent `GameReloader__triggerEntrance` call,
+/// written by `exit_index::record_entrance` (hook:
+/// asm/patches/rando_fixes/record-entrance.asm). `caller` is the return
+/// address of the call site, so the client can tell which code path made the
+/// transition. Added in IPC version 21.
+#[repr(C, packed(1))]
+pub struct ApLastEntrance {
+    pub seq:           u32,
+    pub caller:        u64,
+    pub dest_stage:    [u8; 8],
+    pub dest_entrance: u32,
+    pub arg6:          u32,
+    pub arg7:          u32,
+}
+assert_eq_size!([u8; 32], ApLastEntrance);
 
 /// Live BY-VALUE COPY of the extended Archipelago custom flag pages, i.e.
 /// `FileMgr.FA.sceneflags[26..30]` and `FileMgr.FA.dungeonflags[26..30]`
@@ -365,6 +394,13 @@ pub struct ApIpcRoot {
 
     // Grass blade names (IPC version 17). Appended at the END.
     pub blade_names: ApBladeNames,
+
+    // Last triggerExit call (see `ApLastExit`). Appended at the END. Added in IPC version 20.
+    pub last_exit: ApLastExit,
+
+    // Last triggerEntrance call (see `ApLastEntrance`). Appended at the END. Added in IPC version
+    // 21.
+    pub last_entrance: ApLastEntrance,
 }
 
 #[no_mangle]
@@ -573,6 +609,20 @@ pub static mut AP_IPC_ROOT: ApIpcRoot = ApIpcRoot {
         player_names: [[0u16; 16]; 64],
         item_ids:     [0u16; 16384],
     },
+
+    last_exit:     ApLastExit {
+        seq:        0,
+        room:       0,
+        exit_index: 0,
+    },
+    last_entrance: ApLastEntrance {
+        seq:           0,
+        caller:        0,
+        dest_stage:    [0u8; 8],
+        dest_entrance: 0,
+        arg6:          0,
+        arg7:          0,
+    },
 };
 
 // Self-check: catches accidental layout drift at compile time. Update this
@@ -602,6 +652,8 @@ assert_eq_size!(
         + 580
         + 128
         + 7056
-        + 165896],
+        + 165896
+        + 12
+        + 32],
     ApIpcRoot
 );

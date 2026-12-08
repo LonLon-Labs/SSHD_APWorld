@@ -290,10 +290,63 @@ struct SyncState {
     tracker_position_last: Option<[f32; 3]>,
     // When the position key was last written, for the 100 ms write interval.
     tracker_position_at: Option<Instant>,
+    // Entrance pairs already sent to DataStorage this connection, so each is sent once.
+    entrance_discovered: HashSet<(String, String)>,
+    // Set by a successful /warp. The next location change inside the window is the
+    // warp, not an exit, so it is not paired.
+    warp_suppress_until: Option<Instant>,
+    // seq of the last game exit record seen at a location change (IPC v20+).
+    exit_seq_at_last_location: Option<u32>,
+    // seq of the last triggerEntrance call that was processed (IPC v21+). Each call is handled once.
+    entrance_seq_processed: u32,
+    // Destination stage of the last processed triggerEntrance call: where the player is now.
+    last_dest_stage: Option<String>,
+    // A transition waiting for its destination room before the arrival can be named.
+    pending_transition: Option<PendingTransition>,
+    // /datastorage reads waiting for the server's Retrieved reply.
+    pending_gets: Vec<PendingDatastoreGet>,
 }
 
 /// Minimum gap between tracker position writes to DataStorage.
 const TRACKER_POSITION_INTERVAL: Duration = Duration::from_millis(100);
+
+/// A transition whose arrival can't be named yet, because the game hasn't shown the destination room.
+struct PendingTransition {
+    exit: String,
+    dest_stage: String,
+    dest_entrance: i64,
+    since: Instant,
+}
+
+/// How long a transition waits for the game to show its destination room.
+const TRANSITION_ROOM_TIMEOUT: Duration = Duration::from_secs(10);
+
+/// A `/datastorage` read that has been sent and is waiting for the server's reply.
+struct PendingDatastoreGet {
+    keys: Vec<String>,
+    reply: oneshot::Receiver<Result<HashMap<String, serde_json::Value>, Error>>,
+    asked_at: Instant,
+}
+
+/// Suffixes of every DataStorage key this client reads or writes, per seed + slot
+/// (`sshd_rs_{seed}_{slot}_<suffix>`). The server can't list keys, so `/datastorage list`
+/// reads these. Add a new suffix here whenever the client starts using a new key.
+const DATASTORAGE_SUFFIXES: &[&str] = &[
+    "delivery_index",
+    "entrance_start_spawn",
+    "entrance_discoveries",
+    "tracker_location",
+    "tracker_position",
+];
+
+/// Longest value printed on one line by `/datastorage list`.
+const DATASTORAGE_LINE_CAP: usize = 300;
+
+/// How long a `/datastorage` read waits for the server before it gives up.
+const DATASTORAGE_GET_TIMEOUT: Duration = Duration::from_secs(15);
+
+/// How long after a /warp the next location change is treated as the warp itself.
+const WARP_SUPPRESS_TRANSITIONS: Duration = Duration::from_secs(15);
 
 /// Most locations a single poll may newly report before it is held back as
 /// suspicious. Real play finds a handful at once at most.
@@ -349,6 +402,13 @@ impl SyncState {
             tracker_location_last: None,
             tracker_position_last: None,
             tracker_position_at: None,
+            entrance_discovered: HashSet::new(),
+            warp_suppress_until: None,
+            exit_seq_at_last_location: None,
+            entrance_seq_processed: 0,
+            last_dest_stage: None,
+            pending_transition: None,
+            pending_gets: Vec::new(),
         }
     }
 }
@@ -599,6 +659,9 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
             }
         }
 
+        // Print any /datastorage replies that have arrived.
+        poll_datastorage_replies(&mut sync.pending_gets, &output);
+
         // ── Archipelago connection events ────────────────────────────
         if let Some(conn) = connection.as_mut() {
             for event in conn.update() {
@@ -751,6 +814,21 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
                                     "[AP] Emulator not found yet -- slot_data cheat toggles \
                                      and AP item info will be applied as soon as it's found."
                                 );
+                            }
+                        }
+                        // Tracker: publish the starting spawn (connection string) for this seed + slot.
+                        if let Some(client) = conn.client_mut() {
+                            let spawn = client.slot_data().entrance_start_spawn.clone();
+                            if let Some(spawn) = spawn {
+                                let seed = client.seed_name().to_string();
+                                let slot = client.this_player().name().to_string();
+                                let key = format!("sshd_rs_{seed}_{slot}_entrance_start_spawn");
+                                match client.set(key.clone(), serde_json::Value::String(spawn.clone()), false) {
+                                    Ok(()) => vlog!("[Tracker] Start spawn published to DataStorage: {key} = {spawn}"),
+                                    Err(e) => vlog!("[Tracker] start spawn push failed: {e}"),
+                                }
+                            } else {
+                                vlog!("[Tracker] No randomized starting spawn in slot data; nothing published.");
                             }
                         }
                         // Load the stored "safe" delivery index; item delivery waits for it.
@@ -1313,11 +1391,91 @@ fn run_blocking(mut input: mpsc::Receiver<WorkerInput>, output: EventSink) {
                             && sync.tracker_position_last != Some([px, py, pz])
                             && sync.tracker_position_at.map_or(true, |t| t.elapsed() >= TRACKER_POSITION_INTERVAL);
 
+                        // Last exit the game reported (IPC v20+); None on older ROMs.
+                        let exit_record = read_last_exit(mem, root_addr);
+                        let entrance_record = read_last_entrance(mem, root_addr);
+                        // A triggerEntrance call that hasn't been processed yet. seq 0 is the empty startup record.
+                        let new_entrance = match &entrance_record {
+                            Some((seq, _, _, _, _, _)) => *seq != 0 && *seq != sync.entrance_seq_processed,
+                            None => true,
+                        };
                         if location_changed || position_changed {
                             if let Some(client) = conn.client_mut() {
                                 let seed = client.seed_name().to_string();
                                 let slot = client.this_player().name().to_string();
                                 if location_changed {
+                                    // A location change that follows a known previous location is
+                                    // a transition: pair the old exit with the new arrival.
+                                    let suppressed = sync.warp_suppress_until.take().map_or(false, |t| Instant::now() < t);
+                                    if suppressed {
+                                        vlog!("[Tracker] Skipping entrance pair after /warp (a warp is not an exit)");
+                                    }
+                                    let prev = sync.tracker_location_last.clone().filter(|_| !suppressed);
+                                    // The game reports which exit it used. Use that record only if it's newer than
+                                    // the last location change and was recorded in the room we are leaving.
+                                    let exit_index = match (exit_record, sync.exit_seq_at_last_location, prev.as_ref()) {
+                                        (Some((seq, rec_room, index)), last, Some(_)) if last != Some(seq) => Some((rec_room, index)),
+                                        _ => {
+                                            if new_entrance {
+                                                match exit_record {
+                                                    Some((seq, rec_room, index)) => vlog!("[Tracker] Game exit record not used: seq {seq}, room {rec_room}, index {index} (last seq seen: {:?})", sync.exit_seq_at_last_location),
+                                                    None => vlog!("[Tracker] No game exit record (ROM older than IPC v20, or the exit hook did not run)"),
+                                                }
+                                            }
+                                            None
+                                        },
+                                    };
+                                    // Each triggerEntrance call is one transition. Location loads can flicker
+                                    // through several stages, so only a new call consumes the exit record and
+                                    // starts a transition.
+                                    let departure_stage = sync.last_dest_stage.clone();
+                                    if new_entrance {
+                                        sync.exit_seq_at_last_location = exit_record.map(|(seq, _, _)| seq);
+                                        if let Some((seq, caller, stage, entrance, arg6, arg7)) = &entrance_record {
+                                            vlog!("[Tracker] Entrance call #{seq}: dest {stage} entrance {entrance} (args {arg6}, {arg7}) from caller 0x{caller:x}");
+                                            sync.entrance_seq_processed = *seq;
+                                            sync.last_dest_stage = Some(stage.clone());
+                                        }
+                                    }
+                                    let dest = entrance_record.clone().filter(|_| new_entrance && !suppressed);
+                                    // A transition still waiting for its destination room is finished first.
+                                    if let Some(pending) = sync.pending_transition.take() {
+                                        if stage_code == pending.dest_stage || pending.since.elapsed() > TRANSITION_ROOM_TIMEOUT {
+                                            let arrival = if stage_code == pending.dest_stage {
+                                                name_arrival(client.slot_data(), &pending.dest_stage, Some(room), pending.dest_entrance)
+                                                    .unwrap_or_else(|| unnamed_arrival_without_room(&pending.dest_stage, pending.dest_entrance))
+                                            } else {
+                                                unnamed_arrival_without_room(&pending.dest_stage, pending.dest_entrance)
+                                            };
+                                            record_pair(client, &mut sync.entrance_discovered, &pending.exit, &arrival);
+                                        } else {
+                                            sync.pending_transition = Some(pending);
+                                        }
+                                    }
+                                    if dest.is_some() && departure_stage.is_none() && prev.is_none() {
+                                        // The first call after connecting is the game loading a save, not a player leaving
+                                        // a stage, so there's no exit to pair it with.
+                                        vlog!("[Tracker] Load call with no known departure; not recorded");
+                                    }
+                                    if let Some((_, caller, dest_stage, dest_entrance, _, _)) = dest.filter(|_| departure_stage.is_some() || prev.is_some()) {
+                                        let dep_stage = departure_stage
+                                            .unwrap_or_else(|| prev.as_ref().map(|p| p.0.clone()).unwrap_or_default());
+                                        let prev_room = prev.as_ref().filter(|p| p.0 == dep_stage).map(|p| p.2);
+                                        let exit_record_for_name = exit_index.map(|(rec_room, index)| (i64::from(rec_room), index));
+                                        let exit = name_exit(client.slot_data(), &dep_stage, exit_record_for_name, prev_room, caller);
+                                        let arrival_room = if stage_code == dest_stage { Some(room) } else { None };
+                                        match name_arrival(client.slot_data(), &dest_stage, arrival_room, i64::from(dest_entrance)) {
+                                            Some(arrival) => record_pair(client, &mut sync.entrance_discovered, &exit, &arrival),
+                                            None => {
+                                                sync.pending_transition = Some(PendingTransition {
+                                                    exit,
+                                                    dest_stage,
+                                                    dest_entrance: i64::from(dest_entrance),
+                                                    since: Instant::now(),
+                                                });
+                                            },
+                                        }
+                                    }
                                     let value = serde_json::json!({
                                         "stage": stage_code,
                                         "stage_name": links::stage_display_name(&stage_code),
@@ -1628,6 +1786,219 @@ fn start_connection(
     reported_locations.clear();
 }
 
+/// `(seq, room, exit_index)` of the last exit the game reported (`AP_IPC_ROOT.last_exit`,
+/// IPC v20+). None when the ROM predates v20, where those bytes aren't defined.
+fn read_last_exit(mem: &mut Backend, root_addr: usize) -> Option<(u32, u32, u32)> {
+    let version_bytes = mem.read_bytes(root_addr + offsets::VERSION, 2).ok()?;
+    let version = u16::from_le_bytes([version_bytes[0], version_bytes[1]]);
+    if version < 20 {
+        return None;
+    }
+    let raw = mem.read_bytes(root_addr + offsets::LAST_EXIT, 12).ok()?;
+    if raw.len() < 12 {
+        return None;
+    }
+    let word = |i: usize| u32::from_le_bytes([raw[i], raw[i + 1], raw[i + 2], raw[i + 3]]);
+    Some((word(0), word(4), word(8)))
+}
+
+/// `(seq, caller, dest_stage, dest_entrance, arg6, arg7)` of the last `triggerEntrance` call
+/// (`AP_IPC_ROOT.last_entrance`, IPC v21+). None when the ROM predates v21.
+fn read_last_entrance(mem: &mut Backend, root_addr: usize) -> Option<(u32, u64, String, u32, u32, u32)> {
+    let version_bytes = mem.read_bytes(root_addr + offsets::VERSION, 2).ok()?;
+    if u16::from_le_bytes([version_bytes[0], version_bytes[1]]) < 21 {
+        return None;
+    }
+    let raw = mem.read_bytes(root_addr + offsets::LAST_ENTRANCE, 32).ok()?;
+    if raw.len() < 32 {
+        return None;
+    }
+    let u32_at = |i: usize| u32::from_le_bytes([raw[i], raw[i + 1], raw[i + 2], raw[i + 3]]);
+    let seq = u32_at(0);
+    let caller = u64::from_le_bytes(raw[4..12].try_into().ok()?);
+    let name_bytes: Vec<u8> = raw[12..20].iter().copied().take_while(|&b| b != 0).collect();
+    let stage = String::from_utf8_lossy(&name_bytes).into_owned();
+    Some((seq, caller, stage, u32_at(20), u32_at(24), u32_at(28)))
+}
+
+/// Spawn name for an arrival: the randomizer's connection string when the spawn is named, otherwise
+/// a stable "unnamed:stage:room:entrance" ID. None when the room is needed to name it and isn't known yet.
+fn name_arrival(slot: &SlotData, stage: &str, room: Option<i64>, entrance: i64) -> Option<String> {
+    if let Some(room) = room {
+        if let Some(name) = slot.entrance_spawn_lookup.get(&format!("{stage}:{room}:{entrance}")) {
+            return Some(name.clone());
+        }
+    }
+    // Fall back to stage + entrance, but only when exactly one spawn in the stage has that entrance.
+    let entrance_text = entrance.to_string();
+    let mut matches: Vec<&String> = slot
+        .entrance_spawn_lookup
+        .iter()
+        .filter(|(key, _)| {
+            let mut parts = key.split(':');
+            parts.next() == Some(stage) && parts.nth(1) == Some(entrance_text.as_str())
+        })
+        .map(|(_, conn)| conn)
+        .collect();
+    matches.sort();
+    matches.dedup();
+    if let [only] = matches.as_slice() {
+        return Some(only.to_string());
+    }
+    room.map(|room| format!("unnamed:{stage}:{room}:{entrance}"))
+}
+
+/// Stable ID for an arrival whose room never showed up. Used only after the wait times out.
+fn unnamed_arrival_without_room(stage: &str, entrance: i64) -> String {
+    format!("unnamed:{stage}:unknown-room:{entrance}")
+}
+
+/// Name for the exit a transition used. Uses the game's exit record when it has one, then the room's
+/// only exit, and otherwise a stable ID from the departure stage and the calling code address.
+fn name_exit(
+    slot: &SlotData,
+    dep_stage: &str,
+    record: Option<(i64, u32)>,
+    prev_room: Option<i64>,
+    caller: u64,
+) -> String {
+    if let Some((room, index)) = record {
+        let key = format!("{dep_stage}:{room}:{index}");
+        return slot
+            .entrance_exit_lookup
+            .get(&key)
+            .cloned()
+            .unwrap_or_else(|| format!("unnamed:{key}"));
+    }
+    if let Some(room) = prev_room {
+        let prefix = format!("{dep_stage}:{room}:");
+        let mut candidates: Vec<&String> = slot
+            .entrance_exit_lookup
+            .iter()
+            .filter(|(key, _)| key.starts_with(&prefix))
+            .map(|(_, conn)| conn)
+            .collect();
+        candidates.sort();
+        candidates.dedup();
+        if let [only] = candidates.as_slice() {
+            return only.to_string();
+        }
+    }
+    format!("unnamed:{dep_stage}:call:0x{caller:x}")
+}
+
+/// Sends one exit -> arrival pair to DataStorage, once per connection, and logs it. Pairs with an
+/// "unnamed:" side are marked as unnamed in the log.
+fn record_pair(
+    client: &mut Client<SlotData>,
+    discovered: &mut HashSet<(String, String)>,
+    exit: &str,
+    arrival: &str,
+) {
+    if !discovered.insert((exit.to_string(), arrival.to_string())) {
+        return;
+    }
+    let flag = if exit.starts_with("unnamed:") || arrival.starts_with("unnamed:") {
+        " (unnamed)"
+    } else {
+        ""
+    };
+    match record_entrance_discovery(client, exit, arrival) {
+        Ok(()) => vlog!("[Tracker] Entrance discovered{flag}: exit \"{exit}\"  =>  arrival \"{arrival}\""),
+        Err(e) => vlog!("[Tracker] entrance discovery push failed: {e}"),
+    }
+}
+
+/// Works out which exit and arrival a stage/room change corresponds to, using the
+/// vanilla topology in slot_data. Returns Err with a reason when the pair can't be
+/// identified: the arrival isn't a known spawn, or the departure room has more than
+/// one possible exit (the game doesn't report which exit was used).
+#[allow(dead_code)]
+fn resolve_transition(
+    slot: &SlotData,
+    prev_stage: &str,
+    prev_room: i64,
+    stage: &str,
+    room: i64,
+    entrance: i64,
+    exit_record: Option<(u32, u32)>,
+) -> Result<(String, String), String> {
+    let arrival_key = format!("{stage}:{room}:{entrance}");
+    let arrival = match slot.entrance_spawn_lookup.get(&arrival_key) {
+        Some(conn) => conn,
+        None => {
+            // Some arrivals report a room the table doesn't list for that spawn. Fall back to
+            // stage + entrance, but only when exactly one spawn in the stage has that entrance.
+            let entrance_text = entrance.to_string();
+            let mut matches: Vec<&String> = slot
+                .entrance_spawn_lookup
+                .iter()
+                .filter(|(key, _)| {
+                    let mut parts = key.split(':');
+                    parts.next() == Some(stage) && parts.nth(1) == Some(entrance_text.as_str())
+                })
+                .map(|(_, conn)| conn)
+                .collect();
+            matches.sort();
+            matches.dedup();
+            match matches.as_slice() {
+                [only] => *only,
+                _ => return Err(format!("no known spawn at {arrival_key}")),
+            }
+        }
+    };
+
+    if let Some((exit_room, index)) = exit_record {
+        // The game's own record of the exit: the room and index triggerExit was called with.
+        let key = format!("{prev_stage}:{exit_room}:{index}");
+        let exit = slot
+            .entrance_exit_lookup
+            .get(&key)
+            .ok_or_else(|| format!("no known exit {key}"))?;
+        return Ok((exit.clone(), arrival.clone()));
+    }
+
+    let exit_prefix = format!("{prev_stage}:{prev_room}:");
+    let mut candidates: Vec<&String> = slot
+        .entrance_exit_lookup
+        .iter()
+        .filter(|(key, _)| key.starts_with(&exit_prefix))
+        .map(|(_, conn)| conn)
+        .collect();
+    candidates.sort();
+    candidates.dedup();
+
+    match candidates.as_slice() {
+        [] => Err(format!("no known exit in {prev_stage} room {prev_room}")),
+        [exit] => Ok((exit.to_string(), arrival.clone())),
+        many => Err(format!(
+            "{prev_stage} room {prev_room} has {} possible exits; the game doesn't report which one was used",
+            many.len()
+        )),
+    }
+}
+
+/// Merges one discovered exit -> arrival pair (sshd-rando connection strings)
+/// into this seed + slot's discoveries object in DataStorage. Uses an `update`
+/// operation so previously discovered pairs are kept.
+fn record_entrance_discovery(
+    client: &mut Client<SlotData>,
+    exit: &str,
+    arrival: &str,
+) -> Result<(), Error> {
+    let seed = client.seed_name().to_string();
+    let slot = client.this_player().name().to_string();
+    let key = format!("sshd_rs_{seed}_{slot}_entrance_discoveries");
+    let mut update = HashMap::new();
+    update.insert(exit.to_string(), serde_json::Value::String(arrival.to_string()));
+    client.change(
+        key,
+        serde_json::json!({}),
+        [archipelago_rs::DataStorageOperation::Update(update)],
+        false,
+    )
+}
+
 /// Ends the current Archipelago connection, if any. Shared by the GUI's
 /// Disconnect button and a typed `/disconnect` command. Leaves `sync`/
 /// `reported_locations` as-is — they get a full reset in
@@ -1771,10 +2142,11 @@ fn handle_command(
         "spawn_actor" => cmd_spawn_actor(&args, emulator, output),
         "spawn_demise" => cmd_spawn_demise(emulator, output),
         "flag" => cmd_flag(&args, emulator, output),
-        "warp" => cmd_warp(&args, emulator, output),
+        "warp" => cmd_warp(&args, emulator, sync, output),
         "tp" => cmd_tp(&args, emulator, output),
         "stage_info" => cmd_stage_info(emulator, output),
         "player_info" => cmd_player_info(emulator, output),
+        "datastorage" => cmd_datastorage(&args, connection, ap_connected, sync, output),
         "go_mode" => cmd_go_mode(connection, ap_connected, emulator, reported_locations, output),
         "received" => cmd_received(connection, ap_connected, output),
         "missing" => cmd_location_list(false, connection, ap_connected, output),
@@ -1804,6 +2176,7 @@ fn cmd_help(output: &EventSink) {
         "/tp <x> <y> <z> — teleport Link to a world position in the current stage (no stage load)",
         "/stage_info — current stage, layer, room, entrance, night, trial, fade frames (and the pending next-stage values)",
         "/player_info — Link's stamina, position, angles, speed, velocity, current action and button flags",
+        "/datastorage <list|entrance|key suffix|sshd_* key> — read this slot's DataStorage values (e.g. /datastorage list)",
         "/go_mode — victory requirements and whether you have them",
         "/received, /missing, /checked, /players — multiworld info",
         "/kill — kill your own Link (sends DeathLink if on);  /kill <SlotName> — kill another SSHD player (host must allow it in host.yaml)",
@@ -2420,7 +2793,7 @@ fn parse_warp_args(args: &[&str]) -> Result<(String, WarpOpts), String> {
     Ok((rest.join(" "), opts))
 }
 
-fn cmd_warp(args: &[&str], emulator: &mut Option<(Backend, usize)>, output: &EventSink) {
+fn cmd_warp(args: &[&str], emulator: &mut Option<(Backend, usize)>, sync: &mut SyncState, output: &EventSink) {
     if args.is_empty() {
         log!(output, "Usage: /warp start");
         log!(output, "       /warp <stage name or stage id> [layer] [room] [entrance] [night] [trial]");
@@ -2491,7 +2864,10 @@ fn cmd_warp(args: &[&str], emulator: &mut Option<(Backend, usize)>, output: &Eve
         opts.night,
         opts.trial,
     ) {
-        Ok(0) => log!(output, "Warping to {target_desc}..."),
+        Ok(0) => {
+            sync.warp_suppress_until = Some(Instant::now() + WARP_SUPPRESS_TRANSITIONS);
+            log!(output, "Warping to {target_desc}...");
+        },
         Ok(_) => log!(output, "WARNING: Warp request was rejected by the game (invalid state or destination)."),
         Err(e) => log!(
             output,
@@ -2568,6 +2944,91 @@ fn cmd_tp(args: &[&str], emulator: &mut Option<(Backend, usize)>, output: &Event
 fn c_str(bytes: &[u8]) -> String {
     let end = bytes.iter().position(|&b| b == 0).unwrap_or(bytes.len());
     String::from_utf8_lossy(&bytes[..end]).into_owned()
+}
+
+/// `/datastorage <key|suffix|entrance>`: reads DataStorage values from the server and prints
+/// them. A plain name is taken as a suffix of this seed + slot's `sshd_rs_` keys, `sshd_*` is
+/// used as the full key, and `entrance` reads both entrance keys (start spawn and discoveries).
+fn cmd_datastorage(
+    args: &[&str],
+    connection: &mut Option<Connection<SlotData>>,
+    ap_connected: bool,
+    sync: &mut SyncState,
+    output: &EventSink,
+) {
+    let Some(client) = connection.as_mut().and_then(|c| c.client_mut()).filter(|_| ap_connected) else {
+        log!(output, "Not connected/authenticated to an Archipelago server yet.");
+        return;
+    };
+    if args.is_empty() {
+        log!(output, "Usage: /datastorage <list|entrance|key suffix|sshd_* key>. A plain name is a suffix of this slot's keys (e.g. entrance_discoveries).");
+        return;
+    }
+    let seed = client.seed_name().to_string();
+    let slot = client.this_player().name().to_string();
+    let prefix = format!("sshd_rs_{seed}_{slot}_");
+    let mut keys: Vec<String> = Vec::new();
+    for arg in args {
+        let arg: &str = arg;
+        if arg == "list" {
+            keys.extend(DATASTORAGE_SUFFIXES.iter().map(|suffix| format!("{prefix}{suffix}")));
+        } else if arg == "entrance" {
+            keys.push(format!("{prefix}entrance_start_spawn"));
+            keys.push(format!("{prefix}entrance_discoveries"));
+        } else if arg.starts_with("sshd_") {
+            keys.push(arg.to_string());
+        } else {
+            keys.push(format!("{prefix}{arg}"));
+        }
+    }
+    if args.contains(&"list") {
+        log!(output, "DataStorage keys for seed {seed}, slot {slot}:");
+    } else {
+        log!(output, "Reading {} DataStorage key(s)...", keys.len());
+    }
+    let reply = client.get(keys.clone());
+    sync.pending_gets.push(PendingDatastoreGet { keys, reply, asked_at: Instant::now() });
+}
+
+/// Prints any `/datastorage` replies that have arrived, and gives up on reads that have waited
+/// longer than `DATASTORAGE_GET_TIMEOUT`.
+fn poll_datastorage_replies(pending: &mut Vec<PendingDatastoreGet>, output: &EventSink) {
+    pending.retain_mut(|p| match p.reply.try_recv() {
+        Ok(Ok(values)) => {
+            let single = p.keys.len() == 1;
+            for key in &p.keys {
+                match values.get(key) {
+                    Some(value) if !value.is_null() => {
+                        if single {
+                            match serde_json::to_string_pretty(value) {
+                                Ok(text) => log!(output, "{}:\n{}", key, text),
+                                Err(e) => log!(output, "{}: could not format value: {e}", key),
+                            }
+                        } else {
+                            let text = value.to_string();
+                            let shown: String = text.chars().take(DATASTORAGE_LINE_CAP).collect();
+                            if shown.len() < text.len() {
+                                log!(output, "{}: {}...", key, shown);
+                            } else {
+                                log!(output, "{}: {}", key, shown);
+                            }
+                        }
+                    },
+                    _ => log!(output, "{}: (not set)", key),
+                }
+            }
+            false
+        },
+        Ok(Err(e)) => {
+            log!(output, "{}: server error: {e}", p.keys.join(", "));
+            false
+        },
+        Err(_) if p.asked_at.elapsed() > DATASTORAGE_GET_TIMEOUT => {
+            log!(output, "{}: no reply from the server", p.keys.join(", "));
+            false
+        },
+        Err(_) => true,
+    });
 }
 
 /// `/stage_info`: prints the game's current stage-loading state (from

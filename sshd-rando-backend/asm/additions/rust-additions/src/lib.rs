@@ -23,6 +23,7 @@ mod commands;
 mod debug;
 mod entrance;
 mod event;
+mod exit_index;
 mod fix;
 mod flag;
 mod input;

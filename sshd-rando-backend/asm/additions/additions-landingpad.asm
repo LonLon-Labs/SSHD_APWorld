@@ -437,6 +437,12 @@ b.eq type1_dispatch_hook
 cmp w8, #126
 b.eq tornado_spawn_gate_hook
 
+cmp w8, #127
+b.eq 0x712e0a6600
+
+cmp w8, #128
+b.eq 0x712e0a6700
+
 ret ; this should never be reached
 
 ; Wrapper for custom_event_commands.

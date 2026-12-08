@@ -3595,6 +3595,61 @@ class SSHDWorld(World):
         import threading
         self._goddess_chest_event = threading.Event()
 
+    def _get_entrance_start_spawn_connection(self) -> Any:
+        """
+        Return the arrival connection string for the shuffled starting spawn, or
+        None when the starting spawn was not randomized.
+
+        The Spawn entrance is the start exit. The shuffle sets its replaces to the
+        original entrance whose spawn the player lands on, which is the arrival.
+        """
+        world = getattr(self, "_sshd_world_cache", None)
+        if world is None:
+            return None
+        for area in world.areas.values():
+            for entrance in area.exits:
+                if not (entrance.shuffled and entrance.type == "Spawn"):
+                    continue
+                # After the shuffle, replaces is the original entrance whose spawn the player
+                # lands on. This is the same arrival rule the tracker uses for every transition.
+                if entrance.replaces is not None:
+                    return entrance.replaces.original_name
+                print("[__init__.py] Starting spawn is shuffled but has no replaces entrance")
+                return None
+        return None
+
+    def _build_entrance_lookups(self) -> tuple[dict, dict]:
+        """
+        Vanilla entrance topology for the client's discovery tracking:
+          "stage:room:index"            (physical exit)  -> connection string
+          "stage:room:entrance"         (physical spawn) -> connection string
+        Layer is left out of the spawn key: the game reports a different layer for some
+        arrivals, and no spawn is ambiguous without it.
+        This describes where exits and spawns are, not where they lead after the
+        shuffle, so it is not spoiler data.
+        """
+        exits: dict[str, str] = {}
+        spawns: dict[str, str] = {}
+        world = getattr(self, "_sshd_world_cache", None)
+        if world is None:
+            return exits, spawns
+
+        def as_list(value):
+            return value if isinstance(value, list) else []
+
+        for area in world.areas.values():
+            for entrance in area.exits:
+                name = entrance.original_name
+                for info in as_list(getattr(entrance, "exit_infos", None)) + as_list(
+                    getattr(entrance, "secondary_exit_infos", None)
+                ):
+                    exits[f"{info['stage']}:{info['room']}:{info['index']}"] = name
+                for info in as_list(getattr(entrance, "spawn_info", None)) + as_list(
+                    getattr(entrance, "secondary_spawn_info", None)
+                ):
+                    spawns[f"{info['stage']}:{info['room']}:{info['entrance']}"] = name
+        return exits, spawns
+
     def fill_slot_data(self) -> dict[str, Any]:
         """Generate slot data for the client."""
         slot_data = {
@@ -3625,6 +3680,15 @@ class SSHDWorld(World):
                 }
         
         slot_data["location_to_item_map"] = location_to_item_map
+
+        # Starting spawn arrival (connection string) for the tracker. The client
+        # publishes it to DataStorage on connect. The lookups below are the vanilla
+        # topology (where exits and spawns are, not where they lead after shuffle),
+        # so they are not spoiler data. The shuffle itself is learned by discovery.
+        slot_data["entrance_start_spawn"] = self._get_entrance_start_spawn_connection()
+        exit_lookup, spawn_lookup = self._build_entrance_lookups()
+        slot_data["entrance_exit_lookup"] = exit_lookup
+        slot_data["entrance_spawn_lookup"] = spawn_lookup
 
         # Goddess cube location -> story flag mapping (decoupled cubes only).
         # The client polls these story flags to detect cube strikes as location checks.

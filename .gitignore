@@ -98,6 +98,9 @@ assets/patch_model_tools.py
 assets/compress_arc.py
 apworld_check/
 
+# Local spawn-table tooling (generated data and the script's local paths)
+/tools/
+
 
 # Rando stuff
 Skyward Sword HD Randomizer/

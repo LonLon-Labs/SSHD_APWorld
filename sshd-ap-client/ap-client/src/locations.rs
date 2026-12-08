@@ -167,6 +167,21 @@ pub struct SlotData {
     #[serde(default)]
     pub note_flags: Vec<NoteFlag>,
 
+    /// Starting spawn arrival as an sshd-rando connection string, from the APWorld's
+    /// `entrance_start_spawn`. None when the spawn wasn't randomized.
+    #[serde(default)]
+    pub entrance_start_spawn: Option<String>,
+
+    /// Vanilla topology: "stage:room:index" (physical exit) -> connection string.
+    /// Used to name the exit side of a discovered transition.
+    #[serde(default)]
+    pub entrance_exit_lookup: HashMap<String, String>,
+
+    /// Vanilla topology: "stage:room:entrance" (physical spawn) -> connection
+    /// string. Used to name the arrival side of a discovered transition.
+    #[serde(default)]
+    pub entrance_spawn_lookup: HashMap<String, String>,
+
     /// DeathLink / BreathLink slot options (enable the matching tag on connect).
     #[serde(default, deserialize_with = "deserialize_lenient_i64", rename = "option_death_link")]
     pub option_death_link: i64,

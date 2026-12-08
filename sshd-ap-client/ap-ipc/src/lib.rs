@@ -18,7 +18,7 @@ use std::mem::size_of;
 
 /// 8-byte discovery marker the client scans for exactly once.
 pub const AP_IPC_MAGIC: [u8; 8] = *b"SSHDAPI\x01";
-pub const AP_IPC_SUPPORTED_VERSION: u16 = 19;
+pub const AP_IPC_SUPPORTED_VERSION: u16 = 21;
 
 // ─── Sub-structs (mirror commands.rs / item.rs) ────────────────────────────
 
@@ -420,6 +420,29 @@ impl Default for ApHintText {
     }
 }
 
+/// Last `GameReloader__triggerExit` call, copied by value from the game (IPC version 20+).
+/// `seq` increments on every call, so a reader can tell a new exit from an old one.
+#[repr(C, packed(1))]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct ApLastExit {
+    pub seq:        u32,
+    pub room:       u32,
+    pub exit_index: u32,
+}
+
+/// Last `GameReloader__triggerEntrance` call (IPC version 21+). `caller` is the call site's
+/// return address; `dest_stage` is the destination stage name, NUL-padded.
+#[repr(C, packed(1))]
+#[derive(Copy, Clone, Debug, Default)]
+pub struct ApLastEntrance {
+    pub seq:           u32,
+    pub caller:        u64,
+    pub dest_stage:    [u8; 8],
+    pub dest_entrance: u32,
+    pub arg6:          u32,
+    pub arg7:          u32,
+}
+
 #[repr(C, packed)]
 #[derive(Copy, Clone, Debug)]
 pub struct ApIpcRoot {
@@ -520,6 +543,12 @@ pub struct ApIpcRoot {
 
     // Grass blade names (IPC version 17). Appended at the END.
     pub blade_names: ApBladeNames,
+
+    // Last triggerExit call (IPC version 20+). Appended at the END.
+    pub last_exit: ApLastExit,
+
+    // Last triggerEntrance call (IPC version 21+). Appended at the END.
+    pub last_entrance: ApLastEntrance,
 }
 
 impl Default for ApIpcRoot {
@@ -552,6 +581,8 @@ impl Default for ApIpcRoot {
             ext2_flags: ApExtFlags::default(),
             blade_flags: ApBladeFlags::default(),
             blade_names: ApBladeNames::default(),
+            last_exit: ApLastExit::default(),
+            last_entrance: ApLastEntrance::default(),
         }
     }
 }
@@ -589,7 +620,9 @@ pub mod offsets {
     pub const EXT2_FLAGS: usize = HINT_TEXT + size_of::<ApHintText>();
     pub const BLADE_FLAGS: usize = EXT2_FLAGS + size_of::<ApExtFlags>();
     pub const BLADE_NAMES: usize = BLADE_FLAGS + size_of::<ApBladeFlags>();
-    pub const TOTAL_SIZE: usize = BLADE_NAMES + size_of::<ApBladeNames>();
+    pub const LAST_EXIT: usize = BLADE_NAMES + size_of::<ApBladeNames>();
+    pub const LAST_ENTRANCE: usize = LAST_EXIT + size_of::<ApLastExit>();
+    pub const TOTAL_SIZE: usize = LAST_ENTRANCE + size_of::<ApLastEntrance>();
 
     pub fn item_buffer_slot(index: usize) -> usize {
         ITEM_BUFFER + index * size_of::<ArchipelagoItemSlot>()
@@ -780,7 +813,7 @@ mod tests {
         assert_eq!(offsets::EXT_FLAGS, 1095 + 4 * 1024 + 8 + 98 * AP_ITEM_TABLE_MAX + 10 + 2 + 44);
         assert_eq!(offsets::TELEPORT_REQUEST, 1095 + 4 * 1024 + 8 + 98 * AP_ITEM_TABLE_MAX + 10 + 2 + 44 + 128 + 24);
         assert_eq!(offsets::PLAYER_INFO, 1095 + 4 * 1024 + 8 + 98 * AP_ITEM_TABLE_MAX + 10 + 2 + 44 + 128 + 24 + 16);
-        assert_eq!(offsets::TOTAL_SIZE, 1095 + 4 * 1024 + 8 + 98 * AP_ITEM_TABLE_MAX + 10 + 2 + 44 + 128 + 24 + 16 + 52 + 580 + 128 + 7056 + 124936);
+        assert_eq!(offsets::TOTAL_SIZE, 1095 + 4 * 1024 + 8 + 98 * AP_ITEM_TABLE_MAX + 10 + 2 + 44 + 128 + 24 + 16 + 52 + 580 + 128 + 7056 + 124936 + 12 + 32);
         assert_eq!(size_of::<ApIpcRoot>(), offsets::TOTAL_SIZE);
     }
 
