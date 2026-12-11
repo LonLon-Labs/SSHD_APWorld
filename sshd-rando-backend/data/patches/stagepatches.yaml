@@ -850,6 +850,71 @@ F000: # Skyloft
       posy: 114
 
 F001r:
+  # Pots 1-5: move to layer 0. Pots 6-7 are duplicates of pots 4-5 (same spots) and are removed.
+  - name: Move Knight Academy pot 1 from layer 1 to layer 0
+    type: objmove
+    id: 0xFC75
+    hardcoded_id: 0xFC75
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 2 from layer 1 to layer 0
+    type: objmove
+    id: 0xFC76
+    hardcoded_id: 0xFC76
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 3 from layer 1 to layer 0
+    type: objmove
+    id: 0xFC77
+    hardcoded_id: 0xFC77
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 4 spot (FC78) from layer 1 to layer 0
+    type: objmove
+    id: 0xFC78
+    hardcoded_id: 0xFC78
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 4 second spot (FC78) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC78
+    hardcoded_id: 0xFFA2
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Knight Academy pot 5 (FC79) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC79
+    hardcoded_id: 0xFC79
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Remove Knight Academy pots 6-7 duplicates on layer 3
+    type: objdelete
+    ids:
+      - 0xFC81
+      - 0xFC82
+    layer: 3
+    room: 0
+    objtype: OBJ
+  - name: Remove Knight Academy pot 4/5 duplicates on layer 4
+    type: objdelete
+    ids:
+      - 0xFC78
+      - 0xFC79
+    layer: 4
+    room: 0
+    objtype: OBJ
   - name: Remove nighttime NPCs
     type: objdelete
     ids:
@@ -2077,6 +2142,30 @@ F103_1: # Flooded Great Tree
     objtype: OBJ
 
 F200: # Eldin Volcano
+  - name: Move F200 object 0xFC40 from layer 4 to layer 1
+    type: objmove
+    id: 0xFC40
+    hardcoded_id: 0xFC40
+    layer: 4
+    destlayer: 1
+    room: 1
+    objtype: OBJ
+  - name: Move F200 object 0xFC41 from layer 4 to layer 1
+    type: objmove
+    id: 0xFC41
+    hardcoded_id: 0xFC41
+    layer: 4
+    destlayer: 1
+    room: 1
+    objtype: OBJ
+  - name: Move F200 object 0xFC42 from layer 4 to layer 1
+    type: objmove
+    id: 0xFC42
+    hardcoded_id: 0xFC42
+    layer: 4
+    destlayer: 1
+    room: 1
+    objtype: OBJ
   # Removed all flags and default to layer 1
   - name: Layer override
     type: layeroverride
@@ -2689,6 +2778,30 @@ F200: # Eldin Volcano
       angley: 17000
 
 F201_1: # Inside volcano
+  - name: Move F201_1 object 0xFC34 from layer 4 to layer 2
+    type: objmove
+    id: 0xFC34
+    hardcoded_id: 0xFC34
+    layer: 4
+    destlayer: 2
+    room: 0
+    objtype: OBJ
+  - name: Move F201_1 object 0xFC35 from layer 4 to layer 2
+    type: objmove
+    id: 0xFC35
+    hardcoded_id: 0xFC35
+    layer: 4
+    destlayer: 2
+    room: 0
+    objtype: OBJ
+  - name: Move F201_1 object 0xFC36 from layer 4 to layer 2
+    type: objmove
+    id: 0xFC36
+    hardcoded_id: 0xFC36
+    layer: 4
+    destlayer: 2
+    room: 0
+    objtype: OBJ
   # Removed flags 48 (Lanayru pillar opened)
   # Change default layer to 2
   - name: Layer override
@@ -2747,6 +2860,31 @@ F201_1: # Inside volcano
       layer: 2
 
 F201_2: # Inside Volcano (Bokoblin Base)
+  - name: Remove F201_2 pot/object group on layer 0
+    type: objdelete
+    ids:
+      - 0xFC1A
+      - 0xFC1B
+      - 0xFC1C
+      - 0xFC1D
+      - 0xFC22
+      - 0xFC23
+      - 0xFC27
+      - 0xFC28
+      - 0xFC29
+      - 0xFC31
+      - 0xFC32
+    layer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move F201_2 object 0xFC19 from layer 0 to layer 4
+    type: objmove
+    id: 0xFC19
+    hardcoded_id: 0xFC19
+    layer: 0
+    destlayer: 4
+    room: 0
+    objtype: OBJ
   - name: Add ammo pot to Volcano Summit Bird Statue
     onlyif: ammo_availability == plentiful
     type: objadd
@@ -3527,6 +3665,15 @@ F300_3: # Fire Node
       sizez: 2
 
 F300_4: # Temple of Time
+  - name: Remove F300_4 pot/object group on layer 1
+    type: objdelete
+    ids:
+      - 0xFC9B
+      - 0xFC9C
+      - 0xFC9D
+    layer: 1
+    room: 0
+    objtype: OBJ
   # Removed all flags and default to layer 2
   - name: Layer override
     type: layeroverride
@@ -4122,6 +4269,127 @@ F302: # Lanayru Gorge
       name: ECactus
 
 F303: # Lanayru Caves
+  # Pots and barrels: move to layer 0 (keep IDs unless they clash; FFA0/FFA1 are new IDs)
+  - name: Move Lanayru Caves pot spot A1 (FC59) from layer 1 to layer 0
+    type: objmove
+    id: 0xFC59
+    hardcoded_id: 0xFC59
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot A2 (FC5A) from layer 1 to layer 0
+    type: objmove
+    id: 0xFC5A
+    hardcoded_id: 0xFC5A
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot A3 (FC5B) from layer 1 to layer 0
+    type: objmove
+    id: 0xFC5B
+    hardcoded_id: 0xFC5B
+    layer: 1
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B1 (FC5B) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5B
+    hardcoded_id: 0xFFA0
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B2 (FC5C) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5C
+    hardcoded_id: 0xFC5C
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B3 (FC5D) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5D
+    hardcoded_id: 0xFC5D
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B4 (FC5E) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5E
+    hardcoded_id: 0xFC5E
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B5 (FC5F) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC5F
+    hardcoded_id: 0xFC5F
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves pot spot B6 (FC60) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC60
+    hardcoded_id: 0xFC60
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves barrel 5 (FC59) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC59
+    hardcoded_id: 0xFFA1
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves barrel 6 (FC61) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC61
+    hardcoded_id: 0xFC61
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Move Lanayru Caves barrel 7 (FC62) from layer 2 to layer 0
+    type: objmove
+    id: 0xFC62
+    hardcoded_id: 0xFC62
+    layer: 2
+    destlayer: 0
+    room: 0
+    objtype: OBJ
+  - name: Remove Lanayru Caves duplicate pots/barrels on layer 3
+    type: objdelete
+    ids:
+      - 0xFC59
+      - 0xFC5A
+      - 0xFC5B
+    layer: 3
+    room: 0
+    objtype: OBJ
+  - name: Remove Lanayru Caves duplicate pots/barrels on layer 4
+    type: objdelete
+    ids:
+      - 0xFC5A
+      - 0xFC5B
+      - 0xFC5C
+      - 0xFC5D
+      - 0xFC5E
+      - 0xFC5F
+      - 0xFC59
+      - 0xFC60
+      - 0xFC61
+    layer: 4
+    room: 0
+    objtype: OBJ
   # Removed all flags and default to layer 0
   - name: Layer override
     type: layeroverride
@@ -5099,6 +5367,13 @@ D100: # Skyview Temple
       posy: -210
 
 B100: # Ghirahim 1 Boss Room
+  - name: Remove Skyview pot 9 on layer 5
+    type: objdelete
+    ids:
+      - 0xFC10
+    layer: 5
+    room: 0
+    objtype: OBJ
   # Removed flags 67 (Triple Stalfos Defeated), 206 (Obtained Water Dragon's Scale), and 5 (Beat Skyview Temple)
   - name: Layer override
     type: layeroverride
@@ -6006,6 +6281,47 @@ B300: # Moldarach Boss Room
         layer: 1
 
 D301: # Sandship A (main)
+  - name: Add Sandship Boss Room - Barrel 1 (0xFC00) at D301 room 9 layer 4
+    type: objadd
+    layer: 4
+    room: 9
+    objtype: OBJ
+    object:
+      params1: 0xFFFFFFF0
+      params2: 0xFFFFFFFF
+      posx: 610.0
+      posy: -1600.0
+      posz: -1101.0
+      anglex: 0
+      angley: 0
+      anglez: 0
+      hardcoded_id: 0xFC00
+      name: Barrel
+  - name: Add Sandship Boss Room - Barrel 2 (0xFC01) at D301 room 9 layer 4
+    type: objadd
+    layer: 4
+    room: 9
+    objtype: OBJ
+    object:
+      params1: 0xFFFFFFF0
+      params2: 0xFFFFFFFF
+      posx: 770.0
+      posy: -1600.0
+      posz: -1101.0
+      anglex: 0
+      angley: 0
+      anglez: 0
+      hardcoded_id: 0xFC01
+      name: Barrel
+  # Captain's Cabin pots 3-4 are duplicates of pots 1-2 (same spots) on layer 3
+  - name: Remove Captain's Cabin duplicate pots on layer 11
+    type: objdelete
+    ids:
+      - 0xFC1C
+      - 0xFC1D
+    layer: 11
+    room: 14
+    objtype: OBJ
   - name: Yeet Sandship Intro Cutscene 1
     type: objpatch
     index: 0
@@ -6188,6 +6504,23 @@ D301: # Sandship A (main)
       anglez: 933 # untriggerstoryflag, defeat tentalus
 
 D301_1: # Sandship B (escape)
+  - name: Remove Sandship boss room barrels 1-2 (moved to D301 room 9)
+    type: objdelete
+    ids:
+      - 0xFC00
+      - 0xFC01
+    layer: 0
+    room: 0
+    objtype: OBJ
+  - name: Remove Sandship boss room barrels 3-5 (break on ship tilt)
+    type: objdelete
+    ids:
+      - 0xFC02
+      - 0xFC03
+      - 0xFC04
+    layer: 0
+    room: 0
+    objtype: OBJ
   - name: Fi texts before tentalus
     type: objdelete
     ids:

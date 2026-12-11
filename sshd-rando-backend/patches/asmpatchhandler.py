@@ -10,6 +10,7 @@ from lz4.block import compress, decompress
 
 from constants.asmconstants import *
 from constants.itemconstants import (
+    ALL_BIRD_STATUE_UNLOCK_ITEMS,
     ITEM_ITEMFLAGS,
     ITEM_STORYFLAGS,
     ITEM_DUNGEONFLAGS,
@@ -46,7 +47,7 @@ from sslib.yaml import yaml_load, yaml_write
 # Only prints that start with "> " will be printed to the console on yuzu
 # This variable disables this functionality if desired (mainly just leftover
 # from when this would print *everything* to the console ^^')
-ASM_DEBUG_PRINT = False
+ASM_DEBUG_PRINT = True
 
 
 class ASMPatchHandler:
@@ -64,6 +65,16 @@ class ASMPatchHandler:
     def decompress(self, data: bytes, size: int) -> bytes:
         # Uses the lz4 decompression.
         return decompress(data, size)
+
+    # Packed (compressed) sizes of .text, .rodata and .data, from the NSO header.
+    # Use these instead of the gaps between segment offsets: when a segment shrinks,
+    # the gap keeps stale bytes that LZ4 rejects.
+    def get_packed_sizes(self, nso_bytes: bytes) -> tuple[int, int, int]:
+        return struct.unpack_from("<3I", nso_bytes, COMPRESSED_SEGMENT_NSO_OFFSET)
+
+    def read_packed(self, nso_bytes: bytes, header, packed_size: int) -> bytes:
+        start = header.get_file_offset()
+        return nso_bytes[start : start + packed_size]
 
     def get_segments(self, nso):
         size = SegmentHeader.SEGMENT_HEADER_SIZE
@@ -94,14 +105,11 @@ class ASMPatchHandler:
         nso = BytesIO(nso_path.read_bytes())
         text_header, rodata_header, data_header = self.get_segments(nso)
 
-        nso.seek(text_header.get_file_offset())
-        compressed_text = nso.read(
-            rodata_header.get_file_offset() - text_header.get_file_offset()
-        )
-        compressed_rodata = nso.read(
-            data_header.get_file_offset() - rodata_header.get_file_offset()
-        )
-        compressed_data = nso.read()
+        nso_bytes = nso.getvalue()
+        packed_sizes = self.get_packed_sizes(nso_bytes)
+        compressed_text = self.read_packed(nso_bytes, text_header, packed_sizes[0])
+        compressed_rodata = self.read_packed(nso_bytes, rodata_header, packed_sizes[1])
+        compressed_data = self.read_packed(nso_bytes, data_header, packed_sizes[2])
 
         # Decompress them.
         text_segment = BytesIO(
@@ -313,6 +321,18 @@ class ASMPatchHandler:
                 ASM_PATCHES_DIFFS_PATH / damage_multiplier_diff_file_path, world
             )
 
+            print_progress_text("Creating grass shuffle patches")
+            grass_shuffle_diff_file_path = temp_dir_name / "grass-shuffle-diff.yaml"
+            self.create_grass_shuffle_patch(grass_shuffle_diff_file_path, world)
+
+            print_progress_text("Creating bird statue unlock patch")
+            bird_statue_unlock_diff_file_path = (
+                temp_dir_name / "bird-statue-unlock-diff.yaml"
+            )
+            self.create_bird_statue_unlock_patch(
+                ASM_PATCHES_DIFFS_PATH / bird_statue_unlock_diff_file_path, world
+            )
+
             print_progress_text("Applying asm patches")
             self.patch_asm(
                 world,
@@ -374,6 +394,8 @@ class ASMPatchHandler:
                 extra_diffs_path=temp_dir_name,
             )
 
+        self.patch_grass_guards(world, onlyif_handler)
+
         asm_patching_end_time = time.process_time()
         print(
             f"Patching subsdk8.nso took {(asm_patching_end_time - start_subsdk8_patching_time)} seconds"
@@ -381,6 +403,75 @@ class ASMPatchHandler:
         print(
             f"Total asm patching took {(asm_patching_end_time - asm_patching_start_time)} seconds"
         )
+
+    # Grass sanity guards (subsdk8 .text). The stock check compares a masked grass node
+    # pointer against 0x08000000 (movz w11 #0x08000000 / cmp). That only matches the memory
+    # layout of emulators like Ryujinx, so on Lichii and hardware valid grass nodes are
+    # rejected and the grass list is dropped. The replacement compares the node pointer
+    # against its live anchor register instead. Both replacements are the ones from the
+    # working console build (build_console_test.py, split_module console_grass=True).
+    GRASS_GUARD_PATCHES = (
+        (
+            struct.pack("<3I", 0x92659D0A, 0x52A1000B, 0xEB0B015F),
+            struct.pack("<3I", 0x927DF12A, 0xCA0A010A, 0xF260895F),
+        ),
+        (
+            struct.pack("<3I", 0x92659D49, 0x52A1000B, 0xEB0B013F),
+            struct.pack("<3I", 0x927DF12B, 0xCA0B014B, 0xF260897F),
+        ),
+    )
+
+    def patch_grass_guards(self, world: World, onlyif_handler: ConditionalPatchHandler):
+        # Only matters when grass shuffle (blades) is on.
+        try:
+            if int(world.setting("grass_shuffle").value_index()) == 0:
+                return
+        except Exception:
+            return
+
+        nso_bytes = self.subsdk8_nso_path.read_bytes()
+        nso = BytesIO(nso_bytes)
+        text_header, _, _ = self.get_segments(nso)
+        packed_text_size = self.get_packed_sizes(nso_bytes)[0]
+        compressed_text = self.read_packed(nso_bytes, text_header, packed_text_size)
+        text = self.decompress(compressed_text, text_header.get_decompressed_size())
+
+        base = SUBSDK_NSO_OFFSETS.get_text_offset()
+        diffs: dict[int, list[int]] = {}
+
+        for original, replacement in self.GRASS_GUARD_PATCHES:
+            hits = []
+            start = 0
+            while (found := text.find(original, start)) != -1:
+                hits.append(found)
+                start = found + 1
+
+            if len(hits) == 1:
+                diffs[base + hits[0]] = list(replacement)
+            elif len(hits) == 0 and text.find(replacement) != -1:
+                print_progress_text("Grass guard already patched")
+            else:
+                print(
+                    f"[GRASS] WARNING: expected one grass guard, found {len(hits)}. "
+                    "Grass sanity will not work on Lichii/hardware for this build."
+                )
+                return
+
+        if not diffs:
+            return
+
+        print_progress_text("Patching grass sanity guards")
+        with tempfile.TemporaryDirectory() as temp_dir_name:
+            temp_dir_name = Path(temp_dir_name)
+            yaml_write(temp_dir_name / "grass-guard-diff.yaml", diffs)
+            self.patch_asm(
+                world,
+                onlyif_handler,
+                self.subsdk8_nso_path,
+                temp_dir_name,
+                self.subsdk8_nso_path,
+                SUBSDK_NSO_OFFSETS,
+            )
 
     def create_starting_entrance_patch(self, output_path: Path, world: World):
         try:
@@ -487,6 +578,7 @@ class ASMPatchHandler:
 
         # Set flags for random starting statues
         bird_statue_data = yaml_load(BIRD_STATUE_DATA_PATH)
+        bird_statue_unlock_flags: list[int] = []
         faron_starting_statue = world.get_entrance(
             "Faron Region Entrance -> Sealed Grounds Statue"
         ).connected_area.name
@@ -510,6 +602,20 @@ class ASMPatchHandler:
                     sceneflags[scene] = []
                 sceneflags[scene].append(flag)
 
+        # With "Bird Statues Need to be Unlocked", the landing map reads a separate
+        # unlock flag per statue (see create_bird_statue_unlock_patch). Only set the
+        # flags for the unlock items we actually start with (i.e. the ones chosen by
+        # "Start with a Bird Statue in Each Region"). No statue is forced open: the
+        # region's starting statue is not unlocked for free.
+        if world.setting("bird_statues_need_unlock") == "on":
+            unlock_item_names = list(ALL_BIRD_STATUE_UNLOCK_ITEMS)
+            unlocked_names: set[str] = set()
+            for item, count in world.starting_item_pool.items():
+                if count > 0 and item.name in unlock_item_names:
+                    unlocked_names.add(item.name)
+            bird_statue_unlock_flags = sorted(
+                unlock_item_names.index(name) for name in unlocked_names
+            )
         # Each section is delimited by 0xFFFF
         startflags_data = BytesIO()
 
@@ -525,6 +631,10 @@ class ASMPatchHandler:
                 startflags_data.write(
                     struct.pack("<BB", SCENE_NAME_TO_SCENE_INDEX[scene], flag)
                 )
+
+        # Bird Statue unlock flags live in scene 6's flag space
+        for flag in bird_statue_unlock_flags:
+            startflags_data.write(struct.pack("<BB", 6, flag))
 
         startflags_data.write(bytes.fromhex("FFFF"))
 
@@ -599,6 +709,13 @@ class ASMPatchHandler:
         skip_harp_playing = world.setting("skip_harp_playing").value_index()
         cutoff_game_over_music = world.setting("cutoff_game_over_music").value_index()
         archipelago_item_model = world.setting("archipelago_item_model").value_index()
+        goddess_chest_unlock = world.setting("goddess_chest_unlock")
+        if goddess_chest_unlock == "unlocked_after_goddess_sword":
+            goddess_chest_unlock_mode = 1
+        elif goddess_chest_unlock == "unlocked_from_start":
+            goddess_chest_unlock_mode = 2
+        else:
+            goddess_chest_unlock_mode = 0
 
         sky_keep_goal = world.get_dungeon("Sky Keep").goal_location
         if sky_keep_goal == None:
@@ -609,6 +726,44 @@ class ASMPatchHandler:
             sky_keep_beaten_sceneflag = 62
         elif sky_keep_goal.name.endswith("Farore"):
             sky_keep_beaten_sceneflag = 64
+
+        # Temple of Hylia door: when only 1 or 2 Triforce pieces are needed, the game opens the door
+        # itself (flag::handle_triforce_door_flag). 0 = nothing to do (vanilla all-3 or no requirement).
+        triforce_door_dynamic = 0
+        if world.setting("triforce_required") == "on":
+            try:
+                _door_pieces = world.setting("triforce_door_pieces").value_as_number()
+            except (TypeError, ValueError):
+                _door_pieces = 3
+            if _door_pieces in (1, 2):
+                triforce_door_dynamic = _door_pieces
+
+        # Teleport Trap duration (seconds, 0 = never return). Written into the
+        # repurposed padding byte at index 7 of RANDOMIZER_SETTINGS, which must match
+        # `teleport_trap_duration` in settings.rs. Clamped to the option's 0-60 range.
+        try:
+            _teleport_duration = world.setting("teleport_trap_duration").value_as_number()
+        except (TypeError, ValueError):
+            _teleport_duration = 0
+        _teleport_duration = max(0, min(60, _teleport_duration))
+
+        # Item textbox mode (RandomizerSettings.item_textbox_mode, byte 50 of
+        # RANDOMIZER_SETTINGS, see item.rs): 0 = Off, 1 = Rupees, 2 = All Filler Items,
+        # 3 = All Non-Important, 4 = All. The Archipelago backend defaults to
+        # All Filler Items unless the world provides an item_textbox_mode setting.
+        try:
+            _textbox_mode = int(world.setting("item_textbox_mode").value_index())
+        except Exception:
+            _textbox_mode = 2
+        _textbox_mode = max(0, min(4, _textbox_mode))
+
+        # Grass shuffle on/off (RandomizerSettings.grass_shuffle, byte 51 of RANDOMIZER_SETTINGS
+        # at 0x712E54B6F3, see item.rs grass_shuffle_on and grass.asm F/E). 0 = every grass hook
+        # takes the vanilla path.
+        try:
+            _grass_shuffle_flag = 1 if int(world.setting("grass_shuffle").value_index()) != 0 else 0
+        except Exception:
+            _grass_shuffle_flag = 0
 
         init_rw_globals_dict = {
             0x712E54B6BC: [
@@ -622,7 +777,17 @@ class ASMPatchHandler:
                 sky_keep_beaten_sceneflag,
                 cutoff_game_over_music,
                 archipelago_item_model,
-            ],  # RANDOMIZER_SETTINGS
+                goddess_chest_unlock_mode,
+                1 if world.setting("bird_statues_need_unlock") == "on" else 0,
+                triforce_door_dynamic,
+                _teleport_duration,
+            ]
+            + list(struct.pack("<Q", int(getattr(world, "ap_seed", 0) or 0) & 0xFFFFFFFFFFFFFFFF))
+            + list(
+                (str(getattr(world, "ap_slot_name", "") or "")[:16] + "\0" * 17)[:17]
+                .encode("utf-16-le")
+            )
+            + [_textbox_mode, _grass_shuffle_flag],  # RANDOMIZER_SETTINGS (+8: ap_seed u64, +16: ap_slot_name [u16; 17], +50: item_textbox_mode, +51: grass_shuffle)
             0x712E5FF020: [
                 0xFF,
                 0xFF,
@@ -673,6 +838,200 @@ class ASMPatchHandler:
             flags[2] & 0xFF, (flags[2] >> 8) & 0xFF,
         ]  # CREST_CUSTOM_FLAGS
 
+        # Silent realm "Collect all Tears Reward" custom flags (4 x u16, indexed S000,
+        # S100, S200, S300; 0x3FF = no flag). Read by
+        # archipelago_silent_realm_tear_fix in item.rs. Sits right after
+        # CREST_CUSTOM_FLAGS (see symbols.yaml).
+        trial_flags = getattr(self, "trial_reward_custom_flags", [0x3FF] * 4)
+        trial_flags = list(trial_flags) + [0x3FF] * (4 - len(trial_flags))
+        init_rw_globals_dict[SUBSDK_CREST_CUSTOM_FLAGS_OFFSET + 8] = [
+            byte
+            for trial_flag in trial_flags[:4]
+            for byte in (trial_flag & 0xFF, (trial_flag >> 8) & 0xFF)
+        ]  # TRIAL_REWARD_CUSTOM_FLAGS
+
+        # Decoupled Goddess Cubes: per-cube AP custom flag (u16, 0x3FF = none, so the
+        # game ignores the slot) and the item id handed out when the cube is struck.
+        # Padded to 32 entries each to match the GODDESS_CUBE_* statics.
+        cube_flags, cube_item_ids = getattr(
+            self, "goddess_cube_arrays", ([0x3FF] * 27, [0] * 27)
+        )
+        cube_flags = list(cube_flags) + [0x3FF] * (32 - len(cube_flags))
+        cube_item_ids = list(cube_item_ids) + [0] * (32 - len(cube_item_ids))
+        flag_bytes: list[int] = []
+        for cube_flag in cube_flags:
+            flag_bytes += [cube_flag & 0xFF, (cube_flag >> 8) & 0xFF]
+        # Addresses match GODDESS_CUBE_* in symbols.yaml. They sit next to
+        # RANDOMIZER_SETTINGS (a region these patches already write and the game
+        # already reads). The magic word is only written when at least one cube
+        # has an item, so the game ignores the tables on every other seed.
+        if any(cube_flag != 0x3FF for cube_flag in cube_flags):
+            init_rw_globals_dict[0x712E54B700] = list(b"CUBE")  # GODDESS_CUBE_MAGIC
+        init_rw_globals_dict[0x712E54B710] = flag_bytes  # GODDESS_CUBE_CUSTOM_FLAGS
+        init_rw_globals_dict[0x712E54B750] = [
+            byte
+            for item_id in cube_item_ids
+            for byte in (item_id & 0xFF, (item_id >> 8) & 0xFF)
+        ]  # GODDESS_CUBE_ITEM_IDS (32 x u16, little endian)
+
+        # Bird Statues Give Items: same layout as the Goddess Cube tables, placed right
+        # after them in the patcher-written config area (see symbols.yaml). The magic
+        # word is only written when at least one statue has an item.
+        statue_flags, statue_item_ids = getattr(
+            self, "bird_statue_arrays", ([0x3FF] * 26, [0] * 26)
+        )
+        statue_flags = list(statue_flags) + [0x3FF] * (32 - len(statue_flags))
+        # Mark each region's starting statue (bit 15). Its flag is preset at game
+        # start, so the game only gives its item once the player walks up to the
+        # statue instead of the moment they drop into the region. The statue data
+        # keys are in the same order as BIRD_STATUE_LOCATION_NAMES / item.rs.
+        bird_statue_names = list(yaml_load(BIRD_STATUE_DATA_PATH).keys())
+        for starting_entrance in (
+            "Faron Region Entrance -> Sealed Grounds Statue",
+            "Eldin Region Entrance -> Volcano Entrance Statue",
+            "Lanayru Region Entrance -> Lanayru Mine Entry Statue",
+        ):
+            starting_statue = world.get_entrance(starting_entrance).connected_area.name
+            if starting_statue in bird_statue_names:
+                statue_index = bird_statue_names.index(starting_statue)
+                if statue_flags[statue_index] != 0x3FF:
+                    statue_flags[statue_index] |= 0x8000  # BIRD_STATUE_STARTING_BIT
+        statue_item_ids = list(statue_item_ids) + [0] * (32 - len(statue_item_ids))
+        statue_flag_bytes: list[int] = []
+        for statue_flag in statue_flags:
+            statue_flag_bytes += [statue_flag & 0xFF, (statue_flag >> 8) & 0xFF]
+        if any(statue_flag != 0x3FF for statue_flag in statue_flags):
+            init_rw_globals_dict[0x712E54B790] = list(b"BIRD")  # BIRD_STATUE_MAGIC
+        init_rw_globals_dict[0x712E54B7A0] = statue_flag_bytes  # BIRD_STATUE_CUSTOM_FLAGS
+        init_rw_globals_dict[0x712E54B7E0] = [
+            byte
+            for item_id in statue_item_ids
+            for byte in (item_id & 0xFF, (item_id >> 8) & 0xFF)
+        ]  # BIRD_STATUE_ITEM_IDS (32 x u16, little endian)
+
+        # Pumpkin Shuffle: position-keyed table directly after the Bird Statue tables
+        # (PUMPKIN_TABLE_MAGIC / _COUNT / _ENTRIES in symbols.yaml, one contiguous
+        # block). The pumpkin actor's params are wiped at runtime, so the game finds
+        # each pumpkin's item by its X/Z position instead. Nothing is written (magic
+        # stays zero, so the game ignores it) when no pumpkin has an item.
+        pumpkin_entries = getattr(self, "pumpkin_entries", [])
+        if pumpkin_entries:
+            # Must match PUMPKIN_TABLE_MAX in item.rs / symbols.yaml (12 bytes each)
+            assert len(pumpkin_entries) <= 96, "Too many pumpkin table entries"
+            pumpkin_table = bytearray(b"PUMP")
+            pumpkin_table += struct.pack("<I", len(pumpkin_entries))
+            for px_bits, pz_bits, item_word, custom_flag in pumpkin_entries:
+                pumpkin_table += struct.pack(
+                    "<IIHH", px_bits, pz_bits, item_word, custom_flag
+                )
+            init_rw_globals_dict[0x712E54B820] = list(pumpkin_table)  # PUMPKIN_TABLE_*
+
+        # Big Pot Shuffle: same position-keyed layout as the pumpkin table, placed right
+        # after it (BIG_POT_TABLE_MAGIC 0x712E54BCB0 / _COUNT 0x712E54BCB4 / _ENTRIES
+        # 0x712E54BCB8 in symbols.yaml, one contiguous block). All big pots have
+        # identical params, so the game finds each pot's item by its X/Z position.
+        # Nothing is written (magic stays zero) when no big pot has an item.
+        big_pot_entries = getattr(self, "big_pot_entries", [])
+        if big_pot_entries:
+            # Must match BIG_POT_TABLE_MAX in item.rs / symbols.yaml (12 bytes each)
+            assert len(big_pot_entries) <= 16, "Too many big pot table entries"
+            big_pot_table = bytearray(b"BGPT")  # 0x54504742 little endian
+            big_pot_table += struct.pack("<I", len(big_pot_entries))
+            for px_bits, pz_bits, item_word, custom_flag in big_pot_entries:
+                big_pot_table += struct.pack(
+                    "<IIHH", px_bits, pz_bits, item_word, custom_flag
+                )
+            init_rw_globals_dict[0x712E54BCB0] = list(big_pot_table)  # BIG_POT_TABLE_*
+
+        # Barrel Shuffle: same position-keyed layout as the pumpkin table, at
+        # BARREL_TABLE_MAGIC 0x712E54E000 / _COUNT 0x712E54E004 / _ENTRIES 0x712E54E008
+        # in symbols.yaml (after RANDOM_MUSIC_DATA; the gap after the big pot table is
+        # too small). Barrel params are unusable, so the game finds each barrel's item
+        # by its X/Z position. Nothing is written (magic stays zero) when no barrel has
+        # an item.
+        barrel_entries = getattr(self, "barrel_entries", [])
+        if barrel_entries:
+            # Must match BARREL_TABLE_MAX in item.rs / symbols.yaml (12 bytes each)
+            assert len(barrel_entries) <= 192, "Too many barrel table entries"
+            barrel_table = bytearray(b"RBRL")  # 0x4C524252 little endian
+            barrel_table += struct.pack("<I", len(barrel_entries))
+            for px_bits, pz_bits, item_word, custom_flag in barrel_entries:
+                barrel_table += struct.pack(
+                    "<IIHH", px_bits, pz_bits, item_word, custom_flag
+                )
+            init_rw_globals_dict[0x712E54E000] = list(barrel_table)  # BARREL_TABLE_*
+
+        # Small tree (Bamboo) Shuffle: same position-keyed layout, directly after the
+        # barrel table (BAMBOO_TABLE_MAGIC 0x712E54E910 / _COUNT 0x712E54E914 /
+        # _ENTRIES 0x712E54E918 in symbols.yaml). Nothing is written (magic stays zero)
+        # when no tree has an item.
+        bamboo_entries = getattr(self, "bamboo_entries", [])
+        print(f"[BAMB] writing tree table: {len(bamboo_entries)} entries")
+        if bamboo_entries:
+            # Must match BAMBOO_TABLE_MAX in item.rs / symbols.yaml (12 bytes each)
+            assert len(bamboo_entries) <= 96, "Too many tree table entries"
+            bamboo_table = bytearray(b"BAMB")  # 0x424D4142 little endian
+            bamboo_table += struct.pack("<I", len(bamboo_entries))
+            for px_bits, pz_bits, item_word, custom_flag in bamboo_entries:
+                bamboo_table += struct.pack(
+                    "<IIHH", px_bits, pz_bits, item_word, custom_flag
+                )
+            init_rw_globals_dict[0x712E54E910] = list(bamboo_table)  # BAMBOO_TABLE_*
+
+        # Sign (KanbanS) Shuffle: same position-keyed layout, directly after the bamboo table
+        # (SIGN_TABLE_MAGIC 0x712E54EDA0 / _COUNT 0x712E54EDA4 / _ENTRIES 0x712E54EDA8 in
+        # symbols.yaml). Nothing is written (magic stays zero) when no sign has an item.
+        sign_entries = getattr(self, "sign_entries", [])
+        print(f"[SIGN] writing sign table: {len(sign_entries)} entries")
+        if sign_entries:
+            # Must match SIGN_TABLE_MAX in item.rs / symbols.yaml (12 bytes each)
+            assert len(sign_entries) <= 96, "Too many sign table entries"
+            sign_table = bytearray(b"SIGN")  # 0x4E474953 little endian
+            sign_table += struct.pack("<I", len(sign_entries))
+            for px_bits, pz_bits, item_word, custom_flag in sign_entries:
+                sign_table += struct.pack(
+                    "<IIHH", px_bits, pz_bits, item_word, custom_flag
+                )
+            init_rw_globals_dict[0x712E54EDA0] = list(sign_table)  # SIGN_TABLE_*
+
+        # Freestanding Item shuffle: stage name + position keyed table at
+        # FREESTANDING_TABLE_MAGIC / _COUNT / _ENTRIES (symbols.yaml). Each entry is 20 bytes:
+        # stage name (8, zero padded), X bits, Z bits, item word, flag. Nothing is written
+        # (magic stays zero) when no freestanding item has an AP check.
+        freestanding_entries = getattr(self, "freestanding_entries", [])
+        if freestanding_entries:
+            # 512 = FREESTANDING_TABLE_MAX in stagepatchhandler.py (24-byte entries)
+            assert len(freestanding_entries) <= 512, "Too many freestanding table entries"
+            freestanding_table = bytearray(b"FSTD")  # 0x44545346 little endian
+            freestanding_table += struct.pack("<I", len(freestanding_entries))
+            for stage_bytes, room, layer, px_bits, pz_bits, item_word, flag in freestanding_entries:
+                freestanding_table += struct.pack(
+                    "<8sBBHIIHH", stage_bytes, room, layer, 0, px_bits, pz_bits, item_word, flag
+                )
+            init_rw_globals_dict[0x712E54F240] = list(freestanding_table)  # FREESTANDING_TABLE_*
+
+        # Pot shuffle: position keyed table at POT_TABLE_MAGIC / _COUNT / _ENTRIES. Entries
+        # are 12 bytes, same layout as the pumpkin table. Nothing is written when no pot has
+        # an AP check (magic stays zero, so the game keeps the vanilla drop).
+        pot_entries = getattr(self, "pot_entries", [])
+        if pot_entries:
+            assert len(pot_entries) <= 512, "Too many pot table entries"
+            pot_table = bytearray(b"POTS")  # 0x53544F50 little endian
+            pot_table += struct.pack("<I", len(pot_entries))
+            for stage_bytes, room, layer, px_bits, pz_bits, item_word, custom_flag in pot_entries:
+                pot_table += struct.pack(
+                    "<8sBBHIIHH", stage_bytes, room, layer, 0, px_bits, pz_bits, item_word, custom_flag
+                )
+            init_rw_globals_dict[0x712E553000] = list(pot_table)  # POT_TABLE_*
+
+        # Grass blade importance bitmap at BLADE_IMPORTANT_MAGIC / _BITS. Written only when at
+        # least one blade placeholder is important; without it the game treats every blade's
+        # placeholder as filler-free (progression class) for the mode (see blade_is_important).
+        blade_bits = getattr(self, "blade_important_bits", None)
+        if blade_bits is not None and any(blade_bits):
+            init_rw_globals_dict[0x712E557000] = list(b"BLDI")  # BLADE_IMPORTANT_MAGIC
+            init_rw_globals_dict[0x712E557004] = list(bytes(blade_bits))  # BLADE_IMPORTANT_BITS
+
         # Apply additional symbol initializers provided by stage patch setup.
         global_symbol_values: dict[str, int] = getattr(self, "global_symbol_values", {})
         if "EXTRA_DEMISE_COUNT" in global_symbol_values:
@@ -684,6 +1043,36 @@ class ASMPatchHandler:
 
         # Write the global variables binary to a non-temp file.
         # yaml_write(Path("./test-global-variables.yaml"), init_globals_dict)
+
+    def create_grass_shuffle_patch(self, output_path: Path, world: World):
+        # Grass shuffle code/data changes that used to live in grass.asm. Both are written
+        # only when grass shuffle is on, so with it off the game keeps its vanilla bytes:
+        #  - E: NOP the checkForHit drop gate (runtime 0x7100e7e178, tbnz w8, #1), so every
+        #    cut reaches the drop call (the Rust hook decides what it drops).
+        #  - F: the grass kind blade pool sizes (u16 at +0x24 of each 0x28-byte record, 5 kinds,
+        #    table at runtime 0x71016825A0) raised to 512. Blade patches need more slots.
+        try:
+            grass_shuffle_on = int(world.setting("grass_shuffle").value_index()) != 0
+        except Exception:
+            grass_shuffle_on = False
+
+        grass_shuffle_dict: dict[int, list[int]] = {}
+
+        if grass_shuffle_on:
+            # nop (d503201f, little endian)
+            grass_shuffle_dict[0x7100E7E178] = [0x1F, 0x20, 0x03, 0xD5]
+
+            grass_kind_table = 0x71016825A0
+            grass_kind_count = 5
+            grass_kind_stride = 0x28
+            grass_kind_pool_offset = 0x24
+            grass_pool_slots = 512  # 0x0200, little endian
+            for kind in range(grass_kind_count):
+                grass_shuffle_dict[
+                    grass_kind_table + kind * grass_kind_stride + grass_kind_pool_offset
+                ] = [grass_pool_slots & 0xFF, (grass_pool_slots >> 8) & 0xFF]
+
+        yaml_write(output_path, grass_shuffle_dict)
 
     def create_damage_multiplier_patch(self, output_path: Path, world: World):
         multiplier = world.setting("damage_multiplier").value_as_number()
@@ -701,6 +1090,93 @@ class ASMPatchHandler:
         }
 
         yaml_write(output_path, damage_multiplier_dict)
+
+    # Bird Statue landing map condition tables (rodata, addresses in the same
+    # address space as the .offset values in the asm patches). Each table holds
+    # `count` first-half entries (the flag set when the statue is visited) followed
+    # by `count` second-half entries (the "HD progression" flag). Entries are
+    # 8 bytes: u32 type (0 = scene flag, 1 = story flag) then the value, which is
+    # (u16 scene, u16 flag) for scene flags and the flag number for story flags.
+    # The landing map shows a statue if either half's flag is set.
+    #
+    # Every surface statue has an unlock item, including the region entrance
+    # statues (Sealed Grounds, Volcano Entrance, Lanayru Mine Entry). Only the two
+    # inner Eldin statues (slots 4 and 5) are included too. Values are each statue's table index.
+    BIRD_STATUE_MAP_TABLES = (
+        (
+            0x71013A2434,  # Faron
+            10,
+            {
+                "Behind the Temple Statue": 0,
+                "Faron Woods Entry Statue": 1,
+                "In the Woods Statue": 2,
+                "Viewing Platform Statue": 3,
+                "The Great Tree Statue": 4,
+                "Forest Temple Statue": 5,
+                "Deep Woods Statue": 6,
+                "Lake Floria Statue": 7,
+                "Floria Waterfall Statue": 8,
+                "Sealed Grounds Statue": 9,
+            },
+        ),
+        (
+            0x71013A24D4,  # Eldin
+            6,
+            {
+                "Volcano Entrance Statue": 0,
+                "Volcano East Statue": 1,
+                "Volcano Ascent Statue": 2,
+                "Temple Entrance Statue": 3,
+                "Inside the Volcano Statue": 4,
+                "Inside Fire Sanctuary Statue": 5,
+            },
+        ),
+        (
+            0x71013A2534,  # Lanayru
+            12,
+            {
+                "Lanayru Mine Entry Statue": 0,
+                "Desert Entrance Statue": 1,
+                "West Desert Statue": 2,
+                "North Desert Statue": 3,
+                "Stone Cache Statue": 4,
+                "Desert Gorge Statue": 5,
+                "Temple of Time Statue": 6,
+                "Ancient Harbour Statue": 7,
+                "Skipper's Retreat Statue": 8,
+                "Shipyard Statue": 9,
+                "Pirate Stronghold Statue": 10,
+                "Lanayru Gorge Statue": 11,
+            },
+        ),
+    )
+
+    def create_bird_statue_unlock_patch(self, output_path: Path, world: World):
+        # Only needed when statues have to be unlocked. Point each gated statue's
+        # landing map condition at its own unlock flag (scene 6, flag = the item's
+        # index in ALL_BIRD_STATUE_UNLOCK_ITEMS, which the item sets when it is
+        # collected) and disable its "HD progression" flag so nothing else can
+        # make it droppable. Touching a statue then only lets you fly up from it.
+        if world.setting("bird_statues_need_unlock") != "on":
+            return
+
+        unlock_item_names = list(ALL_BIRD_STATUE_UNLOCK_ITEMS)
+        patch: dict[int, list[int]] = {}
+
+        for table_address, count, statues in self.BIRD_STATUE_MAP_TABLES:
+            for statue_area, index in statues.items():
+                flag = unlock_item_names.index(f"{statue_area} Unlock")
+
+                # First half: type 0 (scene flag), scene 6, unlock flag
+                patch[table_address + index * 8] = list(
+                    struct.pack("<IHH", 0, 6, flag)
+                )
+                # Second half: type 1 (story flag) with the invalid flag 0xFFFF
+                patch[table_address + (index + count) * 8] = list(
+                    struct.pack("<II", 1, 0xFFFF)
+                )
+
+        yaml_write(output_path, patch)
 
     def add_shop_data(
         self,

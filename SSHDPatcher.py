@@ -96,8 +96,41 @@ def _find_extract_path() -> Path:
         return Path.home() / ".local" / "share" / "Archipelago" / "sshd_extract"
 
 
+_SETTINGS_FILE_NAME = "sshd_patcher_settings.json"
+
+
+def _settings_path() -> Path:
+    """Return the JSON file where the patcher remembers user settings."""
+    if sys.platform == "win32":
+        base = Path(os.environ.get("APPDATA", str(Path.home()))) / "Archipelago"
+    else:
+        base = Path.home() / ".config" / "Archipelago"
+    return base / _SETTINGS_FILE_NAME
+
+
+def _load_saved_extract_path() -> Optional[str]:
+    """Return the ROM extract path saved by a previous run, or None."""
+    try:
+        with open(_settings_path(), "r", encoding="utf-8") as f:
+            value = json.load(f).get("extract_path")
+        return value if isinstance(value, str) and value else None
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def _save_extract_path(path: Path) -> None:
+    """Remember the ROM extract path so it is pre-filled next time."""
+    try:
+        settings = _settings_path()
+        settings.parent.mkdir(parents=True, exist_ok=True)
+        with open(settings, "w", encoding="utf-8") as f:
+            json.dump({"extract_path": str(path)}, f, indent=2)
+    except OSError as e:
+        print(f"[Patcher] Warning: could not save settings: {e}")
+
+
 _GAME_ID = "01002da013484000"
-_ALL_EMULATORS = ["Ryujinx", "yuzu", "suyu", "sudachi", "eden"]
+_ALL_EMULATORS = ["Ryujinx", "yuzu", "suyu", "sudachi", "eden", "lichii"]
 
 
 def _emulator_mod_path(emulator: str) -> Optional[Path]:
@@ -111,6 +144,7 @@ def _emulator_mod_path(emulator: str) -> Optional[Path]:
             "suyu": ".local/share/suyu",
             "sudachi": ".local/share/sudachi",
             "eden": ".local/share/eden",
+            "lichii": ".local/share/lichii",
         }
         dir_name = linux_dirs.get(emulator)
         if dir_name is None:
@@ -217,6 +251,7 @@ def generate_patches(
     patcher_data: dict,
     extract_path: Path,
     output_dir: Path,
+    other_mods_path: Optional[Path] = None,
 ) -> Tuple[Optional[Path], Optional[Path]]:
     """
     Generate romfs/exefs mod files from patcher_data + user's ROM extract.
@@ -225,6 +260,8 @@ def generate_patches(
         patcher_data: Dict loaded from patcher_data.json inside .apsshd
         extract_path: Path to the extracted SSHD ROM (contains romfs/ and exefs/)
         output_dir: Temporary directory for generation output
+        other_mods_path: Optional folder containing the mods listed in the YAML's
+            other_mods. Overrides the YAML's other_mods_path when given.
 
     Returns:
         (romfs_path, exefs_path) on success, or (None, None) on failure.
@@ -241,6 +278,14 @@ def generate_patches(
     os.environ["SSHD_AP_EXTRACT_PATH"] = str(extract_path.resolve())
     os.environ["SSHD_AP_USERDATA_PATH"] = str(extract_path.resolve().parent)
 
+    # Other mods: point the backend at the folder holding the mods the YAML asked for.
+    # (Must happen before filepathconstants is reloaded below.)
+    from SSHDRWrapper import configure_other_mods_environment
+    _mods_settings = dict(patcher_data.get("ap_settings", {}))
+    if other_mods_path is not None:
+        _mods_settings["other_mods_path"] = str(other_mods_path)
+    configure_other_mods_environment(_mods_settings, extract_path)
+
     # Force reload filepathconstants if already imported so new env vars apply
     import importlib
     if "filepathconstants" in sys.modules:
@@ -253,8 +298,10 @@ def generate_patches(
         create_sshd_rando_config,
         overlay_multiworld_items,
         inject_custom_flags_into_world,
+        sync_other_mods_constants,
     )
     _initialize_sshd_rando()
+    sync_other_mods_constants()
 
     from logic.generate import generate
     from logic.config import write_config_to_file
@@ -309,6 +356,23 @@ def generate_patches(
         raise RuntimeError("sshd-rando generation returned None world")
     world.config.output_dir = output_dir
 
+    # Seed + slot name stored in new save files and shown on file select
+    if patcher_data.get("ap_seed") is not None:
+        world.ap_seed = int(patcher_data["ap_seed"])
+    elif patcher_data.get("seed") is not None:
+        world.ap_seed = int(patcher_data["seed"])
+    world.ap_slot_name = patcher_data.get("ap_slot_name", "")
+
+    # Fi's text tells the player the dungeon goal count (None = goal disabled)
+    world.ap_dungeon_goal_count = patcher_data.get("ap_dungeon_goal_count")
+
+    # Sync required-dungeon flags so Fi's text matches AP's selection
+    ap_required = patcher_data.get("ap_required_dungeons")
+    if ap_required is not None:
+        for name, dun in world.dungeons.items():
+            dun.required = name in ap_required
+        print(f"[Patcher] Synced required dungeons to AP selection: {ap_required}")
+
     # ---- Overlay multiworld items ----
     item_mapping = patcher_data.get("multiworld_item_mapping", {})
     if item_mapping:
@@ -348,6 +412,22 @@ def generate_patches(
 
     # ---- Apply patches (requires ROM) ----
     print("[Patcher] Applying ROM patches (this reads from your ROM extract)...")
+
+    # Load custom Archipelago item model OARCs into cache before patching.
+    # Without this, the stage patcher references ArchipelagoItem(.arc/2.arc)
+    # but the files are missing from cache/oarc, so every Archipelago item
+    # falls back to the green rupee model when a custom model is selected.
+    try:
+        from rando.ArcPatcher import patch_archipelago_item_oarc
+        assets_dir_item = _CURRENT_DIR / "assets"
+        model_setting = ap_settings.get("archipelago_item_model", "archipelago_logo")
+        if isinstance(model_setting, int):
+            model_setting = {0: "letter", 1: "archipelago_logo", 2: "unofficial_archipelago_logo"}.get(
+                model_setting, "archipelago_logo"
+            )
+        patch_archipelago_item_oarc(None, assets_dir_item, model_setting)
+    except Exception as _item_e:
+        print(f"[Patcher] Warning: Could not load Archipelago item OARCs: {_item_e}")
 
     # Load key ring and skeleton key OARCs into cache before patching
     try:
@@ -617,7 +697,7 @@ def _run_gui(initial_patch_file: Optional[str] = None):
     from PyQt6.QtWidgets import (
         QApplication, QWidget, QVBoxLayout, QHBoxLayout,
         QLabel, QLineEdit, QPushButton, QTextEdit, QProgressBar,
-        QFileDialog, QFrame, QSizePolicy, QComboBox,
+        QFileDialog, QFrame, QSizePolicy, QComboBox, QCheckBox,
     )
     from PyQt6.QtGui import QFont, QTextCursor, QColor, QPalette, QIcon
 
@@ -627,11 +707,13 @@ def _run_gui(initial_patch_file: Optional[str] = None):
         info = pyqtSignal(str, str)  # text, color
         finished_signal = pyqtSignal()
 
-        def __init__(self, patch_path: Path, extract_path: Path, emulator: str = "all"):
+        def __init__(self, patch_path: Path, extract_path: Path, emulator: str = "all",
+                     force_regen: bool = False):
             super().__init__()
             self._patch_path = patch_path
             self._extract_path = extract_path
             self._emulator = emulator
+            self._force_regen = force_regen
 
         def run(self):
             try:
@@ -646,7 +728,7 @@ def _run_gui(initial_patch_file: Optional[str] = None):
                     has_romfs = any(n.startswith("romfs/") for n in zf.namelist())
                     has_exefs = any(n.startswith("exefs/") for n in zf.namelist())
 
-                if has_existing and has_romfs and has_exefs:
+                if has_existing and has_romfs and has_exefs and not self._force_regen:
                     self.log.emit("\nThis .apsshd already contains ROM patches.")
                     self.log.emit("Installing existing patches...")
                     self.progress.emit(50)
@@ -802,7 +884,7 @@ def _run_gui(initial_patch_file: Optional[str] = None):
             lbl2 = QLabel("ROM extract:")
             lbl2.setProperty("class", "FieldLabel")
             row2.addWidget(lbl2)
-            self.extract_input = QLineEdit(str(_find_extract_path()))
+            self.extract_input = QLineEdit(_load_saved_extract_path() or str(_find_extract_path()))
             self.extract_input.setPlaceholderText("Path to sshd_extract folder")
             row2.addWidget(self.extract_input, stretch=1)
             browse_ext = QPushButton("Browse")
@@ -826,6 +908,15 @@ def _run_gui(initial_patch_file: Optional[str] = None):
                 self.emulator_combo.addItem(emu, emu)
             row3.addWidget(self.emulator_combo, stretch=1)
             layout.addLayout(row3)
+
+            layout.addSpacing(8)
+
+            # ── Regenerate checkbox (only for patches with bundled romfs/exefs) ──
+            self.regen_check = QCheckBox("Regenerate Mod (Use This If You Are Updating)")
+            self.regen_check.setCursor(Qt.CursorShape.PointingHandCursor)
+            self.regen_check.setStyleSheet("color: #b0c4de; font-size: 12px; padding: 2px 0;")
+            self.regen_check.setVisible(False)
+            layout.addWidget(self.regen_check)
 
             layout.addSpacing(12)
 
@@ -874,6 +965,7 @@ def _run_gui(initial_patch_file: Optional[str] = None):
             layout.addWidget(self.patch_btn)
 
             # Load info if file was passed
+            self._update_regen_visibility()
             if initial_file:
                 self._load_patch_info()
 
@@ -895,10 +987,28 @@ def _run_gui(initial_patch_file: Optional[str] = None):
             )
             if path:
                 self.extract_input.setText(path)
+                _save_extract_path(Path(path))
 
         def _on_patch_changed(self, text):
+            self._update_regen_visibility()
             if text.strip():
                 self._load_patch_info()
+
+        def _update_regen_visibility(self):
+            """Show the regen checkbox only when the patch bundles romfs and exefs."""
+            p = Path(self.patch_input.text().strip())
+            bundled = False
+            if p.suffix == ".apsshd" and p.is_file():
+                try:
+                    with zipfile.ZipFile(p, "r") as zf:
+                        names = zf.namelist()
+                    bundled = (any(n.startswith("romfs/") for n in names)
+                               and any(n.startswith("exefs/") for n in names))
+                except (OSError, zipfile.BadZipFile):
+                    bundled = False
+            self.regen_check.setVisible(bundled)
+            if not bundled:
+                self.regen_check.setChecked(False)
 
         def _load_patch_info(self):
             path_str = self.patch_input.text().strip()
@@ -950,13 +1060,17 @@ def _run_gui(initial_patch_file: Optional[str] = None):
             if not extract_path or not Path(extract_path).exists():
                 self._set_info("ROM extract path not found", "#ee0000")
                 return
+            _save_extract_path(Path(extract_path))
 
             self.patch_btn.setEnabled(False)
             self.log_output.clear()
             self.progress.setValue(0)
             self._set_info("Patching...", "#6d8be8")
 
-            self._worker = PatchWorker(Path(patch_path), Path(extract_path), self.emulator_combo.currentData())
+            self._worker = PatchWorker(
+                Path(patch_path), Path(extract_path), self.emulator_combo.currentData(),
+                force_regen=self.regen_check.isChecked(),
+            )
             self._worker.log.connect(self._append_log)
             self._worker.progress.connect(self.progress.setValue)
             self._worker.info.connect(self._set_info)
@@ -1023,6 +1137,12 @@ def main():
         help="Create a new .apsshd with ROM patches included (for sharing with others).",
     )
     parser.add_argument(
+        "--other-mods-path",
+        help="Folder containing the mods listed in the YAML's other_mods. "
+             "Defaults to the YAML's other_mods_path, then <extract parent>/other_mods.",
+        default=None,
+    )
+    parser.add_argument(
         "--nogui",
         action="store_true",
         help="Run in CLI mode without the GUI.",
@@ -1085,7 +1205,10 @@ def main():
     temp_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        romfs_path, exefs_path = generate_patches(patcher_data, extract_path, temp_dir)
+        romfs_path, exefs_path = generate_patches(
+            patcher_data, extract_path, temp_dir,
+            other_mods_path=Path(args.other_mods_path) if args.other_mods_path else None,
+        )
 
         if romfs_path is None or exefs_path is None:
             print("\nERROR: Patch generation failed.")

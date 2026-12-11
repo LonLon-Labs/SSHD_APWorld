@@ -2,6 +2,7 @@ from collections import Counter, OrderedDict
 import yaml
 import random
 import logging
+import re
 from filepathconstants import SETTINGS_LIST_PATH
 
 from gui.dialogs.dialog_header import print_progress_text
@@ -158,6 +159,28 @@ class SettingGet:
     def value_as_number(self):
         return int(self.setting.value)
 
+    def keeps_locks_despite_removed(self) -> bool:
+        """
+        True when this is a key-lock setting (small_keys / lanayru_caves_keys)
+        set to "removed" while Key Rings or the Skeleton Key are in the pool.
+
+        "Removed" normally means "the locks start opened". But when Key Rings or
+        the Skeleton Key are enabled, those items are what open the doors, so the
+        doors have to stay locked. Everything that decides whether a lock starts
+        opened (== comparisons here, and the setting comparisons inside logic /
+        startflags / patch conditions) must go through this check.
+        """
+        if self.setting_name not in ("small_keys", "lanayru_caves_keys"):
+            return False
+        if self.setting.value != "removed":
+            return False
+
+        key_rings = self.settings_map.get("key_rings_in_pool")
+        skeleton = self.settings_map.get("skeleton_key_in_pool")
+        key_rings_on = key_rings is not None and key_rings.value == "on"
+        skeleton_on = skeleton is not None and skeleton.value == "on"
+        return key_rings_on or skeleton_on
+
     def __eq__(self, value_: str) -> bool:
         if value_ not in self.setting.info.options:
             raise SettingInfoError(
@@ -165,24 +188,10 @@ class SettingGet:
             )
 
         # Keep key doors locked when key rings or skeleton key are active,
-        # even if Small Keys In The Pool is set to removed.
-        if self.setting_name == "small_keys" and value_ == "removed":
-            key_rings = self.settings_map.get("key_rings_in_pool")
-            skeleton = self.settings_map.get("skeleton_key_in_pool")
-            key_rings_on = key_rings is not None and key_rings.value == "on"
-            skeleton_on = skeleton is not None and skeleton.value == "on"
-            if key_rings_on or skeleton_on:
-                return False
-
-        # Lanayru Caves locks should stay locked when key rings or skeleton key
-        # are active; those items control access instead of auto-unlocking.
-        if self.setting_name == "lanayru_caves_keys" and value_ == "removed":
-            key_rings = self.settings_map.get("key_rings_in_pool")
-            skeleton = self.settings_map.get("skeleton_key_in_pool")
-            key_rings_on = key_rings is not None and key_rings.value == "on"
-            skeleton_on = skeleton is not None and skeleton.value == "on"
-            if key_rings_on or skeleton_on:
-                return False
+        # even if the setting is "removed" (those items control access instead
+        # of the locks auto-unlocking).
+        if value_ == "removed" and self.keeps_locks_despite_removed():
+            return False
 
         return self.setting.value == value_
 
@@ -231,7 +240,7 @@ def get_all_settings_info() -> dict[str, SettingInfo]:
                 pretty_options = []
                 for pretty_option in setting_node["pretty_options"]:
                     # If a range is being specified, add everything in the range
-                    if "-" in pretty_option:
+                    if re.fullmatch(r"\d+-\d+", pretty_option.strip()):
                         lower_bound, upper_bound = [
                             int(bound) for bound in pretty_option.split("-")
                         ]
@@ -249,7 +258,7 @@ def get_all_settings_info() -> dict[str, SettingInfo]:
                         option_names = option_name.split("/")
                         for op in option_names:
                             # If a range is being specified, add everything in the range
-                            if "-" in op:
+                            if re.fullmatch(r"\d+-\d+", op.strip()):
                                 lower_bound, upper_bound = [
                                     int(bound) for bound in op.split("-")
                                 ]
