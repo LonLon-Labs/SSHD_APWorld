@@ -736,6 +736,7 @@ class SSHDWorld(World):
         "logic_stuttersprint": ("logic_stuttersprint", "toggle", None),
         "logic_precise_beetle": ("logic_precise_beetle", "toggle", None),
         "logic_bomb_throws": ("logic_bomb_throws", "toggle", None),
+        "logic_precise_falls": ("logic_precise_falls", "toggle", None),
         "logic_faron_woods_with_groosenator": ("logic_faron_woods_with_groosenator", "toggle", None),
         "logic_itemless_first_timeshift_stone": ("logic_itemless_first_timeshift_stone", "toggle", None),
         "logic_stamina_potion_through_sink_sand": ("logic_stamina_potion_through_sink_sand", "toggle", None),
@@ -2874,40 +2875,43 @@ class SSHDWorld(World):
                       f"from progression to filler")
 
         def _apply_barren_exclusions(candidate_locations: list, label: str) -> None:
-            filler_capacity = sum(
-                1 for item in self.multiworld.itempool
-                if item.player == self.player and item.classification in (IC.filler, IC.trap)
-            )
-            selected_locations = list(candidate_locations)
-            if len(selected_locations) > filler_capacity:
-                self.random.shuffle(selected_locations)
-                selected_locations = selected_locations[:filler_capacity]
-                print(f"[__init__.py] pre_fill: Limiting EXCLUDED locations for {label} to "
-                      f"{filler_capacity}/{len(candidate_locations)} due to filler capacity")
+            """Make every location in an unrequired (barren) dungeon filler-only.
 
-            for loc in selected_locations:
+            Each location is locked with a filler item taken from the pool, so the
+            whole dungeon is filler from start to finish, not just up to the first
+            key. Any location left over because the pool ran out of filler is marked
+            EXCLUDED as a fallback, which still blocks progression items.
+            """
+            selected_locations = list(candidate_locations)
+            self.random.shuffle(selected_locations)
+
+            filler_pool = [
+                item for item in self.multiworld.itempool
+                if item.player == self.player and item.classification == IC.filler
+            ]
+            self.random.shuffle(filler_pool)
+
+            placed_count = min(len(selected_locations), len(filler_pool))
+            used_item_ids = set()
+            for loc, item in zip(selected_locations[:placed_count], filler_pool[:placed_count]):
+                loc.place_locked_item(item)
+                used_item_ids.add(id(item))
+
+            if used_item_ids:
+                self.multiworld.itempool = [
+                    item for item in self.multiworld.itempool
+                    if id(item) not in used_item_ids
+                ]
+
+            remaining = selected_locations[placed_count:]
+            for loc in remaining:
                 loc.progress_type = LocationProgressType.EXCLUDED
 
-            print(f"[__init__.py] pre_fill: Marked {len(selected_locations)} locations in {label} "
-                  f"as EXCLUDED (empty_unrequired_dungeons)")
-
-        def _apply_barren_exclusions(candidate_locations: list, label: str) -> None:
-            filler_capacity = sum(
-                1 for item in self.multiworld.itempool
-                if item.player == self.player and item.classification in (IC.filler, IC.trap)
-            )
-            selected_locations = list(candidate_locations)
-            if len(selected_locations) > filler_capacity:
-                self.random.shuffle(selected_locations)
-                selected_locations = selected_locations[:filler_capacity]
-                print(f"[__init__.py] pre_fill: Limiting EXCLUDED locations for {label} to "
-                      f"{filler_capacity}/{len(candidate_locations)} due to filler capacity")
-
-            for loc in selected_locations:
-                loc.progress_type = LocationProgressType.EXCLUDED
-
-            print(f"[__init__.py] pre_fill: Marked {len(selected_locations)} locations in {label} "
-                  f"as EXCLUDED (empty_unrequired_dungeons)")
+            print(f"[__init__.py] pre_fill: Filled {placed_count} locations in {label} "
+                  f"with filler (empty_unrequired_dungeons)")
+            if remaining:
+                print(f"[__init__.py] WARNING: Not enough filler for {label}; "
+                      f"{len(remaining)} location(s) marked EXCLUDED instead")
 
         # Build dungeon → set of AP region names from YAML area_data so we can find
         # event locations (address=None) that live inside unrequired dungeons.
@@ -4858,6 +4862,7 @@ class SSHDWorld(World):
         settings_dict["logic_stuttersprint"] = "on" if self.options.logic_stuttersprint.value else "off"
         settings_dict["logic_precise_beetle"] = "on" if self.options.logic_precise_beetle.value else "off"
         settings_dict["logic_bomb_throws"] = "on" if self.options.logic_bomb_throws.value else "off"
+        settings_dict["logic_precise_falls"] = "on" if self.options.logic_precise_falls.value else "off"
         settings_dict["logic_faron_woods_with_groosenator"] = "on" if self.options.logic_faron_woods_with_groosenator.value else "off"
         settings_dict["logic_itemless_first_timeshift_stone"] = "on" if self.options.logic_itemless_first_timeshift_stone.value else "off"
         settings_dict["logic_stamina_potion_through_sink_sand"] = "on" if self.options.logic_stamina_potion_through_sink_sand.value else "off"

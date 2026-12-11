@@ -1427,6 +1427,15 @@ class LogicPreciseBombThrows(Toggle):
     display_name = "Precise Bomb Throws"
 
 
+class LogicPreciseFalls(Toggle):
+    """
+    If enabled, you may need to make precise adjustments when falling from a high place
+    to avoid or take less damage (e.g. landing on the frog's head when diving into the
+    frog's mouth in Fire Sanctuary).
+    """
+    display_name = "Precise Falls"
+
+
 class LogicFaronWoodsWithGroosenator(Toggle):
     """
     If enabled, you may need to use Groosenator to unlock Flooded Faron Woods statues.
@@ -2327,6 +2336,7 @@ class SSHDOptions(PerGameCommonOptions):
     logic_stuttersprint: LogicStutterSprint
     logic_precise_beetle: LogicPreciseBeetle
     logic_bomb_throws: LogicPreciseBombThrows
+    logic_precise_falls: LogicPreciseFalls
     logic_faron_woods_with_groosenator: LogicFaronWoodsWithGroosenator
     logic_itemless_first_timeshift_stone: LogicItemlessFirstTimeshift
     logic_stamina_potion_through_sink_sand: LogicStaminaPotionThroughSinkSand
@@ -2611,6 +2621,7 @@ sshd_option_groups = [
         LogicStutterSprint,
         LogicPreciseBeetle,
         LogicPreciseBombThrows,
+        LogicPreciseFalls,
         LogicFaronWoodsWithGroosenator,
         LogicItemlessFirstTimeshift,
         LogicStaminaPotionThroughSinkSand,
